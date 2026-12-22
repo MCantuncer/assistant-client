@@ -59,7 +59,7 @@ struct WeekView: View {
     var body: some View {
         ScrollViewReader { proxy in
             VStack(alignment: .leading, spacing: 0) {
-                WeekStrip(days: days, now: now, showsMeetings: showsMeetings) { index in
+                WeekAheadStrip(days: days, now: now, showsMeetings: showsMeetings) { index in
                     withAnimation(.snappy) { proxy.scrollTo(index, anchor: .top) }
                 }
                 .padding(.horizontal, 4)
@@ -100,7 +100,7 @@ private func hoursText(_ minutes: Int) -> String {
 
 private func plural(_ n: Int, _ one: String, _ many: String) -> String { n == 1 ? one : many }
 
-struct WeekStrip: View {
+struct WeekAheadStrip: View {
     let days: [DayData]
     let now: Date
     let showsMeetings: Bool
