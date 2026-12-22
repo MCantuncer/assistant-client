@@ -54,7 +54,7 @@ public nonisolated enum Theme {
     /// Unfilled part of a bar.
     public static let track = Color.themed(darkWhite: 1, darkAlpha: 0.10, lightWhite: 0, lightAlpha: 0.08)
     /// Ember: the one color. Only where something is earned or next.
-    public static let ember = Color.themed(dark: 0xFE8169, light: 0xC13F29)
+    public static let ember = Color.themed(dark: 0xFE8169, light: 0xBD3C27)
     /// Circle behind an earned check.
     public static let emberWash = ember.opacity(0.18)
     /// Icon on an ember node.

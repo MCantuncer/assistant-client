@@ -119,7 +119,7 @@ struct PlanReviewPage: View {
             Overline("Goals for 12 Weeks", color: Theme.accent)
             ForEach(Array(plan.goals.enumerated()), id: \.offset) { i, g in
                 HStack(alignment: .top, spacing: Space.s3) {
-                    Text("\(i + 1)").font(.metricSM).foregroundStyle(Theme.accent).frame(width: 20)
+                    Text("\(i + 1)").font(.metricSM).foregroundStyle(Theme.ink).frame(width: 20)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(g.title).font(.headline).foregroundStyle(Theme.ink)
                         Text(g.detail).font(.subheadline).foregroundStyle(Theme.ink2)

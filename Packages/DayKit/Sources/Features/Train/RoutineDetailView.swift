@@ -55,7 +55,7 @@ struct ExerciseRow: View {
                     if !previous.isEmpty && change != 0 {
                         Text("\(change > 0 ? "+" : "")\(change, specifier: "%g") kg")
                             .font(.footnote.weight(.semibold))
-                            .foregroundStyle(change > 0 ? Theme.train : Theme.ink3)
+                            .foregroundStyle(change > 0 ? Theme.ink : Theme.ink3)
                     }
                 }
             }

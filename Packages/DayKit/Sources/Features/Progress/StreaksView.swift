@@ -114,9 +114,9 @@ struct StreaksView: View {
         }
     }
 
-    private func stat(_ value: String, _ label: String, _ color: Color) -> some View {
+    private func stat(_ value: String, _ label: String, _: Color) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(value).font(.metricMD).foregroundStyle(color)
+            Text(value).font(.metricMD).foregroundStyle(Theme.ink)
             Text(label).font(.footnote).foregroundStyle(Theme.ink2)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

@@ -260,7 +260,7 @@ struct FocusQuestion: View {
                 HStack(spacing: Space.s3) {
                     TextField("Kind of Work", text: $kind.name)
                         .foregroundStyle(Theme.ink)
-                    Text("\(kind.weeklyHours) h").font(.metricSM).foregroundStyle(Theme.work)
+                    Text("\(kind.weeklyHours) h").font(.metricSM).foregroundStyle(Theme.ink)
                     Stepper("Hours", value: $kind.weeklyHours, in: 0...40).labelsHidden()
                 }
                 .padding(.horizontal, Space.s4).frame(minHeight: Space.row)
