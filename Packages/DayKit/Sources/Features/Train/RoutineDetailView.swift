@@ -61,8 +61,10 @@ struct ExerciseRow: View {
             }
             Spacer()
             if let w = exercise.workingWeightKg {
-                Text("\(w, specifier: "%g")").font(.metricMD).foregroundStyle(Theme.ink)
-                + Text(" kg").font(.footnote).foregroundStyle(Theme.ink2)
+                HStack(alignment: .firstTextBaseline, spacing: 2) {
+                    Text("\(w, specifier: "%g")").font(.metricMD).foregroundStyle(Theme.ink)
+                    Text("kg").font(.footnote).foregroundStyle(Theme.ink2)
+                }
             } else {
                 Text("Body").font(.subheadline).foregroundStyle(Theme.ink2)
             }
