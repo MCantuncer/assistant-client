@@ -91,7 +91,7 @@ struct WorkView: View {
                     }
                 }
                 Button("Stop Focus") { running.end = .now }
-                    .buttonStyle(.filled(Theme.work))
+                    .buttonStyle(.filled())
                     .sensoryFeedback(.success, trigger: running.end)
             } else {
                 Overline("Focus Timer", color: Theme.work)
@@ -103,7 +103,7 @@ struct WorkView: View {
                     let kind = selectedKind ?? allocations.first?.kind ?? "Focus"
                     context.insert(FocusSession(kind: kind))
                 }
-                .buttonStyle(.filled(Theme.work))
+                .buttonStyle(.filled())
             }
         }
     }

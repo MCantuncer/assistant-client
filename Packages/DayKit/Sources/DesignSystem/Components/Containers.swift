@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Neutral card on the screen background. 16pt padding, 24pt continuous corners.
+/// Neutral card on the screen background. 16pt padding, 26pt continuous corners.
 public struct Card<Content: View>: View {
     private let padding: CGFloat
     private let content: Content
@@ -76,7 +76,7 @@ public struct Screen<Content: View>: View {
             .padding(.horizontal, Space.s4)
             .padding(.bottom, Space.s6)
         }
-        .background(Theme.bg)
+        .background { ScreenLight() }
         .scrollContentBackground(.hidden)
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.large)

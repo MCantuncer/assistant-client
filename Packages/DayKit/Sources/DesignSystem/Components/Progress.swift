@@ -29,13 +29,13 @@ public struct ProgressRing: View {
     }
 }
 
-/// Thin bar: ink on track, fully rounded.
+/// Thin bar: accent on track, fully rounded.
 public struct ProgressBar: View {
     private let progress: Double
     private let color: Color
     private let height: CGFloat
 
-    public init(progress: Double, color: Color = Theme.ink, height: CGFloat = 4) {
+    public init(progress: Double, color: Color = Theme.accent, height: CGFloat = 4) {
         self.progress = progress
         self.color = color
         self.height = height

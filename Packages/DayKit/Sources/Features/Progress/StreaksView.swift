@@ -35,7 +35,7 @@ struct StreaksView: View {
                     GeometryReader { geo in
                         ZStack(alignment: .leading) {
                             Capsule().fill(Theme.track)
-                            Capsule().fill(LinearGradient(colors: [Theme.streak, Theme.accent2], startPoint: .leading, endPoint: .trailing))
+                            Capsule().fill(Theme.accent)
                                 .frame(width: max(geo.size.width * progress, progress > 0 ? 8 : 0))
                         }
                     }
@@ -114,9 +114,9 @@ struct StreaksView: View {
         }
     }
 
-    private func stat(_ value: String, _ label: String, _ color: Color) -> some View {
+    private func stat(_ value: String, _ label: String, _: Color) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(value).font(.metricMD).foregroundStyle(color)
+            Text(value).font(.metricMD).foregroundStyle(Theme.ink)
             Text(label).font(.footnote).foregroundStyle(Theme.ink2)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

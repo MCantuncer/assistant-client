@@ -1,11 +1,11 @@
 import SwiftUI
 
-/// The one color in the app: a 7 pt dot for what is next or running.
+/// A 7 pt accent dot for what is next or running.
 public struct SignalDot: View {
     public init() {}
 
     public var body: some View {
-        Circle().fill(Theme.signal).frame(width: 7, height: 7).accessibilityHidden(true)
+        Circle().fill(Theme.accent).frame(width: 7, height: 7).accessibilityHidden(true)
     }
 }
 
@@ -22,8 +22,8 @@ public struct CheckCircle: View {
     public var body: some View {
         ZStack {
             if done {
-                Circle().fill(Theme.wash)
-                Image(systemName: "checkmark").font(.system(size: size * 0.4, weight: .bold)).foregroundStyle(Theme.ink)
+                Circle().fill(Theme.emberWash)
+                Image(systemName: "checkmark").font(.system(size: size * 0.4, weight: .bold)).foregroundStyle(Theme.accent)
             } else {
                 Circle().strokeBorder(Theme.outline, lineWidth: 1.5)
             }
@@ -102,7 +102,7 @@ public struct TabScreen<Trailing: View, Content: View>: View {
             .padding(.horizontal, Space.s4)
             .padding(.bottom, Space.s6)
         }
-        .background(Theme.bg)
+        .background { ScreenLight() }
         .scrollContentBackground(.hidden)
         .toolbar(.hidden, for: .navigationBar)
     }
@@ -122,5 +122,25 @@ public struct HeaderButtonLabel: View {
             .foregroundStyle(Theme.ink)
             .frame(width: Space.tapMin, height: Space.tapMin)
             .glassEffect(.regular, in: Circle())
+    }
+}
+
+/// The screen ground with a soft accent light behind the title: an ellipse centered
+/// 50 pt below the top edge, 285 by 260 pt radii, accent at 30% fading to clear.
+/// Fixed behind scrolling content. Sheets do not use it.
+public struct ScreenLight: View {
+    public init() {}
+
+    public var body: some View {
+        Theme.bg
+            .overlay(alignment: .top) {
+                RadialGradient(colors: [Theme.accent.opacity(0.30), Theme.accent.opacity(0)], center: .center, startRadius: 0, endRadius: 285)
+                    .frame(width: 570, height: 570)
+                    .scaleEffect(x: 1, y: 260.0 / 285.0)
+                    .offset(y: 50 - 285)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+            }
+            .ignoresSafeArea()
     }
 }

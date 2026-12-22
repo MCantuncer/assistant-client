@@ -126,7 +126,7 @@ struct ActiveWorkoutView: View {
                 Button(done.count >= item.sets ? "Log Extra Set" : "Log Set \(done.count + 1)") {
                     logSet(item: item, exercise: exercise)
                 }
-                .buttonStyle(.filled(Theme.train, large: true))
+                .buttonStyle(.filled(large: true))
                 if index < items.count - 1 {
                     Button { move(to: index + 1) } label: { Image(systemName: "chevron.right") }
                         .buttonStyle(.grayLarge).frame(width: 64)
@@ -295,7 +295,7 @@ struct FinishedView: View {
                 }
             }
             Spacer()
-            Button("Done", action: done).buttonStyle(.filled(Theme.train, large: true))
+            Button("Done", action: done).buttonStyle(.filled(large: true))
         }
         .padding(Space.s4)
     }
