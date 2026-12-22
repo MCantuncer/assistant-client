@@ -4,111 +4,196 @@ import Persistence
 import SwiftData
 import SwiftUI
 
+/// Eat: protein and water, the next meal, and the day's meals with one-tap logging.
 struct EatView: View {
     @Environment(\.modelContext) private var context
     @Query private var profiles: [Profile]
     @Query(sort: \PlannedMeal.time) private var meals: [PlannedMeal]
     @Query private var mealLogs: [MealLog]
     @Query private var waterLogs: [WaterLog]
+    @Query private var postponements: [Postponement]
     @State private var editing: PlannedMeal?
+    @State private var postponing = false
 
     var body: some View {
-        let logsToday = mealLogs.filter { Clock.isSameDay($0.day, .now) }
-        let protein = logsToday.reduce(0) { $0 + $1.proteinG }
-        let kcal = logsToday.reduce(0) { $0 + $1.kcal }
-        let water = waterLogs.filter { Clock.isSameDay($0.day, .now) }.reduce(0) { $0 + $1.ml }
-        let profile = profiles.first
-
-        Screen(title: "Eat") {
-            HStack(spacing: Space.s3) {
-                if profile?.tracksProtein ?? true {
-                    Card { Meter(title: "Protein", value: protein, goal: profile?.proteinTargetG ?? 0, unit: "g", color: Theme.eat) }
-                }
-                Card {
-                    Meter(title: "Water", value: water / 1000, goal: (profile?.waterTargetMl ?? 0) / 1000, unit: "L", color: Theme.water, decimals: 1)
-                }
-            }
-            .padding(.top, Space.s2)
-
-            if let profile, profile.tracksCalories, profile.calorieTarget > 0 {
-                Card { Meter(title: "Calories", value: kcal, goal: profile.calorieTarget, unit: "kcal", color: Theme.accent) }
-                    .padding(.top, Space.s3)
-            }
-
-            HStack(spacing: Space.s2) {
-                ForEach([250, 500], id: \.self) { ml in
-                    Button {
-                        context.insert(WaterLog(day: .now, ml: Double(ml)))
-                    } label: {
-                        Label("\(ml) ml", systemImage: "drop.fill")
-                    }
-                    .buttonStyle(.gray)
-                }
-            }
-            .padding(.top, Space.s3)
-            .sensoryFeedback(.impact(weight: .light), trigger: water)
-
-            SectionHeader("Meals", trailing: "\(Set(logsToday.map(\.mealName)).count) of \(meals.count)")
-            InsetGroup {
-                ForEach(meals) { meal in
-                    let log = logsToday.first { $0.mealName == meal.name }
-                    MealRow(meal: meal, log: log,
-                            ate: { context.insert(MealLog(day: .now, mealName: meal.name, proteinG: meal.proteinG, kcal: meal.kcal, asPlanned: true)) },
-                            edit: { editing = meal },
-                            undo: { if let log { context.delete(log) } })
-                    if meal.id != meals.last?.id { RowDivider(inset: 58) }
-                }
-            }
+        TimelineView(.everyMinute) { timeline in
+            content(now: timeline.date)
         }
         .sheet(item: $editing) { meal in
             QuickEditMealSheet(meal: meal).presentationDetents([.medium])
         }
+        .sheet(isPresented: $postponing) {
+            PostponeSheet(area: .eat).presentationDetents([.height(360)])
+        }
+    }
+
+    private func content(now: Date) -> some View {
+        let logsToday = mealLogs.filter { Clock.isSameDay($0.day, now) }
+        let logged = Set(logsToday.map(\.mealName))
+        let protein = logsToday.reduce(0) { $0 + $1.proteinG }
+        let water = waterLogs.filter { Clock.isSameDay($0.day, now) }.reduce(0) { $0 + $1.ml }
+        let postponed = postponements.first { $0.area == .eat && Clock.isSameDay($0.day, now) }?.minutes
+        let profile = profiles.first
+        let next = meals.first { !logged.contains($0.name) }
+
+        return TabScreen(title: "Eat", overline: Clock.headerDate(now)) {
+            EmptyView()
+        } content: {
+            MetersCard(
+                protein: profile?.tracksProtein ?? true ? (protein, profile?.proteinTargetG ?? 0) : nil,
+                water: (water, profile?.waterTargetMl ?? 0),
+                addWater: { context.insert(WaterLog(day: .now, ml: Double($0))) }
+            )
+            .padding(.bottom, 10)
+
+            if let next {
+                let start = DayPlanner.at(next.time + (postponed ?? 0), on: now, calendar: .current)
+                UpNextCard(
+                    overline: "Up Next",
+                    title: next.name,
+                    subtitle: "\(Clock.time(start)) · \(next.detail) · \(Int(next.proteinG)) g",
+                    primary: ("Log Meal", { log(next) }),
+                    secondary: ("Something Else", { editing = next })
+                ) {
+                    if let postponed {
+                        Text("Postponed \(Clock.duration(postponed))").font(.footnote.weight(.semibold)).foregroundStyle(Theme.ink2)
+                    } else {
+                        Button { postponing = true } label: {
+                            Label("Postpone", systemImage: "clock").labelStyle(.titleAndIcon)
+                        }
+                        .buttonStyle(.smallChip)
+                    }
+                }
+            }
+
+            HStack(alignment: .firstTextBaseline) {
+                Text("Meals").font(.title3.weight(.semibold)).foregroundStyle(Theme.ink)
+                    .accessibilityAddTraits(.isHeader)
+                Spacer()
+                Text("\(logged.count) of \(meals.count) logged").font(.subheadline).foregroundStyle(Theme.ink2)
+            }
+            .padding(.horizontal, 4)
+            .padding(.top, 22)
+            .padding(.bottom, 10)
+
+            InsetGroup {
+                ForEach(meals) { meal in
+                    let entry = logsToday.first { $0.mealName == meal.name }
+                    MealRow(
+                        meal: meal, log: entry,
+                        logAsPlanned: { log(meal) },
+                        open: { editing = meal },
+                        undo: { if let entry { context.delete(entry) } }
+                    )
+                    if meal.id != meals.last?.id { RowDivider(inset: 16 + 42 + 12) }
+                }
+            }
+        }
+    }
+
+    private func log(_ meal: PlannedMeal) {
+        context.insert(MealLog(day: .now, mealName: meal.name, proteinG: meal.proteinG, kcal: meal.kcal, asPlanned: true))
     }
 }
 
+/// Protein and water side by side, with quick water chips.
+struct MetersCard: View {
+    let protein: (value: Double, goal: Double)?
+    let water: (value: Double, goal: Double)
+    let addWater: (Int) -> Void
+
+    var body: some View {
+        Card {
+            HStack(alignment: .top, spacing: 0) {
+                if let protein {
+                    meter("Protein", value: "\(Int(protein.value))", goal: "/ \(Int(protein.goal)) g",
+                          progress: protein.goal > 0 ? protein.value / protein.goal : 0)
+                    Rectangle().fill(Theme.line).frame(width: 0.5).padding(.horizontal, Space.s4)
+                }
+                meter("Water", value: String(format: "%.1f", water.value / 1000), goal: String(format: "/ %.1f L", water.goal / 1000),
+                      progress: water.goal > 0 ? water.value / water.goal : 0)
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: Space.s2) {
+                ForEach([250, 500], id: \.self) { ml in
+                    Button("+ \(ml) ml") { addWater(ml) }
+                        .buttonStyle(.chip)
+                        .accessibilityLabel("Add \(ml) millilitres of water")
+                }
+                Spacer()
+            }
+            .padding(.top, 4)
+            .sensoryFeedback(.impact(weight: .light), trigger: water.value)
+        }
+    }
+
+    private func meter(_ title: String, value: String, goal: String, progress: Double) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(title).font(.footnote.weight(.semibold)).foregroundStyle(Theme.ink2)
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                Text(value).font(.metric(28)).foregroundStyle(Theme.ink)
+                Text(goal).font(.footnote).foregroundStyle(Theme.ink2)
+            }
+            ProgressBar(progress: progress)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// Time, name and detail, and a circle that logs the meal as planned.
 struct MealRow: View {
     let meal: PlannedMeal
     let log: MealLog?
-    let ate: () -> Void
-    let edit: () -> Void
+    let logAsPlanned: () -> Void
+    let open: () -> Void
     let undo: () -> Void
 
     var body: some View {
         HStack(spacing: Space.s3) {
-            IconTile(symbol: log == nil ? "fork.knife" : "checkmark", color: Theme.eat)
-            VStack(alignment: .leading, spacing: 2) {
-                HStack {
-                    Text(meal.name).font(.body).foregroundStyle(Theme.ink)
-                    Text(Clock.timeText(meal.time)).font(.subheadline.monospacedDigit()).foregroundStyle(Theme.ink3)
+            Button(action: open) {
+                HStack(spacing: Space.s3) {
+                    Text(Clock.timeText(meal.time))
+                        .font(.subheadline.monospacedDigit()).foregroundStyle(Theme.ink2)
+                        .frame(width: 42, alignment: .leading)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(meal.name).font(.body).foregroundStyle(log == nil ? Theme.ink : Theme.ink2)
+                        Text(detail).font(.footnote).foregroundStyle(Theme.ink2).lineLimit(1)
+                    }
+                    Spacer(minLength: 0)
                 }
-                Text(log.map { $0.asPlanned ? "\(meal.detail) · \(Int($0.proteinG)) g" : "Edited · \(Int($0.proteinG)) g" } ?? "\(meal.detail) · \(Int(meal.proteinG)) g")
-                    .font(.subheadline).foregroundStyle(Theme.ink2).lineLimit(1)
+                .contentShape(Rectangle())
             }
-            Spacer()
-            if log == nil {
-                Button("Ate", action: ate)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Theme.onTint)
-                    .padding(.horizontal, Space.s4)
-                    .frame(minHeight: 32)
-                    .background(Theme.eat, in: Capsule())
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Ate \(meal.name) as planned")
+            .buttonStyle(.plain)
+            .disabled(log != nil)
+
+            Button {
+                if log == nil { logAsPlanned() } else { undo() }
+            } label: {
+                CheckCircle(done: log != nil)
+                    .frame(width: Space.tapMin, height: Space.tapMin)
+                    .contentShape(Rectangle())
             }
+            .buttonStyle(.plain)
+            .accessibilityLabel(log == nil ? "Log \(meal.name) as planned" : "\(meal.name) logged. Undo")
+            .padding(.trailing, -6)
         }
         .padding(.horizontal, Space.s4)
         .frame(minHeight: Space.row2)
-        .contentShape(Rectangle())
         .contextMenu {
             if log == nil {
-                Button("Ate as Planned", systemImage: "checkmark", action: ate)
-                Button("Something Else", systemImage: "pencil", action: edit)
+                Button("Log as Planned", systemImage: "checkmark", action: logAsPlanned)
+                Button("Something Else", systemImage: "pencil", action: open)
             } else {
                 Button("Undo", systemImage: "arrow.uturn.backward", action: undo)
             }
         }
-        .onTapGesture { if log == nil { edit() } }
         .sensoryFeedback(.success, trigger: log != nil)
+    }
+
+    private var detail: String {
+        guard let log else { return "\(meal.detail) · \(Int(meal.proteinG)) g" }
+        return log.asPlanned ? "\(meal.detail) · \(Int(log.proteinG)) g" : "Something else · \(Int(log.proteinG)) g"
     }
 }
 

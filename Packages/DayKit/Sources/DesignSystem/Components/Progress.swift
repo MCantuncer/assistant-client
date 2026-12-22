@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Ring with a neutral track and a gradient fill; glows when closed. Color is earned.
+/// Ring with a neutral track and a solid fill. Not used on Today.
 public struct ProgressRing: View {
     private let progress: Double
     private let start: Color
@@ -20,12 +20,8 @@ public struct ProgressRing: View {
             Circle().stroke(Theme.track, lineWidth: lineWidth)
             Circle()
                 .trim(from: 0, to: p)
-                .stroke(
-                    AngularGradient(colors: [start, end], center: .center, startAngle: .degrees(0), endAngle: .degrees(360 * max(p, 0.01))),
-                    style: StrokeStyle(lineWidth: lineWidth, lineCap: .round)
-                )
+                .stroke(start, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
                 .rotationEffect(.degrees(-90))
-                .shadow(color: p >= 1 ? end.opacity(0.55) : .clear, radius: 8)
         }
         .animation(.spring(duration: 0.6), value: p)
         .accessibilityElement()
@@ -33,13 +29,13 @@ public struct ProgressRing: View {
     }
 }
 
-/// Linear bar that brightens from a deep shade to the full color near the goal.
+/// Thin bar: ink on track, fully rounded.
 public struct ProgressBar: View {
     private let progress: Double
     private let color: Color
     private let height: CGFloat
 
-    public init(progress: Double, color: Color, height: CGFloat = 8) {
+    public init(progress: Double, color: Color = Theme.ink, height: CGFloat = 4) {
         self.progress = progress
         self.color = color
         self.height = height
@@ -51,7 +47,7 @@ public struct ProgressBar: View {
             ZStack(alignment: .leading) {
                 Capsule().fill(Theme.track)
                 Capsule()
-                    .fill(LinearGradient(colors: [color.opacity(0.45), color.opacity(0.45 + 0.55 * p)], startPoint: .leading, endPoint: .trailing))
+                    .fill(color)
                     .frame(width: max(geo.size.width * p, p > 0 ? height : 0))
             }
         }
@@ -84,7 +80,7 @@ public struct Meter: View {
         VStack(alignment: .leading, spacing: Space.s2) {
             Text(title).font(.footnote.weight(.semibold)).foregroundStyle(color)
             HStack(alignment: .firstTextBaseline, spacing: 4) {
-                Text(value, format: .number.precision(.fractionLength(decimals))).font(.metricLG).foregroundStyle(Theme.ink)
+                Text(value, format: .number.precision(.fractionLength(decimals))).font(.metric(28)).foregroundStyle(Theme.ink)
                 Text("/ \(goal.formatted(.number.precision(.fractionLength(decimals)))) \(unit)")
                     .font(.subheadline).foregroundStyle(Theme.ink2)
             }

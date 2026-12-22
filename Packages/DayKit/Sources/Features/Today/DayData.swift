@@ -25,6 +25,7 @@ struct DayData {
     var blocks: [DayBlock]
     var streak: StreakSummary
     var closedToday: Bool
+    var runningFocus: FocusSession?
 
     var trainProgress: Double {
         if routine == nil || workoutDone { return 1 }
@@ -111,7 +112,8 @@ struct DayData {
             postponed: postponed,
             blocks: blocks,
             streak: StreakCalculator.summary(closedDays: closes.map(\.day), today: now),
-            closedToday: closes.contains { cal.isDate($0.day, inSameDayAs: now) }
+            closedToday: closes.contains { cal.isDate($0.day, inSameDayAs: now) },
+            runningFocus: focusSessions.first { $0.end == nil }
         )
     }
 }

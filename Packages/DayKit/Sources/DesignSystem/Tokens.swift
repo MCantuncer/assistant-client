@@ -2,8 +2,8 @@ import SwiftUI
 import UIKit
 
 // Design tokens from the Day tracker design system (tokens.json v5).
-// Neutral first; one signature color family. Swap `ColorFamily.current`
-// to change the hue without touching any screen.
+// "Ink": black, white and gray only. The one color is `signal`, a small dot
+// for what is next or running. Buttons and progress are ink.
 
 nonisolated extension UIColor {
     public convenience init(hex: UInt32, alpha: CGFloat = 1) {
@@ -33,54 +33,42 @@ nonisolated extension Color {
     }
 }
 
-/// One signature family: accent and four neighboring steps.
-public nonisolated struct ColorFamily: Sendable {
-    public struct Step: Sendable { let dark: UInt32; let light: UInt32 }
-    public let accent: Step
-    public let train: Step
-    public let eat: Step
-    public let work: Step
-    public let water: Step
-
-    /// Volt: lime to aqua. Picked by Can on 22 Dec 2026 as the starting point.
-    public static let volt = ColorFamily(
-        accent: Step(dark: 0xB4F24E, light: 0x4D7002),
-        train: Step(dark: 0x6AF37B, light: 0x027824),
-        eat: Step(dark: 0x47EDBF, light: 0x04755B),
-        work: Step(dark: 0x3AE0E8, light: 0x057176),
-        water: Step(dark: 0x5ACDF9, light: 0x006E8D)
-    )
-
-    /// The family the whole app uses. Change this one line to try another.
-    public static let current = ColorFamily.volt
-}
-
+/// Ink: black, white and gray only (picked by Can on 22 Dec 2026).
+/// Areas are told apart by icon and words, not color. The one color is `signal`,
+/// a small dot for what is next and the label of destructive actions.
 public nonisolated enum Theme {
-    private static let f = ColorFamily.current
-    private static func step(_ s: ColorFamily.Step) -> Color { .themed(dark: s.dark, light: s.light) }
-
     // Neutrals
-    public static let bg = Color.themed(dark: 0x0C0C0E, light: 0xF4F4F6)
-    public static let surface = Color.themed(dark: 0x161619, light: 0xFFFFFF)
-    public static let fill = Color.themed(dark: 0x222226, light: 0xE9E9EE)
-    public static let line = Color.themed(dark: 0x2C2C31, light: 0xD6D6DC)
-    public static let ink = Color.themed(dark: 0xF3F3F5, light: 0x121214)
-    public static let ink2 = Color.themed(dark: 0xA0A0A8, light: 0x5F5F66)
-    public static let ink3 = Color.themed(dark: 0x87878F, light: 0x6C6C72)
-    public static let glyph = Color.themed(dark: 0x55555B, light: 0xC4C4C9)
-    public static let onTint = Color.themed(dark: 0x0C0C0E, light: 0xFFFFFF)
-    public static let track = Color.themed(darkWhite: 1, darkAlpha: 0.09, lightWhite: 0, lightAlpha: 0.08)
-    public static let danger = Color.themed(dark: 0xF47A79, light: 0xC21725)
+    public static let bg = Color.themed(dark: 0x0A0A0B, light: 0xF5F5F6)
+    public static let surface = Color.themed(dark: 0x151516, light: 0xFFFFFF)
+    public static let fill = Color.themed(dark: 0x222224, light: 0xEBEBED)
+    public static let line = Color.themed(dark: 0x2B2B2E, light: 0xE1E1E4)
+    public static let ink = Color.themed(dark: 0xF2F2F3, light: 0x0A0A0B)
+    public static let ink2 = Color.themed(dark: 0x9C9CA3, light: 0x62626A)
+    public static let ink3 = Color.themed(dark: 0x87878F, light: 0x8D8D94)
+    /// Border of an empty check circle; disclosure chevrons.
+    public static let outline = Color.themed(dark: 0x6F6F76, light: 0xA9A9AF)
+    /// Label on the filled button, icon on an ink node.
+    public static let onInk = Color.themed(dark: 0x0A0A0B, light: 0xFFFFFF)
+    /// Circle behind a check, the selected tab.
+    public static let wash = Color.themed(darkWhite: 1, darkAlpha: 0.12, lightWhite: 0, lightAlpha: 0.07)
+    /// Unfilled part of a bar.
+    public static let track = Color.themed(darkWhite: 1, darkAlpha: 0.10, lightWhite: 0, lightAlpha: 0.08)
+    /// The "next" dot and destructive labels. Nothing else is red.
+    public static let signal = Color.themed(dark: 0xFF5A4F, light: 0xD93025)
+    /// Hairline edge of a card in light mode only.
+    public static let cardEdge = Color.themed(darkWhite: 0, darkAlpha: 0, lightWhite: 0, lightAlpha: 0.06)
 
-    // Signature family
-    public static let accent = step(f.accent)
-    public static let accent2 = step(f.train)
-    public static let streak = accent
-    public static let record = accent
-    public static let train = step(f.train)
-    public static let eat = step(f.eat)
-    public static let work = step(f.work)
-    public static let water = step(f.water)
+    // Roles kept for screens that still name an area. All draw in ink.
+    public static let accent = ink
+    public static let streak = ink
+    public static let record = ink
+    public static let train = ink
+    public static let eat = ink
+    public static let work = ink
+    public static let water = ink
+    public static let glyph = outline
+    public static let onTint = onInk
+    public static let danger = signal
 }
 
 public nonisolated enum Space {
@@ -92,7 +80,7 @@ public nonisolated enum Space {
     public static let s6: CGFloat = 24
     public static let headerGap: CGFloat = 8
     public static let tapMin: CGFloat = 44
-    public static let controlMD: CGFloat = 40
+    public static let controlMD: CGFloat = 44
     public static let controlLG: CGFloat = 50
     public static let row: CGFloat = 52
     public static let row2: CGFloat = 60
@@ -101,7 +89,7 @@ public nonisolated enum Space {
 public nonisolated enum Radius {
     public static let sm: CGFloat = 8
     public static let md: CGFloat = 10
-    public static let lg: CGFloat = 26
+    public static let lg: CGFloat = 24
 }
 
 nonisolated extension Font {

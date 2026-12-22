@@ -34,6 +34,7 @@ public struct GrayButtonStyle: ButtonStyle {
         configuration.label
             .font(large ? .headline : .subheadline.weight(.semibold))
             .foregroundStyle(Theme.ink)
+            .padding(.horizontal, Space.s5)
             .frame(maxWidth: .infinity, minHeight: large ? Space.controlLG : Space.controlMD)
             .background(Theme.fill, in: Capsule())
             .opacity(configuration.isPressed ? 0.7 : 1)

@@ -21,6 +21,34 @@ nonisolated enum Clock {
         return start.formatted(date: .omitted, time: .shortened)
     }
 
+    /// "in 20 min", "in 2 h 50".
+    static func countdown(to start: Date, now: Date = .now) -> String {
+        let minutes = max(Int(start.timeIntervalSince(now) / 60), 0)
+        if minutes < 1 { return "now" }
+        let h = minutes / 60, m = minutes % 60
+        if h == 0 { return "in \(m) min" }
+        return m == 0 ? "in \(h) h" : "in \(h) h \(m)"
+    }
+
+    /// "1 h 30", "45 min".
+    static func duration(_ minutes: Int) -> String {
+        let h = minutes / 60, m = minutes % 60
+        if h == 0 { return "\(m) min" }
+        return m == 0 ? "\(h) h" : "\(h) h \(m)"
+    }
+
+    /// "14:00–15:30" in the phone's time format.
+    static func range(_ start: Date, _ end: Date) -> String {
+        "\(start.formatted(date: .omitted, time: .shortened))–\(end.formatted(date: .omitted, time: .shortened))"
+    }
+
+    static func time(_ date: Date) -> String { date.formatted(date: .omitted, time: .shortened) }
+
+    /// "Tuesday, 22 Dec" for the header overline.
+    static func headerDate(_ date: Date = .now) -> String {
+        date.formatted(.dateTime.weekday(.wide).day().month(.abbreviated))
+    }
+
     static func weekday(_ date: Date = .now) -> Int { Calendar.current.component(.weekday, from: date) }
 
     static func isWorkday(_ date: Date = .now) -> Bool { !Calendar.current.isDateInWeekend(date) }

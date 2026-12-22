@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Neutral card on the screen background. 16pt padding, 26pt continuous corners.
+/// Neutral card on the screen background. 16pt padding, 24pt continuous corners.
 public struct Card<Content: View>: View {
     private let padding: CGFloat
     private let content: Content
@@ -15,6 +15,9 @@ public struct Card<Content: View>: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(padding)
             .background(Theme.surface, in: RoundedRectangle(cornerRadius: Radius.lg, style: .continuous))
+            .overlay {
+                RoundedRectangle(cornerRadius: Radius.lg, style: .continuous).strokeBorder(Theme.cardEdge, lineWidth: 0.5)
+            }
     }
 }
 
@@ -29,6 +32,9 @@ public struct InsetGroup<Content: View>: View {
     public var body: some View {
         VStack(spacing: 0) { content }
             .background(Theme.surface, in: RoundedRectangle(cornerRadius: Radius.lg, style: .continuous))
+            .overlay {
+                RoundedRectangle(cornerRadius: Radius.lg, style: .continuous).strokeBorder(Theme.cardEdge, lineWidth: 0.5)
+            }
     }
 }
 
