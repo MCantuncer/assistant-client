@@ -1,6 +1,7 @@
 import DesignSystem
 import Domain
 import Foundation
+import Persistence
 import SwiftData
 import SwiftUI
 
@@ -82,7 +83,7 @@ struct DayData {
         for p in postponements where cal.isDate(p.day, inSameDayAs: now) { postponed[p.area] = p.minutes }
 
         var input = DayPlanInput(day: now)
-        input.workout = routine.map { .init(name: $0.name, focus: $0.focus, minutes: profile.sessionMinutes, done: done) }
+        input.workout = routine.map { DayPlanInput.Workout(name: $0.name, focus: $0.focus, minutes: profile.sessionMinutes, done: done) }
         input.trainingTime = profile.trainingTime
         input.meals = meals.map { MealInput(name: $0.name, detail: $0.detail, time: $0.time, logged: mealNames.contains($0.name)) }
         input.meetings = meetings
