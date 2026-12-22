@@ -1,0 +1,53 @@
+name: DayTracker
+options:
+  bundleIdPrefix: com.mcantuncer
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""
+targets:
+  DayTracker:
+    type: application
+    platform: iOS
+    sources:
+      - DayTracker
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mcantuncer.daytracker
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: DayTracker/DayTracker.entitlements
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_CFBundleDisplayName: Day
+        INFOPLIST_KEY_NSHealthShareUsageDescription: "Reads your workouts, heart rate, sleep, steps and active energy from Apple Health to confirm training and show the picture of your day. Nothing leaves your phone."
+        INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription: "Reads your calendars, including Google accounts added in Settings, to show meetings and find open time for workouts and focus blocks."
+        GENERATE_INFOPLIST_FILE: YES
+  DayTrackerTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - DayTrackerTests
+    dependencies:
+      - target: DayTracker
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.mcantuncer.daytracker.tests
+schemes:
+  DayTracker:
+    build:
+      targets:
+        DayTracker: all
+        DayTrackerTests: [test]
+    test:
+      targets:
+        - DayTrackerTests
