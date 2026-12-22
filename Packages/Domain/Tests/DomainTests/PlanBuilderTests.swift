@@ -26,7 +26,7 @@ struct PlanBuilderTests {
     @Test(arguments: Equipment.allCases)
     func exercisesMatchEquipment(equipment: Equipment) throws {
         var a = InterviewAnswers()
-        a.equipment = equipment
+        a.equipment = [equipment]
         a.daysPerWeek = 4
         let plan = PlanBuilder.build(a)
         for item in plan.routines.flatMap(\.items) {
@@ -48,7 +48,7 @@ struct PlanBuilderTests {
         for equipment in Equipment.allCases {
             for days in 2...6 {
                 var a = InterviewAnswers()
-                a.equipment = equipment
+                a.equipment = [equipment]
                 a.daysPerWeek = days
                 a.sessionMinutes = 75
                 for r in PlanBuilder.build(a).routines {
@@ -61,7 +61,7 @@ struct PlanBuilderTests {
 
     @Test func strengthGoalUsesLowReps() {
         var a = InterviewAnswers()
-        a.goal = .getStronger
+        a.goals = [.getStronger]
         let main = PlanBuilder.build(a).routines[0].items[0]
         #expect(main.repLow == 4 && main.repHigh == 6)
         #expect(main.sets == 4)
@@ -70,7 +70,7 @@ struct PlanBuilderTests {
     @Test func nutritionTargetsScaleWithWeight() {
         var a = InterviewAnswers()
         a.bodyWeightKg = 80
-        a.goal = .buildMuscle
+        a.goals = [.buildMuscle]
         let plan = PlanBuilder.build(a)
         #expect(plan.proteinTargetG == 160)
         #expect(plan.waterTargetMl == 2800)
@@ -101,5 +101,31 @@ struct PlanBuilderTests {
     @Test func startWeightsRoundToIncrement() {
         #expect(PlanBuilder.roundWeight(47.3, increment: 2.5) == 47.5)
         #expect(PlanBuilder.roundWeight(0.4, increment: 2.5) == 2.5)
+    }
+
+    @Test func severalGoalsTakeTheHighestProteinAndASlowCut() {
+        var a = InterviewAnswers()
+        a.goals = [.buildMuscle, .loseFat]
+        a.tracksCalories = true
+        let plan = PlanBuilder.build(a)
+        #expect(plan.proteinTargetG == PlanBuilder.proteinTarget(goal: .loseFat, weightKg: a.bodyWeightKg))
+        #expect(plan.calorieTarget == ((a.bodyWeightKg * 31 * 0.9) / 50).rounded() * 50)
+        #expect(a.goal == .buildMuscle)
+    }
+
+    @Test func severalEquipmentPicksTheStrongestOption() throws {
+        var a = InterviewAnswers()
+        a.equipment = [.bodyweight, .gym]
+        let keys = PlanBuilder.build(a).routines.flatMap(\.items).map(\.exerciseKey)
+        #expect(keys.contains("back-squat"))
+        #expect(!keys.contains("air-squat"))
+    }
+
+    @Test func severalTrainingTimesComeEarliestFirst() {
+        var a = InterviewAnswers()
+        a.trainingTimes = [.evening, .morning]
+        let plan = PlanBuilder.build(a)
+        #expect(plan.trainingTimes == [a.wakeTime + 30, a.workEnd + 30])
+        #expect(plan.trainingTime == a.wakeTime + 30)
     }
 }

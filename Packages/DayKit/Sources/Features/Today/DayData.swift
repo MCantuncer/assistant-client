@@ -86,6 +86,7 @@ struct DayData {
         var input = DayPlanInput(day: now)
         input.workout = routine.map { DayPlanInput.Workout(name: $0.name, focus: $0.focus, minutes: profile.sessionMinutes, done: done) }
         input.trainingTime = profile.trainingTime
+        input.trainingTimes = profile.trainingCandidates
         input.meals = meals.map { MealInput(name: $0.name, detail: $0.detail, time: $0.time, logged: mealNames.contains($0.name)) }
         input.meetings = meetings
         input.focus = focusInputs

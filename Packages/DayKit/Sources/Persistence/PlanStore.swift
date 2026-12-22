@@ -11,11 +11,12 @@ public enum PlanStore {
             context.insert(p)
             return p
         }()
-        profile.goal = answers.goal
+        profile.goals = answers.goals
         profile.trainingDaysPerWeek = answers.daysPerWeek
-        profile.equipment = answers.equipment
+        profile.equipmentSet = answers.equipment
         profile.sessionMinutes = answers.sessionMinutes
         profile.trainingTime = plan.trainingTime
+        profile.trainingTimes = plan.trainingTimes
         profile.bodyWeightKg = answers.bodyWeightKg
         profile.tracksProtein = answers.tracksProtein
         profile.tracksCalories = answers.tracksCalories

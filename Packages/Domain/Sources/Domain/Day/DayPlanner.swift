@@ -96,6 +96,9 @@ public struct DayPlanInput: Sendable {
     public var day: Date
     public var workout: Workout?
     public var trainingTime = 18 * 60
+    /// Other acceptable start minutes, in order of preference. When set, the
+    /// workout goes at the first one that does not clash with a meeting.
+    public var trainingTimes: [Int] = []
     public var meals: [MealInput] = []
     public var meetings: [MeetingInput] = []
     public var focus: [FocusInput] = []
@@ -134,7 +137,13 @@ public enum DayPlanner {
 
         if let routine {
             let shift = postponed[.train] ?? 0
-            let start = at(trainingTime + shift, on: day, calendar: calendar)
+            let length = Double(routine.minutes) * 60
+            let candidates = input.trainingTimes.isEmpty ? [trainingTime] : input.trainingTimes
+            let chosen = candidates.first { minute in
+                let s = at(minute + shift, on: day, calendar: calendar)
+                return !meetings.contains { $0.start < s.addingTimeInterval(length) && s < $0.end }
+            } ?? candidates[0]
+            let start = at(chosen + shift, on: day, calendar: calendar)
             blocks.append(DayBlock(id: "workout", kind: .workout(routine: routine.name), title: routine.name, subtitle: routine.focus,
                                    start: start, end: start.addingTimeInterval(Double(routine.minutes) * 60),
                                    status: routine.done ? .done : .planned, postponedMinutes: shift))
