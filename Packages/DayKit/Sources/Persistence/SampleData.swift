@@ -40,6 +40,15 @@ public enum SampleData {
             }
         }
 
+        // `-routineIcons`: one routine of every type, so a screenshot shows every icon.
+        if ProcessInfo.processInfo.arguments.contains("-routineIcons") {
+            let names = ["Push", "Pull", "Legs", "Upper", "Lower", "Core", "Cardio", "Mobility"]
+            for routine in routines { routine.order += names.count }
+            for (i, name) in names.enumerated() {
+                context.insert(Routine(name: name, focus: "", weekdays: [i % 7 + 1], order: i))
+            }
+        }
+
         let meals = (try? context.fetch(FetchDescriptor<PlannedMeal>(sortBy: [SortDescriptor(\.time)]))) ?? []
         if let first = meals.first {
             context.insert(MealLog(day: .now, mealName: first.name, proteinG: first.proteinG, kcal: first.kcal, asPlanned: true))
