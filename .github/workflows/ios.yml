@@ -1,0 +1,94 @@
+name: iOS
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    container: ghcr.io/realm/swiftlint:0.57.1
+    steps:
+      - uses: actions/checkout@v4
+      - run: swiftlint lint --reporter github-actions-logging
+
+  domain:
+    name: Domain tests (Linux)
+    runs-on: ubuntu-latest
+    container: swift:6.2
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test --package-path Packages/Domain
+
+  app:
+    name: Build, test and screenshots (iOS)
+    needs: [lint, domain]
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode_26.6.app
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate project
+        run: xcodegen generate
+      - name: Pick a simulator
+        id: sim
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')))")
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+      - name: Build and test
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project DayTracker.xcodeproj \
+            -scheme DayTracker \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            | tee build.log | grep -E "error:|warning:|Test .* (passed|failed)|\*\* (BUILD|TEST)" || true
+          grep -q "TEST SUCCEEDED" build.log
+      - name: Screenshots with sample data
+        run: |
+          UDID=${{ steps.sim.outputs.udid }}
+          APP=build/Build/Products/Debug-iphonesimulator/DayTracker.app
+          BUNDLE=com.mcantuncer.daytracker.dev
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl ui "$UDID" appearance dark
+          xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 || true
+          mkdir -p shots
+          xcrun simctl uninstall "$UDID" $BUNDLE || true
+          xcrun simctl install "$UDID" "$APP"
+          xcrun simctl launch "$UDID" $BUNDLE
+          sleep 6
+          xcrun simctl io "$UDID" screenshot shots/0-onboarding.png
+          xcrun simctl terminate "$UDID" $BUNDLE || true
+          xcrun simctl uninstall "$UDID" $BUNDLE
+          xcrun simctl install "$UDID" "$APP"
+          for TAB in today train eat work; do
+            xcrun simctl launch --terminate-running-process "$UDID" $BUNDLE -demo -tab $TAB
+            sleep 6
+            xcrun simctl io "$UDID" screenshot "shots/$TAB.png"
+          done
+          cd shots
+          for f in *.png; do
+            sips -Z 900 -s format jpeg -s formatOptions 70 "$f" --out "${f%.png}.jpg" >/dev/null
+            echo "SHOT-BEGIN ${f%.png}"; base64 -i "${f%.png}.jpg" | tr -d '\n'; echo; echo "SHOT-END"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: shots
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: build-log
+          path: build.log

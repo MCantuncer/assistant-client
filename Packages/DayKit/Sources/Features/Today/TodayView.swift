@@ -1,0 +1,381 @@
+import DesignSystem
+import Domain
+import Integrations
+import Persistence
+import SwiftData
+import SwiftUI
+
+/// Today: streak strip, what is next, three stats and the rest of the day on a time rail.
+struct TodayView: View {
+    @Binding var tab: AppTab
+    @Environment(\.modelContext) private var context
+    @Environment(CalendarService.self) private var calendars
+
+    @Query private var profiles: [Profile]
+    @Query(sort: \Routine.order) private var routines: [Routine]
+    @Query private var sessions: [WorkoutSession]
+    @Query(sort: \PlannedMeal.time) private var meals: [PlannedMeal]
+    @Query private var mealLogs: [MealLog]
+    @Query private var waterLogs: [WaterLog]
+    @Query(sort: \Allocation.order) private var allocations: [Allocation]
+    @Query private var focusSessions: [FocusSession]
+    @Query private var postponements: [Postponement]
+    @Query private var closes: [DayClose]
+
+    @State private var postponeArea: Area?
+    @State private var workoutRoutine: Routine?
+    @State private var showClose = false
+    @State private var route: Route?
+
+    enum Route: Hashable { case progress, settings }
+
+    var body: some View {
+        TimelineView(.everyMinute) { timeline in
+            if let profile = profiles.first {
+                content(data(profile: profile, now: timeline.date))
+            }
+        }
+        .navigationDestination(item: $route) { route in
+            switch route {
+            case .progress: StreaksView()
+            case .settings: SettingsView()
+            }
+        }
+        .sheet(item: $postponeArea) { area in
+            PostponeSheet(area: area).presentationDetents([.height(360)])
+        }
+        .fullScreenCover(item: $workoutRoutine) { ActiveWorkoutView(routine: $0) }
+        .sheet(isPresented: $showClose) {
+            if let profile = profiles.first {
+                CloseDaySheet(data: data(profile: profile, now: .now)).presentationDetents([.medium, .large])
+            }
+        }
+    }
+
+    private func data(profile: Profile, now: Date) -> DayData {
+        let records = DayData.Records(
+            routines: routines, sessions: sessions, meals: meals, mealLogs: mealLogs, waterLogs: waterLogs,
+            allocations: allocations, focusSessions: focusSessions, postponements: postponements, closes: closes
+        )
+        return DayData.make(now: now, profile: profile, records: records, meetings: calendars.meetings(on: now))
+    }
+
+    private func content(_ d: DayData) -> some View {
+        TabScreen(title: "Today", overline: Clock.headerDate(d.now)) {
+            Menu {
+                Button("Progress", systemImage: "chart.bar") { route = .progress }
+                Button("Settings", systemImage: "gearshape") { route = .settings }
+            } label: {
+                HeaderButtonLabel()
+            }
+            .accessibilityLabel("More")
+        } content: {
+            Button { route = .progress } label: {
+                StreakStrip(streak: d.streak, closedToday: d.closedToday, now: d.now)
+            }
+            .buttonStyle(.plain)
+            .padding(.horizontal, 4)
+            .padding(.bottom, Space.s5)
+
+            upNext(d)
+                .padding(.bottom, 10)
+
+            StatStrip(data: d, open: { tab = $0 })
+
+            let rest = d.blocks.filter { $0.status == .planned && $0.end > d.now }
+            if !rest.isEmpty {
+                HStack(alignment: .firstTextBaseline) {
+                    Text("Rest of Today").font(.title3.weight(.semibold)).foregroundStyle(Theme.ink)
+                        .accessibilityAddTraits(.isHeader)
+                    Spacer()
+                    let open = DayPlanner.openMinutes(d.blocks, now: d.now, bedtime: d.bedtime)
+                    Text("\(Clock.duration(open)) open").font(.subheadline).foregroundStyle(Theme.ink2)
+                }
+                .padding(.horizontal, 4)
+                .padding(.top, 22)
+                .padding(.bottom, 10)
+                TimeRail(blocks: rest, now: d.now)
+                    .padding(.horizontal, 4)
+            }
+        }
+    }
+
+    // MARK: Up Next
+
+    @ViewBuilder
+    private func upNext(_ d: DayData) -> some View {
+        if let running = d.runningFocus {
+            UpNextCard(
+                overline: "Now", title: running.kind, subtitle: "Focus block",
+                primary: ("Continue", { tab = .work })
+            ) {
+                Text(running.start, style: .timer)
+                    .font(.footnote.weight(.semibold).monospacedDigit()).foregroundStyle(Theme.ink2)
+            }
+        } else if let session = d.activeSession, let routine = d.routine {
+            UpNextCard(
+                overline: "Now", title: routine.name, subtitle: "\(d.setsLogged) of \(d.setsPlanned) sets",
+                primary: ("Continue", { workoutRoutine = routine })
+            ) {
+                Text(session.startedAt, style: .timer)
+                    .font(.footnote.weight(.semibold).monospacedDigit()).foregroundStyle(Theme.ink2)
+            }
+        } else if let block = DayPlanner.upFirst(d.blocks, now: d.now) {
+            let used = d.postponed[block.area]
+            UpNextCard(
+                overline: block.start <= d.now ? "Now" : "Up Next",
+                title: block.title,
+                subtitle: "\(Clock.range(block.start, block.end)) · \(block.subtitle)",
+                primary: primaryAction(for: block, data: d),
+                secondary: block.canPostpone && used == nil ? ("Postpone", { postponeArea = block.area }) : nil,
+                note: used.map { "Postponed \(Clock.duration($0))" }
+            ) {
+                Text(block.start <= d.now ? "until \(Clock.time(block.end))" : Clock.countdown(to: block.start, now: d.now))
+                    .font(.footnote.weight(.semibold).monospacedDigit()).foregroundStyle(Theme.ink2)
+            }
+        } else if d.closedToday {
+            Card {
+                Label("Day Closed", systemImage: "checkmark").font(.headline).foregroundStyle(Theme.ink)
+                Text("Nothing left today. See you tomorrow.").font(.subheadline).foregroundStyle(Theme.ink2)
+            }
+        } else {
+            UpNextCard(
+                overline: "Evening", title: "Close Today", subtitle: "Thirty seconds to keep your streak.",
+                primary: ("Close Today", { showClose = true })
+            ) { EmptyView() }
+        }
+    }
+
+    private func primaryAction(for block: DayBlock, data d: DayData) -> (title: String, action: () -> Void)? {
+        switch block.kind {
+        case .workout:
+            return ("Start Workout", { workoutRoutine = d.routine })
+        case .meal(let name):
+            return ("Log Meal", {
+                guard let meal = meals.first(where: { $0.name == name }) else { return }
+                context.insert(MealLog(day: .now, mealName: meal.name, proteinG: meal.proteinG, kcal: meal.kcal, asPlanned: true))
+            })
+        case .focus(let kind):
+            return ("Start Focus", {
+                context.insert(FocusSession(kind: kind))
+                tab = .work
+            })
+        case .meeting:
+            return nil
+        }
+    }
+}
+
+// MARK: - Streak strip
+
+/// "12-day streak" and the last seven days, edge to edge, with no card.
+struct StreakStrip: View {
+    let streak: StreakSummary
+    let closedToday: Bool
+    let now: Date
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Space.s3) {
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                Image(systemName: "flame").font(.system(size: 18, weight: .semibold)).foregroundStyle(Theme.ink)
+                Text(streak.current > 0 ? "\(streak.current)-day streak" : "Start a streak today")
+                    .font(.headline).foregroundStyle(Theme.ink)
+                Spacer()
+                Text(milestoneText).font(.footnote).foregroundStyle(Theme.ink2)
+            }
+            HStack(spacing: 0) {
+                ForEach(0..<7, id: \.self) { i in
+                    let day = Calendar.current.date(byAdding: .day, value: i - 6, to: now) ?? now
+                    let isToday = i == 6
+                    VStack(spacing: 6) {
+                        Text(day.formatted(.dateTime.weekday(.narrow)))
+                            .font(.caption2.weight(.semibold))
+                            .foregroundStyle(isToday ? Theme.ink : Theme.ink2)
+                        DayCircle(state: state(i), number: Calendar.current.component(.day, from: day))
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+            }
+        }
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(streak.current > 0 ? "\(streak.current)-day streak. \(milestoneText)" : "No streak yet")
+        .accessibilityHint("Opens Progress")
+    }
+
+    private var milestoneText: String {
+        let left = streak.nextMilestone - streak.current
+        return "\(left) \(left == 1 ? "day" : "days") to the next milestone"
+    }
+
+    private func state(_ index: Int) -> DayCircle.State {
+        let closed = streak.lastSeven.indices.contains(index) && streak.lastSeven[index]
+        if index == 6 { return closed ? .closed : .today }
+        return closed ? .closed : .missed
+    }
+}
+
+struct DayCircle: View {
+    enum State { case closed, today, missed }
+    let state: State
+    let number: Int
+
+    var body: some View {
+        ZStack {
+            switch state {
+            case .closed:
+                Circle().fill(Theme.wash)
+                Image(systemName: "checkmark").font(.system(size: 13, weight: .bold)).foregroundStyle(Theme.ink)
+            case .today:
+                Circle().strokeBorder(Theme.ink, lineWidth: 2)
+                Text("\(number)").font(.metric(15, weight: .semibold)).foregroundStyle(Theme.ink)
+            case .missed:
+                Circle().fill(Theme.fill)
+            }
+        }
+        .frame(width: 34, height: 34)
+    }
+}
+
+// MARK: - Stat strip
+
+/// One card, three columns: Train, Protein, Focus. A column opens its tab.
+struct StatStrip: View {
+    let data: DayData
+    let open: (AppTab) -> Void
+
+    var body: some View {
+        HStack(spacing: 0) {
+            column("Train", symbol: "dumbbell", tab: .train, value: trainValue, unit: trainUnit, progress: data.routine == nil ? nil : data.trainProgress)
+            divider
+            if data.profile.tracksProtein {
+                column("Protein", symbol: "fork.knife", tab: .eat,
+                       value: "\(Int(data.proteinToday))/\(Int(data.profile.proteinTargetG))", unit: "g", progress: data.eatProgress)
+            } else {
+                column("Meals", symbol: "fork.knife", tab: .eat,
+                       value: "\(data.mealsLogged.count)/\(data.mealCount)", unit: "", progress: data.eatProgress)
+            }
+            divider
+            column("Focus", symbol: "scope", tab: .work, value: focusValue, unit: data.focusPlannedToday == 0 ? "" : "h",
+                   progress: data.focusPlannedToday == 0 ? nil : data.workProgress)
+        }
+        .padding(.top, 14)
+        .padding(.bottom, Space.s4)
+        .background(Theme.surface, in: RoundedRectangle(cornerRadius: Radius.lg, style: .continuous))
+        .overlay { RoundedRectangle(cornerRadius: Radius.lg, style: .continuous).strokeBorder(Theme.cardEdge, lineWidth: 0.5) }
+    }
+
+    private var divider: some View {
+        Rectangle().fill(Theme.line).frame(width: 0.5).padding(.vertical, 2)
+    }
+
+    private var trainValue: String {
+        data.routine == nil ? "Rest" : "\(data.setsLogged)/\(data.setsPlanned)"
+    }
+    private var trainUnit: String { data.routine == nil ? "" : "sets" }
+
+    private var focusValue: String {
+        guard data.focusPlannedToday > 0 else { return "Off" }
+        let fmt: (Int) -> String = { m in
+            let h = Double(m) / 60
+            return h.truncatingRemainder(dividingBy: 1) == 0 ? "\(Int(h))" : String(format: "%.1f", h)
+        }
+        return "\(fmt(data.focusDoneToday))/\(fmt(data.focusPlannedToday))"
+    }
+
+    private func column(_ name: String, symbol: String, tab: AppTab, value: String, unit: String, progress: Double?) -> some View {
+        Button { open(tab) } label: {
+            VStack(alignment: .leading, spacing: 6) {
+                Label {
+                    Text(name)
+                } icon: {
+                    Image(systemName: symbol).font(.system(size: 12, weight: .semibold))
+                }
+                .labelStyle(.titleAndIcon)
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(Theme.ink2)
+                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                    Text(value).font(.metric(17, weight: .semibold)).foregroundStyle(Theme.ink)
+                    if !unit.isEmpty { Text(unit).font(.footnote).foregroundStyle(Theme.ink2) }
+                }
+                if let progress {
+                    ProgressBar(progress: progress)
+                } else {
+                    Color.clear.frame(height: 4)
+                }
+            }
+            .padding(.horizontal, 14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityHint("Opens \(tab == .train ? "Train" : tab == .eat ? "Eat" : "Work")")
+    }
+}
+
+// MARK: - Time rail
+
+/// What is still ahead, on a line of nodes. The next block is emphasized.
+struct TimeRail: View {
+    let blocks: [DayBlock]
+    let now: Date
+
+    var body: some View {
+        VStack(spacing: 0) {
+            ForEach(Array(blocks.enumerated()), id: \.element.id) { index, block in
+                row(block, first: index == 0, last: index == blocks.count - 1)
+            }
+        }
+    }
+
+    private func row(_ block: DayBlock, first: Bool, last: Bool) -> some View {
+        HStack(alignment: .top, spacing: Space.s3) {
+            Text(Clock.time(block.start))
+                .font(first ? .subheadline.weight(.semibold).monospacedDigit() : .subheadline.monospacedDigit())
+                .foregroundStyle(first ? Theme.ink : Theme.ink2)
+                .frame(width: 42, alignment: .trailing)
+                .padding(.top, 4)
+            ZStack(alignment: .top) {
+                if !last {
+                    Rectangle().fill(Theme.line).frame(width: 1.5).padding(.top, 28)
+                }
+                ZStack {
+                    Circle().fill(first ? Theme.ink : Theme.fill)
+                    Image(systemName: symbol(block)).font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(first ? Theme.onInk : Theme.ink2)
+                }
+                .frame(width: 28, height: 28)
+            }
+            .frame(width: 28)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(block.title).font(first ? .body.weight(.semibold) : .body).foregroundStyle(Theme.ink)
+                Text(detail(block)).font(.footnote).foregroundStyle(Theme.ink2).lineLimit(1)
+            }
+            .padding(.top, 2)
+            Spacer(minLength: Space.s2)
+            Text(Clock.duration(Int(block.end.timeIntervalSince(block.start) / 60)))
+                .font(.footnote.monospacedDigit()).foregroundStyle(Theme.ink2)
+                .padding(.top, 5)
+        }
+        .frame(minHeight: 58, alignment: .top)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func symbol(_ block: DayBlock) -> String {
+        switch block.kind {
+        case .focus: "scope"
+        case .meeting: "calendar"
+        case .workout: "dumbbell"
+        case .meal: "fork.knife"
+        }
+    }
+
+    private func detail(_ block: DayBlock) -> String {
+        let base: String = switch block.kind {
+        case .meeting: "Meeting"
+        default: block.subtitle
+        }
+        return block.postponedMinutes > 0 ? "\(base) · Postponed \(Clock.duration(block.postponedMinutes))" : base
+    }
+}

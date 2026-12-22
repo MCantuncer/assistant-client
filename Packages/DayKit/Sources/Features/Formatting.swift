@@ -1,0 +1,65 @@
+import Domain
+import Foundation
+
+nonisolated enum Clock {
+    static func timeText(_ minute: Int) -> String {
+        let date = DayPlanner.at(minute, on: .now, calendar: .current)
+        return date.formatted(date: .omitted, time: .shortened)
+    }
+
+    static func isSameDay(_ a: Date, _ b: Date) -> Bool { Calendar.current.isDate(a, inSameDayAs: b) }
+
+    static func startOfWeek(_ date: Date = .now) -> Date {
+        Calendar.current.dateInterval(of: .weekOfYear, for: date)?.start ?? Calendar.current.startOfDay(for: date)
+    }
+
+    /// "in 25 min", "now", "2 h ago" style phrase for a block start.
+    static func relative(_ start: Date, end: Date, now: Date = .now) -> String {
+        if start <= now && end > now { return "Now" }
+        let minutes = Int(start.timeIntervalSince(now) / 60)
+        if minutes > 0 { return "In \(minutes.minutesText)" }
+        return start.formatted(date: .omitted, time: .shortened)
+    }
+
+    /// "in 20 min", "in 2 h 50".
+    static func countdown(to start: Date, now: Date = .now) -> String {
+        let minutes = max(Int(start.timeIntervalSince(now) / 60), 0)
+        if minutes < 1 { return "now" }
+        let h = minutes / 60, m = minutes % 60
+        if h == 0 { return "in \(m) min" }
+        return m == 0 ? "in \(h) h" : "in \(h) h \(m)"
+    }
+
+    /// "1 h 30", "45 min".
+    static func duration(_ minutes: Int) -> String {
+        let h = minutes / 60, m = minutes % 60
+        if h == 0 { return "\(m) min" }
+        return m == 0 ? "\(h) h" : "\(h) h \(m)"
+    }
+
+    /// "14:00–15:30" in the phone's time format.
+    static func range(_ start: Date, _ end: Date) -> String {
+        "\(start.formatted(date: .omitted, time: .shortened))–\(end.formatted(date: .omitted, time: .shortened))"
+    }
+
+    static func time(_ date: Date) -> String { date.formatted(date: .omitted, time: .shortened) }
+
+    /// "Tuesday, 22 Dec" for the header overline.
+    static func headerDate(_ date: Date = .now) -> String {
+        date.formatted(.dateTime.weekday(.wide).day().month(.abbreviated))
+    }
+
+    static func weekday(_ date: Date = .now) -> Int { Calendar.current.component(.weekday, from: date) }
+
+    static func isWorkday(_ date: Date = .now) -> Bool { !Calendar.current.isDateInWeekend(date) }
+}
+
+nonisolated extension Int {
+    /// "1 h 20 min", "45 min".
+    var minutesText: String {
+        let h = self / 60, m = self % 60
+        if h > 0 && m > 0 { return "\(h) h \(m) min" }
+        if h > 0 { return "\(h) h" }
+        return "\(m) min"
+    }
+}
