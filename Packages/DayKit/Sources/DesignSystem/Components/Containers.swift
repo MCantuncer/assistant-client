@@ -76,7 +76,7 @@ public struct Screen<Content: View>: View {
             .padding(.horizontal, Space.s4)
             .padding(.bottom, Space.s6)
         }
-        .background(Theme.bg)
+        .background { ScreenLight() }
         .scrollContentBackground(.hidden)
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.large)

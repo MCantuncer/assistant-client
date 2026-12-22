@@ -34,7 +34,7 @@ struct TrainView: View {
                         Button(sessions.contains { $0.endedAt == nil && !$0.manual } ? "Continue Workout" : "Start Workout") {
                             workoutRoutine = todays
                         }
-                        .buttonStyle(.filled(Theme.train))
+                        .buttonStyle(.filled())
                     }
                 }
                 .padding(.top, Space.s3)

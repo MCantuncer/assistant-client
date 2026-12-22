@@ -42,7 +42,7 @@ struct PostponeSheet: View {
             }
             Spacer(minLength: 0)
             Button("Postpone \(minutes.minutesText)") { save() }
-                .buttonStyle(.filled(area.color, large: true))
+                .buttonStyle(.filled(large: true))
         }
         .padding(Space.s4)
         .padding(.top, Space.s2)
@@ -105,7 +105,7 @@ struct CloseDaySheet: View {
                 Button(closed ? "Done" : "Close Day") {
                     if closed { dismiss() } else { close() }
                 }
-                .buttonStyle(.filled(Theme.accent, large: true))
+                .buttonStyle(.filled(large: true))
                 .padding(Space.s4)
             }
             .sensoryFeedback(.success, trigger: closed)

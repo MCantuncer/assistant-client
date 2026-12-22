@@ -2,8 +2,8 @@ import SwiftUI
 import UIKit
 
 // Design tokens from the Day tracker design system (tokens.json v5).
-// "Ink": black, white and gray only. The one color is `signal`, a small dot
-// for what is next or running. Buttons and progress are ink.
+// "Ink" with Ember: neutral ground, white buttons, and one warm accent only
+// where something is earned or next (streak, checks, bars, the next block).
 
 nonisolated extension UIColor {
     public convenience init(hex: UInt32, alpha: CGFloat = 1) {
@@ -38,10 +38,10 @@ nonisolated extension Color {
 /// a small dot for what is next and the label of destructive actions.
 public nonisolated enum Theme {
     // Neutrals
-    public static let bg = Color.themed(dark: 0x0A0A0B, light: 0xF5F5F6)
-    public static let surface = Color.themed(dark: 0x151516, light: 0xFFFFFF)
-    public static let fill = Color.themed(dark: 0x222224, light: 0xEBEBED)
-    public static let line = Color.themed(dark: 0x2B2B2E, light: 0xE1E1E4)
+    public static let bg = Color.themed(dark: 0x0E0E10, light: 0xF5F5F6)
+    public static let surface = Color.themed(dark: 0x1A1A1D, light: 0xFFFFFF)
+    public static let fill = Color.themed(dark: 0x27272A, light: 0xEBEBED)
+    public static let line = Color.themed(dark: 0x303034, light: 0xE1E1E4)
     public static let ink = Color.themed(dark: 0xF2F2F3, light: 0x0A0A0B)
     public static let ink2 = Color.themed(dark: 0x9C9CA3, light: 0x62626A)
     public static let ink3 = Color.themed(dark: 0x87878F, light: 0x6F6F76)
@@ -53,19 +53,25 @@ public nonisolated enum Theme {
     public static let wash = Color.themed(darkWhite: 1, darkAlpha: 0.12, lightWhite: 0, lightAlpha: 0.07)
     /// Unfilled part of a bar.
     public static let track = Color.themed(darkWhite: 1, darkAlpha: 0.10, lightWhite: 0, lightAlpha: 0.08)
-    /// The "next" dot and destructive labels. Nothing else is red.
+    /// Ember: the one color. Only where something is earned or next.
+    public static let ember = Color.themed(dark: 0xFE8169, light: 0xC13F29)
+    /// Circle behind an earned check.
+    public static let emberWash = ember.opacity(0.18)
+    /// Icon on an ember node.
+    public static let onEmber = Color.themed(dark: 0x0A0A0B, light: 0xFFFFFF)
+    /// Destructive labels only.
     public static let signal = Color.themed(dark: 0xFF5A4F, light: 0xC62A20)
     /// Hairline edge of a card in light mode only.
     public static let cardEdge = Color.themed(darkWhite: 0, darkAlpha: 0, lightWhite: 0, lightAlpha: 0.06)
 
-    // Roles kept for screens that still name an area. All draw in ink.
-    public static let accent = ink
-    public static let streak = ink
-    public static let record = ink
-    public static let train = ink
-    public static let eat = ink
-    public static let work = ink
-    public static let water = ink
+    // Roles. Every area draws in the one accent; buttons stay ink.
+    public static let accent = ember
+    public static let streak = ember
+    public static let record = ember
+    public static let train = ember
+    public static let eat = ember
+    public static let work = ember
+    public static let water = ember
     public static let glyph = outline
     public static let onTint = onInk
     public static let danger = signal

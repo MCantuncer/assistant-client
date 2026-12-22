@@ -77,7 +77,7 @@ struct OnboardingFlow: View {
     private var footer: some View {
         VStack(spacing: Space.s2) {
             Button(primaryTitle) { advance() }
-                .buttonStyle(.filled(Theme.accent, large: true))
+                .buttonStyle(.filled(large: true))
                 .sensoryFeedback(.selection, trigger: step)
             if step == lastStep {
                 Button("Change Answers") { step = 1 }

@@ -35,7 +35,7 @@ struct StreaksView: View {
                     GeometryReader { geo in
                         ZStack(alignment: .leading) {
                             Capsule().fill(Theme.track)
-                            Capsule().fill(Theme.ink)
+                            Capsule().fill(Theme.accent)
                                 .frame(width: max(geo.size.width * progress, progress > 0 ? 8 : 0))
                         }
                     }

@@ -5,7 +5,7 @@ public struct FilledButtonStyle: ButtonStyle {
     private let color: Color
     private let large: Bool
 
-    public init(color: Color = Theme.accent, large: Bool = false) {
+    public init(color: Color = Theme.ink, large: Bool = false) {
         self.color = color
         self.large = large
     }
@@ -44,7 +44,7 @@ public struct GrayButtonStyle: ButtonStyle {
 }
 
 extension ButtonStyle where Self == FilledButtonStyle {
-    public static func filled(_ color: Color = Theme.accent, large: Bool = false) -> FilledButtonStyle {
+    public static func filled(_ color: Color = Theme.ink, large: Bool = false) -> FilledButtonStyle {
         FilledButtonStyle(color: color, large: large)
     }
 }

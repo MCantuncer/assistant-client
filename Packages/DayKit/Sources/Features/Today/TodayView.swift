@@ -177,7 +177,7 @@ struct StreakStrip: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s3) {
             HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Image(systemName: "flame").font(.system(size: 18, weight: .semibold)).foregroundStyle(Theme.ink)
+                Image(systemName: "flame").font(.system(size: 18, weight: .semibold)).foregroundStyle(Theme.accent)
                 Text(streak.current > 0 ? "\(streak.current)-day streak" : "Start a streak today")
                     .font(.headline).foregroundStyle(Theme.ink)
                 Spacer()
@@ -224,10 +224,10 @@ struct DayCircle: View {
         ZStack {
             switch state {
             case .closed:
-                Circle().fill(Theme.wash)
-                Image(systemName: "checkmark").font(.system(size: 13, weight: .bold)).foregroundStyle(Theme.ink)
+                Circle().fill(Theme.emberWash)
+                Image(systemName: "checkmark").font(.system(size: 13, weight: .bold)).foregroundStyle(Theme.accent)
             case .today:
-                Circle().strokeBorder(Theme.ink, lineWidth: 2)
+                Circle().strokeBorder(Theme.accent, lineWidth: 2)
                 Text("\(number)").font(.metric(15, weight: .semibold)).foregroundStyle(Theme.ink)
             case .missed:
                 Circle().fill(Theme.fill)
@@ -343,9 +343,9 @@ struct TimeRail: View {
                     Rectangle().fill(Theme.line).frame(width: 1.5).padding(.top, 28)
                 }
                 ZStack {
-                    Circle().fill(first ? Theme.ink : Theme.fill)
+                    Circle().fill(first ? Theme.accent : Theme.fill)
                     Image(systemName: symbol(block)).font(.system(size: 12, weight: .semibold))
-                        .foregroundStyle(first ? Theme.onInk : Theme.ink2)
+                        .foregroundStyle(first ? Theme.onEmber : Theme.ink2)
                 }
                 .frame(width: 28, height: 28)
             }
