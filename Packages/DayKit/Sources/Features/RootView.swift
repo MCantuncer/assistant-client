@@ -46,7 +46,8 @@ enum AppTab: Hashable {
     case today, train, eat, work
 }
 
-/// Debug launch arguments: `-demo` seeds sample data, `-tab <name>` opens a tab.
+/// Debug launch arguments: `-demo` seeds sample data, `-tab <name>` opens a tab,
+/// `-routineIcons` (with `-demo`) adds one routine of every type.
 enum LaunchOptions {
     static var initialTab: AppTab {
         #if DEBUG

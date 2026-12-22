@@ -85,3 +85,26 @@ public enum Appearance: String, CaseIterable, Identifiable, Sendable {
         }
     }
 }
+
+/// An icon per kind of training day, read from the routine's name or focus.
+enum RoutineIcon {
+    private static let rules: [(keys: [String], icon: IconTile.Icon)] = [
+        (["full"], .routine(.fullBody)),
+        (["push", "chest"], .routine(.push)),
+        (["pull", "back"], .routine(.pull)),
+        (["leg", "squat"], .routine(.legs)),
+        (["upper"], .routine(.upper)),
+        (["lower", "glute"], .routine(.lower)),
+        (["core", "abs"], .symbol("figure.core.training")),
+        (["cardio", "conditioning"], .symbol("figure.run")),
+        (["mobility", "stretch"], .symbol("figure.flexibility")),
+    ]
+
+    static func icon(for name: String, focus: String = "") -> IconTile.Icon {
+        // The name decides first ("Upper" with a chest-and-back focus is Upper); the focus is a fallback.
+        for text in [name.lowercased(), focus.lowercased()] {
+            if let rule = rules.first(where: { rule in rule.keys.contains { text.contains($0) } }) { return rule.icon }
+        }
+        return .symbol("dumbbell.fill")
+    }
+}
