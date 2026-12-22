@@ -112,6 +112,17 @@ struct OnboardingFlow: View {
 
 // MARK: - Shared pieces
 
+extension Set {
+    /// Adds or removes an answer, but never removes the last one.
+    mutating func toggle(_ element: Element) {
+        if contains(element) {
+            if count > 1 { remove(element) }
+        } else {
+            insert(element)
+        }
+    }
+}
+
 struct QuestionTitle: View {
     let title: String
     let helper: String
@@ -149,9 +160,12 @@ struct WelcomePage: View {
 struct GoalQuestion: View {
     @Binding var answers: InterviewAnswers
     var body: some View {
-        QuestionTitle(title: "What's Your Main Goal?", helper: "This sets your rep ranges, protein and how the plan progresses.")
+        QuestionTitle(
+            title: "What Are Your Goals?",
+            helper: "Choose all that apply. They set your rep ranges, protein, calories and how the plan progresses."
+        )
         ForEach(TrainingGoal.allCases) { goal in
-            ChoiceRow(title: goal.title, symbol: goal.symbol, selected: answers.goal == goal) { answers.goal = goal }
+            ChoiceRow(title: goal.title, symbol: goal.symbol, selected: answers.goals.contains(goal)) { answers.goals.toggle(goal) }
         }
     }
 }
@@ -174,9 +188,9 @@ struct DaysQuestion: View {
             }
         }
         .sensoryFeedback(.selection, trigger: answers.daysPerWeek)
-        ListLabel("When Do You Like to Train?")
+        ListLabel("When Can You Train? Choose All That Work.")
         ForEach(InterviewAnswers.TrainingTime.allCases) { t in
-            ChoiceRow(title: t.title, selected: answers.trainingTime == t) { answers.trainingTime = t }
+            ChoiceRow(title: t.title, selected: answers.trainingTimes.contains(t)) { answers.trainingTimes.toggle(t) }
         }
     }
 }
@@ -184,9 +198,9 @@ struct DaysQuestion: View {
 struct EquipmentQuestion: View {
     @Binding var answers: InterviewAnswers
     var body: some View {
-        QuestionTitle(title: "Where Do You Train?", helper: "The app picks exercises you can do with what you have.")
+        QuestionTitle(title: "What Can You Train With?", helper: "Choose all that apply. The app picks the best exercises from what you have.")
         ForEach(Equipment.allCases) { e in
-            ChoiceRow(title: e.title, symbol: e.symbol, selected: answers.equipment == e) { answers.equipment = e }
+            ChoiceRow(title: e.title, symbol: e.symbol, selected: answers.equipment.contains(e)) { answers.equipment.toggle(e) }
         }
     }
 }

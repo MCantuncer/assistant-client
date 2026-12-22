@@ -18,10 +18,15 @@ public struct InterviewAnswers: Equatable, Sendable {
         }
     }
 
-    public var goal: TrainingGoal = .buildMuscle
+    /// Every goal that applies. The first in `TrainingGoal.allCases` order leads
+    /// the training style; protein and calories consider all of them.
+    public var goals: Set<TrainingGoal> = [.buildMuscle]
     public var daysPerWeek = 3
-    public var trainingTime: TrainingTime = .evening
-    public var equipment: Equipment = .gym
+    /// Every time of day that works, in any order. The plan uses the first one
+    /// that is free on a given day.
+    public var trainingTimes: Set<TrainingTime> = [.evening]
+    /// Everything available. Exercises are picked from the best of them.
+    public var equipment: Set<Equipment> = [.gym]
     public var sessionMinutes = 60
     public var bodyWeightKg: Double = 75
     public var mealsPerDay = 3
@@ -37,6 +42,11 @@ public struct InterviewAnswers: Equatable, Sendable {
     public var sleepTime = 23 * 60
 
     public init() {}
+
+    /// The goal that sets rep ranges, progression and the approach.
+    public var goal: TrainingGoal {
+        TrainingGoal.allCases.first { goals.contains($0) } ?? .buildMuscle
+    }
 }
 
 /// The plan the app writes from the answers. Plain values; saved by PlanStore.
@@ -73,7 +83,10 @@ public struct GeneratedPlan: Equatable, Sendable {
     }
 
     public var splitName: String
-    public var trainingTime: Int
+    /// Start minutes for training, earliest first; the day planner uses the first free one.
+    public var trainingTimes: [Int]
+    /// The first choice.
+    public var trainingTime: Int { trainingTimes.first ?? 18 * 60 }
     public var routines: [RoutinePlan]
     public var meals: [Meal]
     public var proteinTargetG: Double
@@ -149,8 +162,8 @@ public enum PlanBuilder {
             }
         }
 
-        let protein = proteinTarget(goal: a.goal, weightKg: a.bodyWeightKg)
-        let kcal = a.tracksCalories ? calorieTarget(goal: a.goal, weightKg: a.bodyWeightKg) : 0
+        let protein = proteinTarget(goals: a.goals, weightKg: a.bodyWeightKg)
+        let kcal = a.tracksCalories ? calorieTarget(goals: a.goals, weightKg: a.bodyWeightKg) : 0
         let meals = mealPlan(a, protein: protein, kcal: kcal)
         let water = ((a.bodyWeightKg * 35) / 100).rounded() * 100
 
@@ -166,7 +179,7 @@ public enum PlanBuilder {
 
         return GeneratedPlan(
             splitName: splitName,
-            trainingTime: trainingMinute(a),
+            trainingTimes: trainingMinutes(a),
             routines: routines,
             meals: meals,
             proteinTargetG: protein,
@@ -203,6 +216,22 @@ public enum PlanBuilder {
         return ((weightKg * perKg) / 5).rounded() * 5
     }
 
+    /// The highest target among the goals.
+    public static func proteinTarget(goals: Set<TrainingGoal>, weightKg: Double) -> Double {
+        (goals.isEmpty ? [.buildMuscle] : goals).map { proteinTarget(goal: $0, weightKg: weightKg) }.max() ?? 0
+    }
+
+    /// Losing fat wins over gaining; losing fat while building muscle or strength
+    /// is a slower cut (recomposition).
+    public static func calorieTarget(goals: Set<TrainingGoal>, weightKg: Double) -> Double {
+        if goals.contains(.loseFat), !goals.isDisjoint(with: [.buildMuscle, .getStronger]) {
+            return ((weightKg * 31 * 0.9) / 50).rounded() * 50
+        }
+        if goals.contains(.loseFat) { return calorieTarget(goal: .loseFat, weightKg: weightKg) }
+        let lead = TrainingGoal.allCases.first { goals.contains($0) } ?? .buildMuscle
+        return calorieTarget(goal: lead, weightKg: weightKg)
+    }
+
     public static func calorieTarget(goal: TrainingGoal, weightKg: Double) -> Double {
         let maintenance = weightKg * 31
         let factor: Double = switch goal {
@@ -213,12 +242,18 @@ public enum PlanBuilder {
         return ((maintenance * factor) / 50).rounded() * 50
     }
 
-    public static func trainingMinute(_ a: InterviewAnswers) -> Int {
-        switch a.trainingTime {
+    public static func trainingMinute(_ time: InterviewAnswers.TrainingTime, _ a: InterviewAnswers) -> Int {
+        switch time {
         case .morning: a.wakeTime + 30
         case .midday: 12 * 60 + 15
         case .evening: a.workEnd + 30
         }
+    }
+
+    /// Start times for every chosen time of day, earliest first. Never empty.
+    public static func trainingMinutes(_ a: InterviewAnswers) -> [Int] {
+        let times = a.trainingTimes.isEmpty ? [.evening] : a.trainingTimes
+        return InterviewAnswers.TrainingTime.allCases.filter(times.contains).map { trainingMinute($0, a) }
     }
 
     public static func mealPlan(_ a: InterviewAnswers, protein: Double, kcal: Double) -> [GeneratedPlan.Meal] {
@@ -254,7 +289,7 @@ public enum PlanBuilder {
             .init(title: "Train \(a.daysPerWeek) Days a Week", detail: "Complete 85% of planned workouts for 12 weeks."),
         ]
         let firstWeighted = routines.flatMap(\.items).first { $0.startWeightKg != nil }
-        if a.goal == .loseFat {
+        if a.goals.contains(.loseFat) {
             goals.append(.init(title: "Lose 4 to 6 kg", detail: "About half a kilogram a week, keeping every lift."))
         } else if let item = firstWeighted, let name = ExerciseLibrary.byKey(item.exerciseKey)?.name {
             let gain = a.goal == .getStronger ? 15 : 10

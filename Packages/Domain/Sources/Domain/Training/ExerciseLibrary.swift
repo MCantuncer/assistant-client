@@ -147,4 +147,10 @@ public enum ExerciseLibrary {
     public static func pick(_ pattern: Pattern, for equipment: Equipment) -> ExerciseTemplate? {
         all.first { $0.pattern == pattern && $0.equipment.contains(equipment) }
     }
+
+    /// The best exercise for a pattern with any of the given equipment. The library
+    /// lists the stronger option first, so a gym lift wins over a home variant.
+    public static func pick(_ pattern: Pattern, for equipment: Set<Equipment>) -> ExerciseTemplate? {
+        all.first { $0.pattern == pattern && !$0.equipment.isDisjoint(with: equipment.isEmpty ? [.bodyweight] : equipment) }
+    }
 }

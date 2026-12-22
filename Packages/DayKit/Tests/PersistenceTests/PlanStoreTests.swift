@@ -39,4 +39,45 @@ struct PlanStoreTests {
         #expect(try context.fetchCount(FetchDescriptor<SetLog>()) == 1)
         #expect(try context.fetch(FetchDescriptor<Routine>()).map(\.name).sorted() == ["Lower", "Upper"])
     }
+
+    @Test func severalAnswersAreStored() throws {
+        let container = try AppStore.makeContainer(inMemory: true)
+        let context = container.mainContext
+        var answers = InterviewAnswers()
+        answers.goals = [.buildMuscle, .loseFat]
+        answers.equipment = [.gym, .bodyweight]
+        answers.trainingTimes = [.morning, .evening]
+        let plan = PlanBuilder.build(answers)
+        try PlanStore.apply(plan, answers: answers, to: context)
+
+        let profile = try #require(try context.fetch(FetchDescriptor<Profile>()).first)
+        #expect(profile.goals == [.buildMuscle, .loseFat])
+        #expect(profile.goal == .buildMuscle)
+        #expect(profile.equipmentSet == [.gym, .bodyweight])
+        #expect(profile.trainingCandidates == plan.trainingTimes)
+    }
+
+    @Test func aVersionOneStoreOpensAsVersionTwo() throws {
+        let url = FileManager.default.temporaryDirectory.appending(path: "v1-\(UUID().uuidString).store")
+        defer { try? FileManager.default.removeItem(at: url) }
+
+        do {
+            let schema = Schema(versionedSchema: SchemaV1.self)
+            let container = try ModelContainer(for: schema, configurations: [ModelConfiguration(schema: schema, url: url)])
+            let profile = SchemaV1.Profile()
+            profile.goalRaw = TrainingGoal.getStronger.rawValue
+            profile.onboardingDone = true
+            container.mainContext.insert(profile)
+            try container.mainContext.save()
+        }
+
+        let schema = Schema(versionedSchema: SchemaV2.self)
+        let container = try ModelContainer(
+            for: schema, migrationPlan: AppMigrationPlan.self, configurations: [ModelConfiguration(schema: schema, url: url)]
+        )
+        let profile = try #require(try container.mainContext.fetch(FetchDescriptor<Profile>()).first)
+        #expect(profile.onboardingDone)
+        #expect(profile.goals == [.getStronger])
+        #expect(profile.trainingCandidates == [profile.trainingTime])
+    }
 }
