@@ -14,6 +14,7 @@ struct EatView: View {
     @Query private var postponements: [Postponement]
     @State private var editing: PlannedMeal?
     @State private var postponing = false
+    @State private var showSettings = false
 
     var body: some View {
         TimelineView(.everyMinute) { timeline in
@@ -22,6 +23,7 @@ struct EatView: View {
         .sheet(item: $editing) { meal in
             QuickEditMealSheet(meal: meal).presentationDetents([.medium])
         }
+        .navigationDestination(isPresented: $showSettings) { SettingsView() }
         .sheet(isPresented: $postponing) {
             PostponeSheet(area: .eat).presentationDetents([.height(360)])
         }
@@ -37,7 +39,12 @@ struct EatView: View {
         let next = meals.first { !logged.contains($0.name) }
 
         return TabScreen(title: "Eat", overline: Clock.headerDate(now)) {
-            EmptyView()
+            Menu {
+                Button("Settings", systemImage: "gearshape") { showSettings = true }
+            } label: {
+                HeaderButtonLabel()
+            }
+            .accessibilityLabel("More")
         } content: {
             MetersCard(
                 protein: profile?.tracksProtein ?? true ? (protein, profile?.proteinTargetG ?? 0) : nil,
@@ -106,11 +113,11 @@ struct MetersCard: View {
         Card {
             HStack(alignment: .top, spacing: 0) {
                 if let protein {
-                    meter("Protein", value: "\(Int(protein.value))", goal: "/ \(Int(protein.goal)) g",
+                    meter("Protein", symbol: "bolt", value: "\(Int(protein.value))", goal: "/ \(Int(protein.goal)) g",
                           progress: protein.goal > 0 ? protein.value / protein.goal : 0)
                     Rectangle().fill(Theme.line).frame(width: 0.5).padding(.horizontal, Space.s4)
                 }
-                meter("Water", value: String(format: "%.1f", water.value / 1000), goal: String(format: "/ %.1f L", water.goal / 1000),
+                meter("Water", symbol: "drop", value: String(format: "%.1f", water.value / 1000), goal: String(format: "/ %.1f L", water.goal / 1000),
                       progress: water.goal > 0 ? water.value / water.goal : 0)
             }
             .fixedSize(horizontal: false, vertical: true)
@@ -127,9 +134,15 @@ struct MetersCard: View {
         }
     }
 
-    private func meter(_ title: String, value: String, goal: String, progress: Double) -> some View {
+    private func meter(_ title: String, symbol: String, value: String, goal: String, progress: Double) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(title).font(.footnote.weight(.semibold)).foregroundStyle(Theme.ink2)
+            Label {
+                Text(title)
+            } icon: {
+                Image(systemName: symbol).font(.system(size: 11, weight: .semibold))
+            }
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(Theme.ink2)
             HStack(alignment: .firstTextBaseline, spacing: 4) {
                 Text(value).font(.metric(28)).foregroundStyle(Theme.ink)
                 Text(goal).font(.footnote).foregroundStyle(Theme.ink2)
@@ -151,10 +164,14 @@ struct MealRow: View {
 
     var body: some View {
         HStack(spacing: Space.s3) {
-            Button(action: open) {
+            Button {
+                if log == nil { open() }
+            } label: {
                 HStack(spacing: Space.s3) {
                     Text(Clock.timeText(meal.time))
                         .font(.subheadline.monospacedDigit()).foregroundStyle(Theme.ink2)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
                         .frame(width: 42, alignment: .leading)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(meal.name).font(.body).foregroundStyle(log == nil ? Theme.ink : Theme.ink2)
@@ -165,7 +182,6 @@ struct MealRow: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .disabled(log != nil)
 
             Button {
                 if log == nil { logAsPlanned() } else { undo() }

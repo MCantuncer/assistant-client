@@ -334,6 +334,8 @@ struct TimeRail: View {
             Text(Clock.time(block.start))
                 .font(first ? .subheadline.weight(.semibold).monospacedDigit() : .subheadline.monospacedDigit())
                 .foregroundStyle(first ? Theme.ink : Theme.ink2)
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
                 .frame(width: 42, alignment: .trailing)
                 .padding(.top, 4)
             ZStack(alignment: .top) {
