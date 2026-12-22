@@ -37,6 +37,33 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             | tee build.log | grep -E "error:|warning: .*(Swift|concurrency)|Test .* (passed|failed)|\*\* (BUILD|TEST)" || true
           grep -q "TEST SUCCEEDED" build.log
+      - name: Screenshots with sample data
+        run: |
+          UDID=${{ steps.sim.outputs.udid }}
+          APP=$(find ~/Library/Developer/Xcode/DerivedData -path "*Debug-iphonesimulator/DayTracker.app" -maxdepth 6 | head -1)
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl ui "$UDID" appearance dark
+          xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 || true
+          mkdir -p shots
+          xcrun simctl uninstall "$UDID" com.mcantuncer.daytracker || true
+          xcrun simctl install "$UDID" "$APP"
+          xcrun simctl launch "$UDID" com.mcantuncer.daytracker
+          sleep 6
+          xcrun simctl io "$UDID" screenshot shots/0-onboarding.png
+          xcrun simctl terminate "$UDID" com.mcantuncer.daytracker || true
+          xcrun simctl uninstall "$UDID" com.mcantuncer.daytracker
+          xcrun simctl install "$UDID" "$APP"
+          for TAB in today train eat work; do
+            xcrun simctl launch --terminate-running-process "$UDID" com.mcantuncer.daytracker -demo -tab $TAB
+            sleep 6
+            xcrun simctl io "$UDID" screenshot "shots/$TAB.png"
+          done
+      - name: Upload screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: shots
       - name: Upload log
         if: failure()
         uses: actions/upload-artifact@v4

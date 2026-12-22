@@ -1,0 +1,62 @@
+import Foundation
+import SwiftData
+
+/// Sample data for screenshots and the simulator. Only runs with the `-demo`
+/// launch argument and an empty store; never on a normal launch.
+enum DemoSeed {
+    static var isRequested: Bool { ProcessInfo.processInfo.arguments.contains("-demo") }
+
+    static var initialTab: AppTab {
+        let args = ProcessInfo.processInfo.arguments
+        guard let i = args.firstIndex(of: "-tab"), args.indices.contains(i + 1) else { return .today }
+        switch args[i + 1] {
+        case "train": return .train
+        case "eat": return .eat
+        case "work": return .work
+        default: return .today
+        }
+    }
+
+    static func seedIfNeeded(_ context: ModelContext) {
+        guard isRequested, (try? context.fetchCount(FetchDescriptor<Profile>())) == 0 else { return }
+        let answers = InterviewAnswers()
+        try? PlanStore.apply(PlanBuilder.build(answers), answers: answers, to: context)
+
+        let cal = Calendar.current
+        let today = cal.startOfDay(for: .now)
+        for offset in 1...12 {
+            let day = cal.date(byAdding: .day, value: -offset, to: today)!
+            context.insert(DayClose(day: day, trainDone: offset % 2 == 0, eatDone: true, workDone: offset % 3 != 0, restDay: offset % 2 == 1))
+        }
+
+        // Three past weeks of sessions for every routine.
+        let routines = (try? context.fetch(FetchDescriptor<Routine>())) ?? []
+        for week in 1...3 {
+            for routine in routines {
+                let date = cal.date(byAdding: .day, value: -7 * week + routine.order, to: today)!.addingTimeInterval(18 * 3600)
+                let session = WorkoutSession(routineName: routine.name, startedAt: date)
+                session.endedAt = date.addingTimeInterval(3600)
+                context.insert(session)
+                for item in routine.orderedItems {
+                    guard let e = item.exercise else { continue }
+                    let w = max((e.workingWeightKg ?? 0) - Double(week - 1) * e.incrementKg, 0)
+                    for s in 0..<item.sets {
+                        let log = SetLog(exerciseKey: e.key, weightKg: w, reps: item.repHigh - s, loggedAt: date.addingTimeInterval(Double(s) * 150))
+                        context.insert(log)
+                        log.session = session
+                    }
+                }
+            }
+        }
+
+        let meals = (try? context.fetch(FetchDescriptor<PlannedMeal>(sortBy: [SortDescriptor(\.time)]))) ?? []
+        if let first = meals.first {
+            context.insert(MealLog(day: .now, mealName: first.name, proteinG: first.proteinG, kcal: first.kcal, asPlanned: true))
+        }
+        context.insert(WaterLog(day: .now, ml: 750))
+        let focus = FocusSession(kind: "Deep Work", start: .now.addingTimeInterval(-5400))
+        focus.end = .now.addingTimeInterval(-1800)
+        context.insert(focus)
+        try? context.save()
+    }
+}

@@ -2,8 +2,9 @@ import SwiftData
 import SwiftUI
 
 struct RootView: View {
+    @Environment(\.modelContext) private var context
     @Query private var profiles: [Profile]
-    @State private var tab: AppTab = .today
+    @State private var tab: AppTab = DemoSeed.initialTab
 
     var body: some View {
         Group {
@@ -27,6 +28,7 @@ struct RootView: View {
             }
         }
         .background(Theme.bg)
+        .onAppear { DemoSeed.seedIfNeeded(context) }
     }
 }
 
