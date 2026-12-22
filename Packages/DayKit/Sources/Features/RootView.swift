@@ -62,4 +62,12 @@ enum LaunchOptions {
         return .today
         #endif
     }
+    /// `-week` opens Today on Week (screenshots only; users always start on Day).
+    static var startsOnWeek: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.arguments.contains("-week")
+        #else
+        false
+        #endif
+    }
 }

@@ -27,7 +27,7 @@ struct TodayView: View {
     @State private var showClose = false
     @State private var route: Route?
     /// Day or Week. Kept while the app runs; a cold start opens on Day.
-    @State private var mode: TodayMode = .day
+    @State private var mode: TodayMode = LaunchOptions.startsOnWeek ? .week : .day
     @State private var dayAhead: DayAhead?
 
     enum Route: Hashable { case progress, settings }
