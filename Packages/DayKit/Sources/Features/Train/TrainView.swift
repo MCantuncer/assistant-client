@@ -52,7 +52,7 @@ struct TrainView: View {
                 ForEach(routines) { r in
                     NavigationLink { RoutineDetailView(routine: r) } label: {
                         HStack(spacing: Space.s3) {
-                            IconTile(symbol: RoutineIcon.symbol(for: r.name, focus: r.focus), color: Theme.train)
+                            IconTile(icon: RoutineIcon.icon(for: r.name, focus: r.focus), color: Theme.train)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(r.name).font(.body).foregroundStyle(Theme.ink)
                                 Text("\(r.items.count) exercises · \(r.weekdays.sorted().map(PlanReviewPage.weekdayShort).joined(separator: ", "))")

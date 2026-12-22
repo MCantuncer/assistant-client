@@ -73,17 +73,17 @@ jobs:
           xcrun simctl terminate "$UDID" $BUNDLE || true
           xcrun simctl uninstall "$UDID" $BUNDLE
           xcrun simctl install "$UDID" "$APP"
+          xcrun simctl launch "$UDID" $BUNDLE -demo -tab train -routineIcons
+          sleep 6
+          xcrun simctl io "$UDID" screenshot shots/routine-icons.png
+          xcrun simctl terminate "$UDID" $BUNDLE || true
+          xcrun simctl uninstall "$UDID" $BUNDLE
+          xcrun simctl install "$UDID" "$APP"
           for TAB in today train eat work; do
             xcrun simctl launch --terminate-running-process "$UDID" $BUNDLE -demo -tab $TAB
             sleep 6
             xcrun simctl io "$UDID" screenshot "shots/$TAB.png"
           done
-          xcrun simctl terminate "$UDID" $BUNDLE || true
-          xcrun simctl uninstall "$UDID" $BUNDLE
-          xcrun simctl install "$UDID" "$APP"
-          xcrun simctl launch "$UDID" $BUNDLE -demo -tab train -routineIcons
-          sleep 6
-          xcrun simctl io "$UDID" screenshot shots/routine-icons.png
           cd shots
           for f in *.png; do
             sips -Z 900 -s format jpeg -s formatOptions 70 "$f" --out "${f%.png}.jpg" >/dev/null

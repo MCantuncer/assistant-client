@@ -2,23 +2,43 @@ import SwiftUI
 
 /// Icon tile: a light wash of the color with a colored glyph, never solid paint.
 public struct IconTile: View {
-    private let symbol: String
+    /// An SF Symbol, or one of the app's own training icons.
+    public enum Icon: Equatable, Sendable {
+        case symbol(String)
+        case routine(RoutineGlyph)
+    }
+
+    private let icon: Icon
     private let color: Color
     private let size: CGFloat
 
-    public init(symbol: String, color: Color, size: CGFloat = 30) {
-        self.symbol = symbol
+    public init(icon: Icon, color: Color, size: CGFloat = 30) {
+        self.icon = icon
         self.color = color
         self.size = size
     }
 
+    public init(symbol: String, color: Color, size: CGFloat = 30) {
+        self.init(icon: .symbol(symbol), color: color, size: size)
+    }
+
     public var body: some View {
-        Image(systemName: symbol)
-            .font(.system(size: size * 0.48, weight: .semibold))
-            .foregroundStyle(color)
+        image
             .frame(width: size, height: size)
             .background(color.opacity(0.22), in: RoundedRectangle(cornerRadius: size > 34 ? Radius.md : Radius.sm, style: .continuous))
             .accessibilityHidden(true)
+    }
+
+    @ViewBuilder private var image: some View {
+        switch icon {
+        case let .symbol(name):
+            Image(systemName: name)
+                .font(.system(size: size * 0.48, weight: .semibold))
+                .foregroundStyle(color)
+        case let .routine(glyph):
+            RoutineGlyphView(glyph, color: color)
+                .frame(width: size * 0.7, height: size * 0.7)
+        }
     }
 }
 
