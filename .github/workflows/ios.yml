@@ -59,6 +59,13 @@ jobs:
             sleep 6
             xcrun simctl io "$UDID" screenshot "shots/$TAB.png"
           done
+      - name: Print small screenshots
+        run: |
+          cd shots
+          for f in *.png; do
+            sips -Z 900 -s format jpeg -s formatOptions 70 "$f" --out "${f%.png}.jpg" >/dev/null
+            echo "SHOT-BEGIN ${f%.png}"; base64 -i "${f%.png}.jpg" | tr -d '\n'; echo; echo "SHOT-END"
+          done
       - name: Upload screenshots
         uses: actions/upload-artifact@v4
         with:
