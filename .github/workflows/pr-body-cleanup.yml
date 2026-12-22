@@ -1,0 +1,59 @@
+name: PR description cleanup
+
+# Removes tool attribution (hidden markers, "Generated with/by Claude Code"
+# footers, session links) from pull request descriptions. Edits made with
+# GITHUB_TOKEN do not trigger workflows, so this cannot loop.
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  pull-requests: write
+
+concurrency:
+  group: pr-body-cleanup-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  clean:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Strip attribution from the description
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        shell: python
+        run: |
+          import json, os, re, subprocess
+
+          repo, pr = os.environ["REPO"], os.environ["PR"]
+          # Read the live body: the event payload can be older than a later edit.
+          body = subprocess.run(
+              ["gh", "api", f"repos/{repo}/pulls/{pr}", "--jq", ".body // \"\""],
+              check=True, capture_output=True, text=True,
+          ).stdout
+
+          patterns = [
+              r"<!--\s*claude-[^>]*-->[ \t]*\n?",
+              r"\n*(?:-{3,}|\*{3,})?\s*\n*_?(?:🤖\s*)?Generated (?:with|by) \[Claude Code\]\([^)]*\)_?[ \t]*",
+              r"\n*https://claude\.ai/code/session_\S+[ \t]*",
+              r"(?im)^\s*Co-Authored-By:\s*Claude.*$\n?",
+          ]
+          cleaned = body
+          for p in patterns:
+              cleaned = re.sub(p, "", cleaned)
+          cleaned = cleaned.strip() + "\n"
+
+          if cleaned.strip() == body.strip():
+              print("Nothing to remove.")
+          else:
+              subprocess.run(
+                  ["gh", "api", "-X", "PATCH", f"repos/{repo}/pulls/{pr}", "--input", "-"],
+                  input=json.dumps({"body": cleaned}), check=True, text=True,
+                  stdout=subprocess.DEVNULL,
+              )
+              print("Removed attribution from the description.")
