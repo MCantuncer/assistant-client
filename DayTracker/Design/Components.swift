@@ -143,14 +143,15 @@ struct Meter: View {
     let goal: Double
     let unit: String
     let color: Color
+    var decimals = 0
 
     var body: some View {
         let p = goal > 0 ? min(value / goal, 1) : 0
         VStack(alignment: .leading, spacing: Space.s2) {
             Text(title).font(.footnote.weight(.semibold)).foregroundStyle(color)
             HStack(alignment: .firstTextBaseline, spacing: 4) {
-                Text(value, format: .number.precision(.fractionLength(0))).font(.metricLG).foregroundStyle(Theme.ink)
-                Text("/ \(Int(goal)) \(unit)").font(.subheadline).foregroundStyle(Theme.ink2)
+                Text(value, format: .number.precision(.fractionLength(decimals))).font(.metricLG).foregroundStyle(Theme.ink)
+                Text("/ \(goal.formatted(.number.precision(.fractionLength(decimals)))) \(unit)").font(.subheadline).foregroundStyle(Theme.ink2)
             }
             GeometryReader { geo in
                 ZStack(alignment: .leading) {

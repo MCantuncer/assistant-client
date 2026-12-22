@@ -186,7 +186,7 @@ struct RingsCard: View {
             HStack(spacing: 0) {
                 ring(.train, data.trainProgress, data.routine == nil ? "Rest" : data.workoutDone ? "Done" : "\(data.setsLogged)/\(data.setsPlanned)")
                 ring(.eat, data.eatProgress, data.profile.tracksProtein ? "\(Int(data.proteinToday)) g" : "\(data.mealsLogged.count)/\(data.mealCount)")
-                ring(.work, data.workProgress, data.focusPlannedToday == 0 ? "Off" : "\(data.focusDoneToday / 60)h \(data.focusDoneToday % 60)m")
+                ring(.work, data.workProgress, data.focusPlannedToday == 0 ? "Off" : data.focusDoneToday.minutesText)
             }
         }
     }

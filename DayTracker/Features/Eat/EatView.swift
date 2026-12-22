@@ -22,7 +22,7 @@ struct EatView: View {
                     Card { Meter(title: "Protein", value: protein, goal: profile?.proteinTargetG ?? 0, unit: "g", color: Theme.eat) }
                 }
                 Card {
-                    Meter(title: "Water", value: water / 1000, goal: (profile?.waterTargetMl ?? 0) / 1000, unit: "L", color: Theme.water)
+                    Meter(title: "Water", value: water / 1000, goal: (profile?.waterTargetMl ?? 0) / 1000, unit: "L", color: Theme.water, decimals: 1)
                 }
             }
             .padding(.top, Space.s2)
