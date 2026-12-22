@@ -26,8 +26,42 @@ public final class Profile {
     public var sleepTime: Int = 23 * 60
     public var onboardingDone: Bool = false
     public var createdAt: Date = Date.now
+    // Added in SchemaV2: several answers per question.
+    public var goalsRaw: [String] = []
+    public var equipmentRaws: [String] = []
+    /// Training start minutes in order of preference. `trainingTime` is the first choice.
+    public var trainingTimes: [Int] = []
 
     public init() {}
+
+    /// All goals; falls back to the lead goal for profiles saved before V2.
+    public var goals: Set<TrainingGoal> {
+        get {
+            let stored = Set(goalsRaw.compactMap(TrainingGoal.init(rawValue:)))
+            return stored.isEmpty ? [goal] : stored
+        }
+        set {
+            goalsRaw = TrainingGoal.allCases.filter(newValue.contains).map(\.rawValue)
+            goal = TrainingGoal.allCases.first { newValue.contains($0) } ?? .buildMuscle
+        }
+    }
+
+    /// All equipment; falls back to the single choice for profiles saved before V2.
+    public var equipmentSet: Set<Equipment> {
+        get {
+            let stored = Set(equipmentRaws.compactMap(Equipment.init(rawValue:)))
+            return stored.isEmpty ? [equipment] : stored
+        }
+        set {
+            equipmentRaws = Equipment.allCases.filter(newValue.contains).map(\.rawValue)
+            equipment = Equipment.allCases.first { newValue.contains($0) } ?? .gym
+        }
+    }
+
+    /// The first choice (editable in Settings) followed by the other chosen times.
+    public var trainingCandidates: [Int] {
+        [trainingTime] + trainingTimes.filter { $0 != trainingTime }
+    }
 
     public var goal: TrainingGoal {
         get { TrainingGoal(rawValue: goalRaw) ?? .buildMuscle }

@@ -68,6 +68,16 @@ struct DayPlannerTests {
         #expect(workout.postponedMinutes == 20)
     }
 
+    @Test func workoutMovesToTheNextTimeWhenAMeetingClashes() throws {
+        var input = DayPlanInput(day: day)
+        input.workout = .init(name: "Push", focus: "", minutes: 60, done: false)
+        input.trainingTimes = [7 * 60 + 30, 12 * 60 + 15, 18 * 60 + 30]
+        input.meetings = [MeetingInput(id: "1", title: "Early Call", calendar: "Work", start: at(7), end: at(8))]
+        let blocks = DayPlanner.plan(input, calendar: cal)
+        let workout = try #require(blocks.first { $0.area == .train })
+        #expect(workout.start == at(12, 15))
+    }
+
     @Test func postponeMovesOnlyNextUnloggedMeal() {
         let meals = [MealInput(name: "Breakfast", detail: "", time: 8 * 60, logged: true),
                      MealInput(name: "Lunch", detail: "", time: 13 * 60, logged: false),

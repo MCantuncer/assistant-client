@@ -76,7 +76,7 @@ struct PlanReviewPage: View {
                         .font(.subheadline).foregroundStyle(Theme.ink2)
                 }
             }
-            Text("At \(Clock.timeText(plan.trainingTime)), \(answers.sessionMinutes) min")
+            Text("At \(plan.trainingTimes.map(Clock.timeText).formatted(.list(type: .or))), \(answers.sessionMinutes) min")
                 .font(.footnote).foregroundStyle(Theme.ink3)
         }
 
