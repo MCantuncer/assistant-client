@@ -81,7 +81,7 @@ struct CloseDaySheet: View {
                     InsetGroup {
                         row(.train, data.routine == nil ? "Rest day" : data.workoutDone ? "\(data.routine?.name ?? "Workout") done" : "Not done today", data.routine == nil || data.workoutDone)
                         RowDivider(inset: 58)
-                        row(.eat, data.profile.tracksProtein ? "\(Int(data.proteinToday)) of \(Int(data.profile.proteinTargetG)) g protein" : "\(data.mealsLogged.count) of \(data.mealCount) meals", data.eatProgress >= 0.8)
+                        row(.eat, eatSummary, data.eatProgress >= 0.8)
                         RowDivider(inset: 58)
                         row(.work, data.focusPlannedToday == 0 ? "Day off" : "\(data.focusDoneToday.minutesText) of focus", data.workProgress >= 0.8)
                     }
@@ -110,6 +110,12 @@ struct CloseDaySheet: View {
             }
             .sensoryFeedback(.success, trigger: closed)
         }
+    }
+
+    private var eatSummary: String {
+        data.profile.tracksProtein
+            ? "\(Int(data.proteinToday)) of \(Int(data.profile.proteinTargetG)) g protein"
+            : "\(data.mealsLogged.count) of \(data.mealCount) meals"
     }
 
     private func row(_ area: Area, _ text: String, _ done: Bool) -> some View {

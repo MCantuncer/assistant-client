@@ -77,24 +77,54 @@ public struct FocusInput: Sendable, Equatable {
     }
 }
 
+/// Everything the planner needs to lay out one day.
+public struct DayPlanInput: Sendable {
+    public struct Workout: Sendable, Equatable {
+        public var name: String
+        public var focus: String
+        public var minutes: Int
+        public var done: Bool
+
+        public init(name: String, focus: String, minutes: Int, done: Bool) {
+            self.name = name
+            self.focus = focus
+            self.minutes = minutes
+            self.done = done
+        }
+    }
+
+    public var day: Date
+    public var workout: Workout?
+    public var trainingTime = 18 * 60
+    public var meals: [MealInput] = []
+    public var meetings: [MeetingInput] = []
+    public var focus: [FocusInput] = []
+    public var workStart = 9 * 60
+    public var workEnd = 18 * 60
+    /// Minutes each area was postponed today.
+    public var postponed: [Area: Int] = [:]
+
+    public init(day: Date) {
+        self.day = day
+    }
+}
+
 /// Lays out today's plan: workout, meals, meetings, and focus blocks in open time.
 public enum DayPlanner {
     public static func at(_ minute: Int, on day: Date, calendar: Calendar) -> Date {
         calendar.date(byAdding: .minute, value: minute, to: calendar.startOfDay(for: day))!
     }
 
-    public static func plan(
-        day: Date,
-        routine: (name: String, focus: String, minutes: Int, done: Bool)?,
-        trainingTime: Int,
-        meals: [MealInput],
-        meetings: [MeetingInput],
-        focus: [FocusInput],
-        workStart: Int,
-        workEnd: Int,
-        postponed: [Area: Int],
-        calendar: Calendar = .current
-    ) -> [DayBlock] {
+    public static func plan(_ input: DayPlanInput, calendar: Calendar = .current) -> [DayBlock] {
+        let day = input.day
+        let routine = input.workout
+        let trainingTime = input.trainingTime
+        let meals = input.meals
+        let meetings = input.meetings
+        let focus = input.focus
+        let workStart = input.workStart
+        let workEnd = input.workEnd
+        let postponed = input.postponed
         var blocks: [DayBlock] = []
 
         for meeting in meetings {

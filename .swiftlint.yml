@@ -12,7 +12,6 @@ opt_in_rules:
   - first_where
   - modifier_order
   - sorted_imports
-  - unused_import
   - vertical_whitespace_closing_braces
 disabled_rules:
   - identifier_name
@@ -33,5 +32,8 @@ function_body_length:
   error: 120
 large_tuple:
   warning: 4
-force_unwrapping:
-  severity: warning
+analyzer_rules:
+  - unused_import
+function_parameter_count:
+  warning: 6
+  error: 8

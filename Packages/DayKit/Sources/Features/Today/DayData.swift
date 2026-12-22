@@ -40,20 +40,23 @@ struct DayData {
     var bedtime: Date { DayPlanner.at(profile.sleepTime, on: now, calendar: .current) }
     var wake: Date { DayPlanner.at(profile.wakeTime, on: now, calendar: .current) }
 
-    static func make(
-        now: Date,
-        profile: Profile,
-        routines: [Routine],
-        sessions: [WorkoutSession],
-        meals: [PlannedMeal],
-        mealLogs: [MealLog],
-        waterLogs: [WaterLog],
-        allocations: [Allocation],
-        focusSessions: [FocusSession],
-        postponements: [Postponement],
-        closes: [DayClose],
-        meetings: [MeetingInput]
-    ) -> DayData {
+    /// Everything stored that Today reads, as fetched by the view.
+    struct Records {
+        var routines: [Routine] = []
+        var sessions: [WorkoutSession] = []
+        var meals: [PlannedMeal] = []
+        var mealLogs: [MealLog] = []
+        var waterLogs: [WaterLog] = []
+        var allocations: [Allocation] = []
+        var focusSessions: [FocusSession] = []
+        var postponements: [Postponement] = []
+        var closes: [DayClose] = []
+    }
+
+    static func make(now: Date, profile: Profile, records r: Records, meetings: [MeetingInput]) -> DayData {
+        let routines = r.routines, sessions = r.sessions, meals = r.meals, mealLogs = r.mealLogs
+        let waterLogs = r.waterLogs, allocations = r.allocations, focusSessions = r.focusSessions
+        let postponements = r.postponements, closes = r.closes
         let cal = Calendar.current
         let weekday = cal.component(.weekday, from: now)
         let routine = routines.first { $0.weekdays.contains(weekday) }
@@ -78,17 +81,16 @@ struct DayData {
         var postponed: [Area: Int] = [:]
         for p in postponements where cal.isDate(p.day, inSameDayAs: now) { postponed[p.area] = p.minutes }
 
-        let blocks = DayPlanner.plan(
-            day: now,
-            routine: routine.map { (name: $0.name, focus: $0.focus, minutes: profile.sessionMinutes, done: done) },
-            trainingTime: profile.trainingTime,
-            meals: meals.map { MealInput(name: $0.name, detail: $0.detail, time: $0.time, logged: mealNames.contains($0.name)) },
-            meetings: meetings,
-            focus: focusInputs,
-            workStart: profile.workStart,
-            workEnd: profile.workEnd,
-            postponed: postponed
-        )
+        var input = DayPlanInput(day: now)
+        input.workout = routine.map { .init(name: $0.name, focus: $0.focus, minutes: profile.sessionMinutes, done: done) }
+        input.trainingTime = profile.trainingTime
+        input.meals = meals.map { MealInput(name: $0.name, detail: $0.detail, time: $0.time, logged: mealNames.contains($0.name)) }
+        input.meetings = meetings
+        input.focus = focusInputs
+        input.workStart = profile.workStart
+        input.workEnd = profile.workEnd
+        input.postponed = postponed
+        let blocks = DayPlanner.plan(input)
 
         return DayData(
             now: now,

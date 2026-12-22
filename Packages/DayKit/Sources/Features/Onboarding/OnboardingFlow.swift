@@ -133,7 +133,12 @@ struct WelcomePage: View {
                 .font(.system(size: 44, weight: .semibold))
                 .foregroundStyle(Theme.accent)
             Text("Let's Get to Know You").font(.largeTitle.bold()).foregroundStyle(Theme.ink)
-            Text("Eight short questions about training, eating, work and sleep. Then the app writes your first plan: a training split, meal and protein targets, focus time and three goals for the next 12 weeks.")
+            Text(
+                """
+                Eight short questions about training, eating, work and sleep. Then the app writes your first plan: \
+                a training split, meal and protein targets, focus time and three goals for the next 12 weeks.
+                """
+            )
                 .font(.body).foregroundStyle(Theme.ink2)
             Text("Everything stays editable, and nothing leaves your phone.")
                 .font(.subheadline).foregroundStyle(Theme.ink3)

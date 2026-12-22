@@ -54,9 +54,11 @@ struct TodayView: View {
     }
 
     private func data(profile: Profile, now: Date) -> DayData {
-        DayData.make(now: now, profile: profile, routines: routines, sessions: sessions, meals: meals, mealLogs: mealLogs,
-                     waterLogs: waterLogs, allocations: allocations, focusSessions: focusSessions, postponements: postponements,
-                     closes: closes, meetings: calendars.meetings(on: now))
+        let records = DayData.Records(
+            routines: routines, sessions: sessions, meals: meals, mealLogs: mealLogs, waterLogs: waterLogs,
+            allocations: allocations, focusSessions: focusSessions, postponements: postponements, closes: closes
+        )
+        return DayData.make(now: now, profile: profile, records: records, meetings: calendars.meetings(on: now))
     }
 
     @ViewBuilder

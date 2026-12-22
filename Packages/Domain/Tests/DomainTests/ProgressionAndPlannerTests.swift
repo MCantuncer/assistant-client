@@ -39,9 +39,13 @@ struct DayPlannerTests {
 
     @Test func focusBlocksAvoidMeetings() {
         let meetings = [MeetingInput(id: "1", title: "Standup", calendar: "Work", start: at(10), end: at(10, 30))]
-        let blocks = DayPlanner.plan(day: day, routine: nil, trainingTime: 18 * 60, meals: [], meetings: meetings,
-                                     focus: [FocusInput(kind: "Deep Work", blockMinutes: 90, minutesToday: 180)],
-                                     workStart: 9 * 60, workEnd: 18 * 60, postponed: [:], calendar: cal)
+        var input = DayPlanInput(day: day)
+        input.trainingTime = 18 * 60
+        input.meetings = meetings
+        input.focus = [FocusInput(kind: "Deep Work", blockMinutes: 90, minutesToday: 180)]
+        input.workStart = 9 * 60
+        input.workEnd = 18 * 60
+        let blocks = DayPlanner.plan(input, calendar: cal)
         let focus = blocks.filter { if case .focus = $0.kind { return true } else { return false } }
         #expect(!focus.isEmpty)
         for f in focus {
@@ -52,9 +56,13 @@ struct DayPlannerTests {
     }
 
     @Test func postponeShiftsWorkout() throws {
-        let blocks = DayPlanner.plan(day: day, routine: (name: "Push", focus: "", minutes: 60, done: false), trainingTime: 18 * 60,
-                                     meals: [], meetings: [], focus: [], workStart: 9 * 60, workEnd: 17 * 60,
-                                     postponed: [.train: 20], calendar: cal)
+        var input = DayPlanInput(day: day)
+        input.workout = .init(name: "Push", focus: "", minutes: 60, done: false)
+        input.trainingTime = 18 * 60
+        input.workStart = 9 * 60
+        input.workEnd = 17 * 60
+        input.postponed = [.train: 20]
+        let blocks = DayPlanner.plan(input, calendar: cal)
         let workout = try #require(blocks.first { $0.area == .train })
         #expect(workout.start == at(18, 20))
         #expect(workout.postponedMinutes == 20)
@@ -64,8 +72,13 @@ struct DayPlannerTests {
         let meals = [MealInput(name: "Breakfast", detail: "", time: 8 * 60, logged: true),
                      MealInput(name: "Lunch", detail: "", time: 13 * 60, logged: false),
                      MealInput(name: "Dinner", detail: "", time: 19 * 60, logged: false)]
-        let blocks = DayPlanner.plan(day: day, routine: nil, trainingTime: 0, meals: meals, meetings: [], focus: [],
-                                     workStart: 9 * 60, workEnd: 9 * 60, postponed: [.eat: 30], calendar: cal)
+        var input = DayPlanInput(day: day)
+        input.trainingTime = 0
+        input.meals = meals
+        input.workStart = 9 * 60
+        input.workEnd = 9 * 60
+        input.postponed = [.eat: 30]
+        let blocks = DayPlanner.plan(input, calendar: cal)
         #expect(blocks.first { $0.title == "Lunch" }?.start == at(13, 30))
         #expect(blocks.first { $0.title == "Dinner" }?.start == at(19))
         #expect(blocks.first { $0.title == "Breakfast" }?.start == at(8))
@@ -73,16 +86,24 @@ struct DayPlannerTests {
 
     @Test func meetingsCannotBePostponed() {
         let m = MeetingInput(id: "1", title: "Sync", calendar: "Work", start: at(11), end: at(12))
-        let blocks = DayPlanner.plan(day: day, routine: nil, trainingTime: 0, meals: [], meetings: [m], focus: [],
-                                     workStart: 9 * 60, workEnd: 9 * 60, postponed: [:], calendar: cal)
+        var input = DayPlanInput(day: day)
+        input.trainingTime = 0
+        input.meetings = [m]
+        input.workStart = 9 * 60
+        input.workEnd = 9 * 60
+        let blocks = DayPlanner.plan(input, calendar: cal)
         #expect(blocks.first?.canPostpone == false)
     }
 
     @Test func upFirstSkipsDoneAndPast() {
         let meals = [MealInput(name: "Breakfast", detail: "", time: 8 * 60, logged: true),
                      MealInput(name: "Lunch", detail: "", time: 13 * 60, logged: false)]
-        let blocks = DayPlanner.plan(day: day, routine: nil, trainingTime: 0, meals: meals, meetings: [], focus: [],
-                                     workStart: 9 * 60, workEnd: 9 * 60, postponed: [:], calendar: cal)
+        var input = DayPlanInput(day: day)
+        input.trainingTime = 0
+        input.meals = meals
+        input.workStart = 9 * 60
+        input.workEnd = 9 * 60
+        let blocks = DayPlanner.plan(input, calendar: cal)
         #expect(DayPlanner.upFirst(blocks, now: at(9))?.title == "Lunch")
     }
 
