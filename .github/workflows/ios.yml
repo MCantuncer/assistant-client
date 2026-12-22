@@ -1,0 +1,79 @@
+name: iOS
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode_26.6.app
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate project
+        run: xcodegen generate
+      - name: Pick a simulator
+        id: sim
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')))")
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+      - name: Build and test
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project DayTracker.xcodeproj \
+            -scheme DayTracker \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            CODE_SIGNING_ALLOWED=NO \
+            | tee build.log | grep -E "error:|warning: .*(Swift|concurrency)|Test .* (passed|failed)|\*\* (BUILD|TEST)" || true
+          grep -q "TEST SUCCEEDED" build.log
+      - name: Screenshots with sample data
+        run: |
+          UDID=${{ steps.sim.outputs.udid }}
+          APP=$(find ~/Library/Developer/Xcode/DerivedData -path "*Debug-iphonesimulator/DayTracker.app" -maxdepth 6 | head -1)
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl ui "$UDID" appearance dark
+          xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 || true
+          mkdir -p shots
+          xcrun simctl uninstall "$UDID" com.mcantuncer.daytracker || true
+          xcrun simctl install "$UDID" "$APP"
+          xcrun simctl launch "$UDID" com.mcantuncer.daytracker
+          sleep 6
+          xcrun simctl io "$UDID" screenshot shots/0-onboarding.png
+          xcrun simctl terminate "$UDID" com.mcantuncer.daytracker || true
+          xcrun simctl uninstall "$UDID" com.mcantuncer.daytracker
+          xcrun simctl install "$UDID" "$APP"
+          for TAB in today train eat work; do
+            xcrun simctl launch --terminate-running-process "$UDID" com.mcantuncer.daytracker -demo -tab $TAB
+            sleep 6
+            xcrun simctl io "$UDID" screenshot "shots/$TAB.png"
+          done
+      - name: Print small screenshots
+        run: |
+          cd shots
+          for f in *.png; do
+            sips -Z 900 -s format jpeg -s formatOptions 70 "$f" --out "${f%.png}.jpg" >/dev/null
+            echo "SHOT-BEGIN ${f%.png}"; base64 -i "${f%.png}.jpg" | tr -d '\n'; echo; echo "SHOT-END"
+          done
+      - name: Upload screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: shots
+      - name: Upload log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
