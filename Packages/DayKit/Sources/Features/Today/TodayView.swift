@@ -26,6 +26,9 @@ struct TodayView: View {
     @State private var workoutRoutine: Routine?
     @State private var showClose = false
     @State private var route: Route?
+    /// Day or Week. Kept while the app runs; a cold start opens on Day.
+    @State private var mode: TodayMode = LaunchOptions.startsOnWeek ? .week : .day
+    @State private var dayAhead: DayAhead?
 
     enum Route: Hashable { case progress, settings }
 
@@ -61,42 +64,86 @@ struct TodayView: View {
     }
 
     private func content(_ d: DayData) -> some View {
-        TabScreen(title: "Today", overline: Clock.headerDate(d.now)) {
-            Menu {
-                Button("Progress", systemImage: "chart.bar") { route = .progress }
-                Button("Settings", systemImage: "gearshape") { route = .settings }
-            } label: {
-                HeaderButtonLabel()
-            }
-            .accessibilityLabel("More")
-        } content: {
-            Button { route = .progress } label: {
-                StreakStrip(streak: d.streak, closedToday: d.closedToday, now: d.now)
-            }
-            .buttonStyle(.plain)
-            .padding(.horizontal, 4)
-            .padding(.bottom, Space.s5)
-
-            upNext(d)
-                .padding(.bottom, 10)
-
-            StatStrip(data: d, open: { tab = $0 })
-
-            let rest = d.blocks.filter { $0.status == .planned && $0.end > d.now }
-            if !rest.isEmpty {
-                HStack(alignment: .firstTextBaseline) {
-                    Text("Rest of Today").font(.title3.weight(.semibold)).foregroundStyle(Theme.ink)
-                        .accessibilityAddTraits(.isHeader)
-                    Spacer()
-                    let open = DayPlanner.openMinutes(d.blocks, now: d.now, bedtime: d.bedtime)
-                    Text("\(Clock.duration(open)) open").font(.subheadline).foregroundStyle(Theme.ink2)
+        TabScreen(
+            title: mode == .day ? "Today" : "Week",
+            overline: mode == .day ? Clock.headerDate(d.now) : Clock.weekRange(from: d.now)
+        ) {
+            HStack(alignment: .bottom, spacing: Space.s2) {
+                DayWeekControl(mode: $mode)
+                Menu {
+                    Button("Progress", systemImage: "chart.bar") { route = .progress }
+                    Button("Settings", systemImage: "gearshape") { route = .settings }
+                } label: {
+                    HeaderButtonLabel()
                 }
-                .padding(.horizontal, 4)
-                .padding(.top, 22)
-                .padding(.bottom, 10)
-                TimeRail(blocks: rest, now: d.now)
-                    .padding(.horizontal, 4)
+                .accessibilityLabel("More")
             }
+        } content: {
+            Group {
+                switch mode {
+                case .day: dayContent(d)
+                case .week: weekContent(d)
+                }
+            }
+            .transition(.opacity)
+        }
+        .sheet(item: $dayAhead) { ahead in
+            if let profile = profiles.first {
+                DayAheadSheet(
+                    data: data(profile: profile, now: Calendar.current.startOfDay(for: ahead.date)),
+                    today: d.now,
+                    meals: meals,
+                    showsMeetings: calendars.authorized,
+                    openRoutine: { tab = .train }
+                )
+                .presentationDetents([.large])
+            }
+        }
+    }
+
+    private func weekContent(_ d: DayData) -> some View {
+        let days: [DayData] = (0..<7).map { offset in
+            if offset == 0 { return d }
+            let date = Calendar.current.date(byAdding: .day, value: offset, to: Calendar.current.startOfDay(for: d.now)) ?? d.now
+            return data(profile: d.profile, now: date)
+        }
+        return WeekView(days: days, now: d.now, showsMeetings: calendars.authorized) { day in
+            if Calendar.current.isDate(day, inSameDayAs: d.now) {
+                withAnimation(.easeInOut(duration: 0.2)) { mode = .day }
+            } else {
+                dayAhead = DayAhead(date: day)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func dayContent(_ d: DayData) -> some View {
+        Button { route = .progress } label: {
+            StreakStrip(streak: d.streak, closedToday: d.closedToday, now: d.now)
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal, 4)
+        .padding(.bottom, Space.s5)
+
+        upNext(d)
+            .padding(.bottom, 10)
+
+        StatStrip(data: d, open: { tab = $0 })
+
+        let rest = d.blocks.filter { $0.status == .planned && $0.end > d.now }
+        if !rest.isEmpty {
+            HStack(alignment: .firstTextBaseline) {
+                Text("Rest of Today").font(.title3.weight(.semibold)).foregroundStyle(Theme.ink)
+                    .accessibilityAddTraits(.isHeader)
+                Spacer()
+                let open = DayPlanner.openMinutes(d.blocks, now: d.now, bedtime: d.bedtime)
+                Text("\(Clock.duration(open)) open").font(.subheadline).foregroundStyle(Theme.ink2)
+            }
+            .padding(.horizontal, 4)
+            .padding(.top, 22)
+            .padding(.bottom, 10)
+            TimeRail(blocks: rest, now: d.now)
+                .padding(.horizontal, 4)
         }
     }
 
@@ -322,18 +369,56 @@ struct TimeRail: View {
     let now: Date
 
     var body: some View {
+        RailList(items: blocks.enumerated().map { index, block in
+            RailItem(block: block, emphasized: index == 0)
+        })
+    }
+}
+
+/// One row on a time rail: start time, a node with an icon, title and detail, length.
+struct RailItem: Identifiable {
+    var id: String
+    var start: Date
+    var symbol: String
+    var title: String
+    var detail: String
+    var minutes: Int?
+    /// The next block: accent node and semibold text.
+    var emphasized = false
+}
+
+extension RailItem {
+    init(block: DayBlock, emphasized: Bool = false, detail: String? = nil) {
+        self.init(
+            id: block.id,
+            start: block.start,
+            symbol: block.symbol,
+            title: block.title,
+            detail: detail ?? block.railDetail,
+            minutes: Int(block.end.timeIntervalSince(block.start) / 60),
+            emphasized: emphasized
+        )
+    }
+}
+
+struct RailList: View {
+    let items: [RailItem]
+    var quietNode: Color = Theme.fill
+
+    var body: some View {
         VStack(spacing: 0) {
-            ForEach(Array(blocks.enumerated()), id: \.element.id) { index, block in
-                row(block, first: index == 0, last: index == blocks.count - 1)
+            ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
+                row(item, last: index == items.count - 1)
             }
         }
     }
 
-    private func row(_ block: DayBlock, first: Bool, last: Bool) -> some View {
-        HStack(alignment: .top, spacing: Space.s3) {
-            Text(Clock.time(block.start))
-                .font(first ? .subheadline.weight(.semibold).monospacedDigit() : .subheadline.monospacedDigit())
-                .foregroundStyle(first ? Theme.ink : Theme.ink2)
+    private func row(_ item: RailItem, last: Bool) -> some View {
+        let strong = item.emphasized
+        return HStack(alignment: .top, spacing: Space.s3) {
+            Text(Clock.time(item.start))
+                .font(strong ? .subheadline.weight(.semibold).monospacedDigit() : .subheadline.monospacedDigit())
+                .foregroundStyle(strong ? Theme.ink : Theme.ink2)
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
                 .frame(width: 42, alignment: .trailing)
@@ -343,29 +428,33 @@ struct TimeRail: View {
                     Rectangle().fill(Theme.line).frame(width: 1.5).padding(.top, 28)
                 }
                 ZStack {
-                    Circle().fill(first ? Theme.accent : Theme.fill)
-                    Image(systemName: symbol(block)).font(.system(size: 12, weight: .semibold))
-                        .foregroundStyle(first ? Theme.onEmber : Theme.ink2)
+                    Circle().fill(strong ? Theme.accent : quietNode)
+                    Image(systemName: item.symbol).font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(strong ? Theme.onEmber : Theme.ink2)
                 }
                 .frame(width: 28, height: 28)
             }
             .frame(width: 28)
             VStack(alignment: .leading, spacing: 2) {
-                Text(block.title).font(first ? .body.weight(.semibold) : .body).foregroundStyle(Theme.ink)
-                Text(detail(block)).font(.footnote).foregroundStyle(Theme.ink2).lineLimit(1)
+                Text(item.title).font(strong ? .body.weight(.semibold) : .body).foregroundStyle(Theme.ink)
+                Text(item.detail).font(.footnote).foregroundStyle(Theme.ink2).lineLimit(1)
             }
             .padding(.top, 2)
             Spacer(minLength: Space.s2)
-            Text(Clock.duration(Int(block.end.timeIntervalSince(block.start) / 60)))
-                .font(.footnote.monospacedDigit()).foregroundStyle(Theme.ink2)
-                .padding(.top, 5)
+            if let minutes = item.minutes {
+                Text(Clock.duration(minutes))
+                    .font(.footnote.monospacedDigit()).foregroundStyle(Theme.ink2)
+                    .padding(.top, 5)
+            }
         }
         .frame(minHeight: 58, alignment: .top)
         .accessibilityElement(children: .combine)
     }
+}
 
-    private func symbol(_ block: DayBlock) -> String {
-        switch block.kind {
+extension DayBlock {
+    var symbol: String {
+        switch kind {
         case .focus: "scope"
         case .meeting: "calendar"
         case .workout: "dumbbell"
@@ -373,11 +462,11 @@ struct TimeRail: View {
         }
     }
 
-    private func detail(_ block: DayBlock) -> String {
-        let base: String = switch block.kind {
+    var railDetail: String {
+        let base: String = switch kind {
         case .meeting: "Meeting"
-        default: block.subtitle
+        default: subtitle
         }
-        return block.postponedMinutes > 0 ? "\(base) · Postponed \(Clock.duration(block.postponedMinutes))" : base
+        return postponedMinutes > 0 ? "\(base) · Postponed \(Clock.duration(postponedMinutes))" : base
     }
 }

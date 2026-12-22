@@ -44,6 +44,15 @@ nonisolated enum Clock {
 
     static func time(_ date: Date) -> String { date.formatted(date: .omitted, time: .shortened) }
 
+    /// "Tue 22 – Mon 28 Dec" for the Week overline: seven days from `date`.
+    static func weekRange(from date: Date = .now) -> String {
+        let end = Calendar.current.date(byAdding: .day, value: 6, to: date) ?? date
+        let left = Calendar.current.isDate(date, equalTo: end, toGranularity: .month)
+            ? date.formatted(.dateTime.weekday(.abbreviated).day())
+            : date.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated))
+        return "\(left) – \(end.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated)))"
+    }
+
     /// "Tuesday, 22 Dec" for the header overline.
     static func headerDate(_ date: Date = .now) -> String {
         date.formatted(.dateTime.weekday(.wide).day().month(.abbreviated))
