@@ -38,6 +38,12 @@ Swift 6 language mode. UI modules default to the main actor; Domain is nonisolat
 - `Packages/DayKit/Tests/PersistenceTests`: plan storage against an in-memory store.
 - CI (`.github/workflows/ios.yml`): SwiftLint, Linux domain tests, then an iOS simulator build with all tests and screenshots of each tab using `-demo` sample data.
 
+- CI also builds the release archive for a real iPhone (`scripts/archive.sh`) and checks what App Store Connect would reject.
+
+## TestFlight
+
+`.github/workflows/testflight.yml` runs after each merge whose iOS checks passed: it archives, signs with the certificate Apple keeps for the team, and uploads. It needs four repository secrets, listed at the top of the file, and skips itself while they are missing. The build number is the workflow's run number; the version is `MARKETING_VERSION` in `Configs/Base.xcconfig`.
+
 ## Debug launch arguments
 
 `-demo` seeds sample data into an empty store; `-tab today|train|eat|work` opens a tab. Both exist in Debug builds only.
