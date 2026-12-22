@@ -16,6 +16,7 @@ public struct FilledButtonStyle: ButtonStyle {
             .foregroundStyle(Theme.onTint)
             .frame(maxWidth: .infinity, minHeight: large ? Space.controlLG : Space.controlMD)
             .background(color, in: Capsule())
+            .contentShape(Capsule().inset(by: large ? 0 : -(Space.tapMin - Space.controlMD) / 2))
             .opacity(configuration.isPressed ? 0.8 : 1)
             .scaleEffect(configuration.isPressed ? 0.98 : 1)
             .animation(.snappy(duration: 0.15), value: configuration.isPressed)
@@ -37,6 +38,7 @@ public struct GrayButtonStyle: ButtonStyle {
             .padding(.horizontal, Space.s5)
             .frame(maxWidth: .infinity, minHeight: large ? Space.controlLG : Space.controlMD)
             .background(Theme.fill, in: Capsule())
+            .contentShape(Capsule().inset(by: large ? 0 : -(Space.tapMin - Space.controlMD) / 2))
             .opacity(configuration.isPressed ? 0.7 : 1)
     }
 }

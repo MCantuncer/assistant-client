@@ -44,7 +44,7 @@ public nonisolated enum Theme {
     public static let line = Color.themed(dark: 0x2B2B2E, light: 0xE1E1E4)
     public static let ink = Color.themed(dark: 0xF2F2F3, light: 0x0A0A0B)
     public static let ink2 = Color.themed(dark: 0x9C9CA3, light: 0x62626A)
-    public static let ink3 = Color.themed(dark: 0x87878F, light: 0x8D8D94)
+    public static let ink3 = Color.themed(dark: 0x87878F, light: 0x6F6F76)
     /// Border of an empty check circle; disclosure chevrons.
     public static let outline = Color.themed(dark: 0x6F6F76, light: 0xA9A9AF)
     /// Label on the filled button, icon on an ink node.
@@ -54,7 +54,7 @@ public nonisolated enum Theme {
     /// Unfilled part of a bar.
     public static let track = Color.themed(darkWhite: 1, darkAlpha: 0.10, lightWhite: 0, lightAlpha: 0.08)
     /// The "next" dot and destructive labels. Nothing else is red.
-    public static let signal = Color.themed(dark: 0xFF5A4F, light: 0xD93025)
+    public static let signal = Color.themed(dark: 0xFF5A4F, light: 0xC62A20)
     /// Hairline edge of a card in light mode only.
     public static let cardEdge = Color.themed(darkWhite: 0, darkAlpha: 0, lightWhite: 0, lightAlpha: 0.06)
 
@@ -80,7 +80,7 @@ public nonisolated enum Space {
     public static let s6: CGFloat = 24
     public static let headerGap: CGFloat = 8
     public static let tapMin: CGFloat = 44
-    public static let controlMD: CGFloat = 44
+    public static let controlMD: CGFloat = 40
     public static let controlLG: CGFloat = 50
     public static let row: CGFloat = 52
     public static let row2: CGFloat = 60
@@ -89,7 +89,7 @@ public nonisolated enum Space {
 public nonisolated enum Radius {
     public static let sm: CGFloat = 8
     public static let md: CGFloat = 10
-    public static let lg: CGFloat = 24
+    public static let lg: CGFloat = 26
 }
 
 nonisolated extension Font {
