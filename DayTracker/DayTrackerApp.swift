@@ -17,7 +17,7 @@ struct DayTrackerApp: App {
         do {
             container = try AppStore.makeContainer()
         } catch {
-            Logger(subsystem: "com.mcantuncer.daytracker", category: "store")
+            Logger(subsystem: "com.mcantuncer.assist", category: "store")
                 .fault("Could not open the store: \(error.localizedDescription, privacy: .public)")
             fatalError("Could not open the store: \(error)")
         }

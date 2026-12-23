@@ -24,7 +24,7 @@ codesign --force --sign - --entitlements DayTracker/Resources/DayTracker.entitle
 
 # Things App Store Connect rejects a build for, checked before uploading.
 plist() { /usr/libexec/PlistBuddy -c "Print :$1" "$APP/Info.plist"; }
-test "$(plist CFBundleIdentifier)" = com.mcantuncer.daytracker
+test "$(plist CFBundleIdentifier)" = com.mcantuncer.assist
 test "$(plist CFBundleVersion)" = "$BUILD_NUMBER"
 test "$(plist ITSAppUsesNonExemptEncryption)" = false
 plist CFBundleIcons:CFBundlePrimaryIcon:CFBundleIconName

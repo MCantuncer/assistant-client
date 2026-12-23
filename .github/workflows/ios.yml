@@ -59,7 +59,7 @@ jobs:
         run: |
           UDID=${{ steps.sim.outputs.udid }}
           APP=build/Build/Products/Debug-iphonesimulator/DayTracker.app
-          BUNDLE=com.mcantuncer.daytracker.dev
+          BUNDLE=com.mcantuncer.assist.dev
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b
           xcrun simctl ui "$UDID" appearance dark

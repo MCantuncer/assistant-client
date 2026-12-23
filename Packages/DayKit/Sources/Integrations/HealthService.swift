@@ -14,7 +14,7 @@ public final class HealthService {
     public private(set) var sleepLastNightMinutes: Int = 0
     public private(set) var workoutsToday: Int = 0
 
-    private let log = Logger(subsystem: "com.mcantuncer.daytracker", category: "health")
+    private let log = Logger(subsystem: "com.mcantuncer.assist", category: "health")
 
     public init() {}
 
