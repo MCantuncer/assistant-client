@@ -12,6 +12,7 @@ struct EatView: View {
     @Query private var mealLogs: [MealLog]
     @Query private var waterLogs: [WaterLog]
     @Query private var postponements: [Postponement]
+    @Query private var routines: [Routine]
     @State private var editing: PlannedMeal?
     @State private var postponing = false
     @State private var showSettings = false
@@ -21,7 +22,8 @@ struct EatView: View {
             content(now: timeline.date)
         }
         .sheet(item: $editing) { meal in
-            QuickEditMealSheet(meal: meal).presentationDetents([.medium])
+            QuickEditMealSheet(meal: meal, idea: meals.ideas(on: .now, for: profiles.first)[meal.name])
+                .presentationDetents([.medium, .large])
         }
         .navigationDestination(isPresented: $showSettings) { SettingsView() }
         .sheet(isPresented: $postponing) {
@@ -37,6 +39,8 @@ struct EatView: View {
         let postponed = postponements.first { $0.area == .eat && Clock.isSameDay($0.day, now) }?.minutes
         let profile = profiles.first
         let next = meals.first { !logged.contains($0.name) }
+        let ideas = meals.ideas(on: now, for: profile)
+        let trainingDay = routines.contains { $0.weekdays.contains(Clock.weekday(now)) }
 
         return TabScreen(title: "Eat", overline: Clock.headerDate(now)) {
             Menu {
@@ -48,7 +52,8 @@ struct EatView: View {
         } content: {
             MetersCard(
                 protein: profile?.tracksProtein ?? true ? (protein, profile?.proteinTargetG ?? 0) : nil,
-                water: (water, profile?.waterTargetMl ?? 0),
+                water: (water, profile?.waterTarget(trainingDay: trainingDay) ?? 0),
+                calories: profile?.tracksCalories == true ? (logsToday.reduce(0) { $0 + $1.kcal }, profile?.calorieTarget ?? 0) : nil,
                 addWater: { context.insert(WaterLog(day: .now, ml: Double($0))) }
             )
             .padding(.bottom, 10)
@@ -58,7 +63,7 @@ struct EatView: View {
                 UpNextCard(
                     overline: "Up Next",
                     title: next.name,
-                    subtitle: "\(Clock.time(start)) · \(next.detail) · \(Int(next.proteinG)) g",
+                    subtitle: "\(Clock.time(start)) · \(ideas[next.name]?.title ?? next.detail) · \(Int(next.proteinG)) g",
                     primary: ("Log Meal", { log(next) }),
                     secondary: ("Something Else", { editing = next })
                 ) {
@@ -87,13 +92,25 @@ struct EatView: View {
                 ForEach(meals) { meal in
                     let entry = logsToday.first { $0.mealName == meal.name }
                     MealRow(
-                        meal: meal, log: entry,
+                        meal: meal, title: ideas[meal.name]?.title ?? meal.detail, log: entry,
                         logAsPlanned: { log(meal) },
                         open: { editing = meal },
                         undo: { if let entry { context.delete(entry) } }
                     )
                     if meal.id != meals.last?.id { RowDivider(inset: 16 + 42 + 12) }
                 }
+            }
+
+            if let profile, profile.hasBodyNumbers {
+                Text(
+                    """
+                    \(Int(profile.calorieTarget).formatted()) kcal a day, with \(Int(profile.carbsTargetG)) g carbohydrate and \
+                    \(Int(profile.fatTargetG)) g fat. Tap a meal for its portions.
+                    """
+                )
+                .font(.footnote).foregroundStyle(Theme.ink2)
+                .padding(.horizontal, 4)
+                .padding(.top, Space.s3)
             }
         }
     }
@@ -107,6 +124,8 @@ struct EatView: View {
 struct MetersCard: View {
     let protein: (value: Double, goal: Double)?
     let water: (value: Double, goal: Double)
+    /// Only when the user logs calories.
+    var calories: (value: Double, goal: Double)?
     let addWater: (Int) -> Void
 
     var body: some View {
@@ -121,6 +140,10 @@ struct MetersCard: View {
                       progress: water.goal > 0 ? water.value / water.goal : 0)
             }
             .fixedSize(horizontal: false, vertical: true)
+            if let calories {
+                meter("Calories", symbol: "flame", value: Int(calories.value).formatted(), goal: "/ \(Int(calories.goal).formatted()) kcal",
+                      progress: calories.goal > 0 ? calories.value / calories.goal : 0)
+            }
             HStack(spacing: Space.s2) {
                 ForEach([250, 500], id: \.self) { ml in
                     Button("+ \(ml) ml") { addWater(ml) }
@@ -157,6 +180,8 @@ struct MetersCard: View {
 /// Time, name and detail, and a circle that logs the meal as planned.
 struct MealRow: View {
     let meal: PlannedMeal
+    /// Today's idea for the meal.
+    let title: String
     let log: MealLog?
     let logAsPlanned: () -> Void
     let open: () -> Void
@@ -208,14 +233,15 @@ struct MealRow: View {
     }
 
     private var detail: String {
-        guard let log else { return "\(meal.detail) · \(Int(meal.proteinG)) g" }
-        return log.asPlanned ? "\(meal.detail) · \(Int(log.proteinG)) g" : "Something else · \(Int(log.proteinG)) g"
+        guard let log else { return "\(title) · \(Int(meal.proteinG)) g" }
+        return log.asPlanned ? "\(title) · \(Int(log.proteinG)) g" : "Something else · \(Int(log.proteinG)) g"
     }
 }
 
 /// "Something Else": log a different meal with a protein amount, no typing required.
 struct QuickEditMealSheet: View {
     let meal: PlannedMeal
+    let idea: MealIdea?
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
     @State private var protein: Double = 0
@@ -224,6 +250,16 @@ struct QuickEditMealSheet: View {
     var body: some View {
         NavigationStack {
             Form {
+                if let idea {
+                    Section {
+                        ForEach(idea.portions, id: \.food.key) { Text($0.text) }
+                    } header: {
+                        Text(idea.title)
+                    } footer: {
+                        let kcal = Int((idea.kcal / 10).rounded()) * 10
+                        Text("About \(Int(idea.proteinG)) g protein and \(kcal) kcal. Meat, fish, rice and pasta are weighed cooked.")
+                    }
+                }
                 Section {
                     Picker("Portion", selection: $portion) {
                         Text("Half").tag(0.5)
@@ -234,7 +270,7 @@ struct QuickEditMealSheet: View {
                     .onChange(of: portion) { _, p in protein = (meal.proteinG * p).rounded() }
                     Stepper("Protein \(Int(protein)) g", value: $protein, in: 0...200, step: 5)
                 } footer: {
-                    Text("Planned: \(meal.detail), \(Int(meal.proteinG)) g protein.")
+                    Text("Planned: \(Int(meal.proteinG)) g protein.")
                 }
             }
             .scrollContentBackground(.hidden)

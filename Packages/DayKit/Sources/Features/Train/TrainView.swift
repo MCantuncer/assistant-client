@@ -55,7 +55,7 @@ struct TrainView: View {
                             IconTile(icon: RoutineIcon.icon(for: r.name, focus: r.focus), color: Theme.train)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(r.name).font(.body).foregroundStyle(Theme.ink)
-                                Text("\(r.items.count) exercises · \(r.weekdays.sorted().map(PlanReviewPage.weekdayShort).joined(separator: ", "))")
+                                Text("\(r.items.count) exercises · \(r.weekdays.sorted().map(Weekday.short).joined(separator: ", "))")
                                     .font(.subheadline).foregroundStyle(Theme.ink2)
                             }
                             Spacer()

@@ -39,7 +39,11 @@ struct DayData {
         focusPlannedToday > 0 ? Double(focusDoneToday) / Double(focusPlannedToday) : 1
     }
 
-    var bedtime: Date { DayPlanner.at(profile.sleepTime, on: now, calendar: .current) }
+    var bedtime: Date {
+        // Sleep after midnight belongs to the night that follows this day.
+        let minute = profile.sleepTime <= profile.wakeTime ? profile.sleepTime + 24 * 60 : profile.sleepTime
+        return DayPlanner.at(minute, on: now, calendar: .current)
+    }
     var wake: Date { DayPlanner.at(profile.wakeTime, on: now, calendar: .current) }
 
     /// Everything stored that Today reads, as fetched by the view.
@@ -72,13 +76,13 @@ struct DayData {
         let mealNames = Set(logsToday.map(\.mealName))
 
         let focusToday = focusSessions.filter { cal.isDate($0.start, inSameDayAs: now) }
-        let isWorkday = !cal.isDateInWeekend(now)
+        let isWorkday = profile.workDays.contains(weekday)
         let focusInputs: [FocusInput] = isWorkday ? allocations.sorted { $0.order < $1.order }.map { a in
-            let daily = a.weeklyMinutes / 5
+            let daily = a.dailyMinutes(workDays: profile.workDays.count)
             let doneKind = focusToday.filter { $0.kind == a.kind }.reduce(0) { $0 + $1.minutes }
             return FocusInput(kind: a.kind, blockMinutes: a.blockMinutes, minutesToday: max(daily - doneKind, 0))
         } : []
-        let focusPlanned = isWorkday ? allocations.reduce(0) { $0 + $1.weeklyMinutes / 5 } : 0
+        let focusPlanned = isWorkday ? allocations.reduce(0) { $0 + $1.dailyMinutes(workDays: profile.workDays.count) } : 0
 
         var postponed: [Area: Int] = [:]
         for p in postponements where cal.isDate(p.day, inSameDayAs: now) { postponed[p.area] = p.minutes }
@@ -87,7 +91,8 @@ struct DayData {
         input.workout = routine.map { DayPlanInput.Workout(name: $0.name, focus: $0.focus, minutes: profile.sessionMinutes, done: done) }
         input.trainingTime = profile.trainingTime
         input.trainingTimes = profile.trainingCandidates
-        input.meals = meals.map { MealInput(name: $0.name, detail: $0.detail, time: $0.time, logged: mealNames.contains($0.name)) }
+        let ideas = meals.ideas(on: now, for: profile)
+        input.meals = meals.map { MealInput(name: $0.name, detail: ideas[$0.name]?.title ?? $0.detail, time: $0.time, logged: mealNames.contains($0.name)) }
         input.meetings = meetings
         input.focus = focusInputs
         input.workStart = profile.workStart

@@ -261,6 +261,12 @@ public final class Allocation {
         self.blockMinutes = blockMinutes
         self.order = order
     }
+
+    /// The week's time spread over the work days. Deep work stops at four hours a day.
+    public func dailyMinutes(workDays: Int) -> Int {
+        let share = weeklyMinutes / max(workDays, 1)
+        return kind.lowercased().contains("deep") ? min(share, 4 * 60) : share
+    }
 }
 
 @Model

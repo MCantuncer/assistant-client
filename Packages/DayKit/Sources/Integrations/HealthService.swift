@@ -7,7 +7,7 @@ import OSLog
 /// Reads Apple Watch data through Apple Health on the phone. Read only.
 @Observable
 public final class HealthService {
-    private let store = HKHealthStore()
+    let store = HKHealthStore()
     public private(set) var requested = UserDefaults.standard.bool(forKey: "healthRequested")
     public private(set) var stepsToday: Int = 0
     public private(set) var activeEnergyToday: Int = 0
@@ -27,6 +27,10 @@ public final class HealthService {
             HKQuantityType(.stepCount),
             HKQuantityType(.activeEnergyBurned),
             HKCategoryType(.sleepAnalysis),
+            HKQuantityType(.height),
+            HKQuantityType(.bodyMass),
+            HKCharacteristicType(.biologicalSex),
+            HKCharacteristicType(.dateOfBirth),
         ]
     }
 

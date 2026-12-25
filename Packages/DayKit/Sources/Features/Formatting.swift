@@ -59,8 +59,6 @@ nonisolated enum Clock {
     }
 
     static func weekday(_ date: Date = .now) -> Int { Calendar.current.component(.weekday, from: date) }
-
-    static func isWorkday(_ date: Date = .now) -> Bool { !Calendar.current.isDateInWeekend(date) }
 }
 
 nonisolated extension Int {

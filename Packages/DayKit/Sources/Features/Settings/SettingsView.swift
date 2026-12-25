@@ -12,15 +12,27 @@ struct SettingsView: View {
     @Environment(CalendarService.self) private var calendars
     @Query private var profiles: [Profile]
     @AppStorage("appearance") private var appearance = Appearance.dark
-    @State private var confirmRedo = false
 
     var body: some View {
         Form {
             if let profile = profiles.first {
                 Section("Targets") {
                     Stepper("Protein \(Int(profile.proteinTargetG)) g", value: Bindable(profile).proteinTargetG, in: 40...300, step: 5)
-                    Stepper("Water \(String(format: "%.1f", profile.waterTargetMl / 1000)) L", value: Bindable(profile).waterTargetMl, in: 1000...6000, step: 100)
+                    Stepper("Water \(Measure.liters(profile.waterTargetMl))", value: Bindable(profile).waterTargetMl, in: 1000...6000, step: 100)
+                    if profile.waterTrainingDayMl > 0 {
+                        Stepper(
+                            "Training Days \(Measure.liters(profile.waterTrainingDayMl))",
+                            value: Bindable(profile).waterTrainingDayMl, in: 1000...6500, step: 100
+                        )
+                    }
+                    if profile.stepGoal > 0 {
+                        Stepper("Steps \(profile.stepGoal.formatted())", value: Bindable(profile).stepGoal, in: 2000...20000, step: 500)
+                    }
                     Toggle("Track Protein", isOn: Bindable(profile).tracksProtein)
+                    if profile.calorieTarget > 0 {
+                        LabeledContent("Calories", value: "\(Int(profile.calorieTarget).formatted()) kcal")
+                        Toggle("Log Calories", isOn: Bindable(profile).tracksCalories)
+                    }
                 }
                 Section("Schedule") {
                     TimeRow(title: "Training", minutes: Bindable(profile).trainingTime).padding(.horizontal, -Space.s4)
@@ -62,17 +74,14 @@ struct SettingsView: View {
             }
 
             Section {
-                Button("Redo the Interview") { confirmRedo = true }
+                Button("Change My Answers") { profiles.first?.onboardingDone = false }
             } footer: {
-                Text("Writes a new plan. Your history and working weights are kept.")
+                Text("Your history and working weights are kept. Dayvam gives general guidance, not medical advice.")
             }
         }
         .tint(Theme.accent)
         .scrollContentBackground(.hidden)
         .background(Theme.bg)
         .navigationTitle("Settings")
-        .confirmationDialog("Write a new plan?", isPresented: $confirmRedo, titleVisibility: .visible) {
-            Button("Redo the Interview") { profiles.first?.onboardingDone = false }
-        }
     }
 }

@@ -118,6 +118,10 @@ struct TodayView: View {
 
     @ViewBuilder
     private func dayContent(_ d: DayData) -> some View {
+        if !d.profile.hasBodyNumbers {
+            NewQuestionsCard { d.profile.onboardingDone = false }
+                .padding(.bottom, Space.s5)
+        }
         Button { route = .progress } label: {
             StreakStrip(streak: d.streak, closedToday: d.closedToday, now: d.now)
         }
@@ -281,6 +285,23 @@ struct DayCircle: View {
             }
         }
         .frame(width: 34, height: 34)
+    }
+}
+
+/// For plans written before the body numbers were asked.
+private struct NewQuestionsCard: View {
+    let open: () -> Void
+
+    var body: some View {
+        Card {
+            HStack(spacing: 6) {
+                SignalDot()
+                Overline("Your Plan Can Fit You Better")
+            }
+            Text("Calories, protein, water and meals now follow your body and your goal. A few questions, and your history stays.")
+                .font(.subheadline).foregroundStyle(Theme.ink2)
+            Button("Update My Plan", action: open).buttonStyle(.filled())
+        }
     }
 }
 
