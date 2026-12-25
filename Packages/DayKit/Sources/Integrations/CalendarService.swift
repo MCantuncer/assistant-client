@@ -9,7 +9,7 @@ import OSLog
 @Observable
 public final class CalendarService {
     private let store = EKEventStore()
-    private let log = Logger(subsystem: "com.mcantuncer.assist", category: "calendar")
+    private let log = Logger(subsystem: "com.mcantuncer.dayvam", category: "calendar")
     public private(set) var authorized = EKEventStore.authorizationStatus(for: .event) == .fullAccess
     public private(set) var calendars: [EKCalendar] = []
 

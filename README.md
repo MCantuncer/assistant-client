@@ -1,4 +1,4 @@
-# Assist (iOS client)
+# Dayvam (iOS client)
 
 Phase 1 of the day-tracker app: an on-device MVP for iPhone, built with SwiftUI, SwiftData, HealthKit (read only) and EventKit. No server is needed in Phase 1. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the module layout.
 
