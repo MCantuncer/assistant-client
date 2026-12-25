@@ -26,7 +26,7 @@ Dependencies point one way: `Features` uses everything below it; `Persistence` a
 
 ## Build configurations
 
-`Configs/*.xcconfig` hold build settings. Debug builds use the bundle id `com.mcantuncer.assist.dev` and the name "Assist Dev", so they install beside a release build. Put your signing team in `Configs/Local.xcconfig` (git-ignored).
+`Configs/*.xcconfig` hold build settings. Debug builds use the bundle id `com.mcantuncer.assist.dev` and the name "Dayvam Dev", so they install beside a release build. Put your signing team in `Configs/Local.xcconfig` (git-ignored).
 
 ## Concurrency
 
