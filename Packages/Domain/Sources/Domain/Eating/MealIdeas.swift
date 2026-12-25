@@ -177,9 +177,9 @@ struct Recipe: Sendable {
 
     // Red meat is two dinners in seven.
     static let dinners: [Recipe] = [
-        .init(title: "Salmon, potatoes and asparagus", main: "salmon", mainMax: 250,
+        .init(title: "Salmon, potatoes, asparagus", main: "salmon", mainMax: 250,
               carb: "potatoes", produce: "asparagus", fat: "olive-oil"),
-        .init(title: "Beef, potatoes and green beans", main: "beef", mainMax: 250,
+        .init(title: "Beef, potatoes, green beans", main: "beef", mainMax: 250,
               carb: "potatoes", produce: "green-beans", fat: "olive-oil"),
         .init(title: "White fish, rice and spinach", main: "cod", mainMax: 300, carb: "white-rice", produce: "spinach", fat: "olive-oil"),
         .init(title: "Tofu, rice and peppers", main: "tofu", mainMax: 300, booster: "soy-protein",

@@ -5,7 +5,8 @@ enum GoalWriter {
     static let weeks = 12
 
     static func goals(
-        _ a: InterviewAnswers, body: BodyProfile, energy: EnergyPlan, nutrition: NutritionPlan, routines: [GeneratedPlan.RoutinePlan]
+        _ a: InterviewAnswers, body: BodyProfile, energy: EnergyPlan, nutrition: NutritionPlan, routines: [GeneratedPlan.RoutinePlan],
+        weights: WeightText = WeightText()
     ) -> [GeneratedPlan.GoalPlan] {
         let gain = liftGain(a.trainingLevel)
         let protein = GeneratedPlan.GoalPlan(title: "Hit \(Int(nutrition.proteinG)) g Protein", detail: "On 6 of 7 days.")
@@ -14,16 +15,14 @@ enum GoalWriter {
         switch a.goal ?? .stayFit {
         case .loseFat where energy.weeklyChangeKg < 0:
             return [
-                .init(title: "Reach \(Int(energy.weight(after: weeks, from: body.weightKg).rounded())) kg",
-                      detail: "About \(oneDecimal(-energy.weeklyChangeKg)) kg a week."),
+                .init(title: "Reach \(weights.whole(energy.weight(after: weeks, from: body.weightKg)))",
+                      detail: "About \(weights.weekly(energy.weeklyChangeKg)) a week."),
                 .init(title: "Keep Your Strength", detail: "Every main lift at its week 3 weight or more."),
                 protein,
             ]
         case .buildMuscle:
-            let change = energy.weeklyChangeKg * Double(weeks)
-            let low = max(Int(change.rounded(.down)), 1)
             return [
-                .init(title: "Gain \(low) to \(low + 1) kg", detail: "Slowly, so most of it is muscle."),
+                .init(title: "Gain \(weights.range(energy.weeklyChangeKg * Double(weeks)))", detail: "Slowly, so most of it is muscle."),
                 .init(title: "Add \(gain) to Your Main Lifts", detail: "From your working weights in week 3."),
                 protein,
             ]
@@ -43,8 +42,6 @@ enum GoalWriter {
             ]
         }
     }
-
-    static func oneDecimal(_ kg: Double) -> String { kg.formatted(.number.precision(.fractionLength(0...1))) }
 
     /// Newer lifters gain faster.
     private static func liftGain(_ level: Experience) -> String {

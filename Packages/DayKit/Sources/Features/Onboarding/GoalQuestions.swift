@@ -70,7 +70,7 @@ struct PaceQuestion: View {
             ChoiceRow(
                 title: pace.title,
                 subtitle: "\(Measure.weeklyChange(energy.weeklyChangeKg)) a week · about \(Int(energy.targetKcal).formatted()) kcal",
-                trailing: answers.weightKg.map { ("\(Int(energy.weight(after: 12, from: $0).rounded())) kg", "by \(PlanDates.end(short: true))") },
+                trailing: answers.weightKg.map { (WeightText().whole(energy.weight(after: 12, from: $0)), "by \(PlanDates.end(short: true))") },
                 selected: answers.effectivePace == pace
             ) { answers.pace = pace }
         }

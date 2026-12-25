@@ -43,6 +43,18 @@ struct NumberEntryTests {
     }
 }
 
+struct WeightTextTests {
+    @Test func followsTheUnit() {
+        let kg = WeightText(metric: true), lb = WeightText(metric: false)
+        #expect(kg.whole(96.15) == "96 kg")
+        #expect(lb.whole(96.15) == "212 lb")
+        #expect(kg.weekly(-0.487) == "0.5 kg")
+        #expect(kg.weekly(0.26) == "0.25 kg")
+        #expect(kg.range(2.25) == "2 to 3 kg")
+        #expect(kg.range(0.9) == "1 to 2 kg")
+    }
+}
+
 struct SleepScheduleTests {
     private var calendar: Calendar {
         var calendar = Calendar(identifier: .gregorian)

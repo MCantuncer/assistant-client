@@ -52,7 +52,7 @@ struct PlanReviewPage: View {
         guard let weight = answers.weightKg, plan.energy.weeklyChangeKg != 0 else {
             return answers.goal == .getStronger ? "Stronger by \(date)" : "A Steady 12 Weeks"
         }
-        return "\(Int(plan.energy.weight(after: 12, from: weight).rounded())) kg by \(date)"
+        return "\(WeightText().whole(plan.energy.weight(after: 12, from: weight))) by \(date)"
     }
 
     private func subline(_ plan: GeneratedPlan) -> String {
@@ -116,7 +116,7 @@ struct PlanReviewPage: View {
         guard let body = answers.body(), let goal = answers.goal else { return "" }
         let perKg = NutritionPlan.proteinPerKg(goal: goal, pace: answers.effectivePace).formatted()
         let counted = body.referenceWeightKg < body.weightKg
-            ? "counted on \(Int(body.referenceWeightKg)) kg, because body fat needs none"
+            ? "counted on \(WeightText().whole(body.referenceWeightKg)), because body fat needs very little"
             : "of your body weight"
         return "\(perKg) g per kg, \(counted)."
     }

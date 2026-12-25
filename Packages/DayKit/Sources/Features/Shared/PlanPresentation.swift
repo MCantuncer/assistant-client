@@ -115,9 +115,9 @@ enum Measure {
         isMetric ? "\(NumberEntry.text(kg, unit: .kg)) kg" : "\(NumberEntry.text(kg, unit: .lb)) lb"
     }
 
-    /// "0.5 kg", to the nearest 50 g.
+    /// "0.5 kg"
     static func weeklyChange(_ kg: Double) -> String {
-        "\(((abs(kg) * 20).rounded() / 20).formatted(.number.precision(.fractionLength(0...2)))) kg"
+        WeightText().weekly(kg)
     }
 
     static func liters(_ ml: Double) -> String { "\((ml / 1000).formatted(.number.precision(.fractionLength(0...1)))) L" }
