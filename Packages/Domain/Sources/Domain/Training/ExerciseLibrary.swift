@@ -86,4 +86,12 @@ public enum ExerciseLibrary {
             $0.pattern == pattern && $0.level <= level && !$0.equipment.isDisjoint(with: available) && $0.joints.isDisjoint(with: joints)
         }
     }
+
+    /// What can replace an exercise in a routine: the same movement, not already there.
+    public static func alternatives(
+        to key: String, in routine: Set<String>, equipment: Set<Equipment>, level: Experience, avoiding joints: Set<Joint>
+    ) -> [ExerciseTemplate] {
+        guard let current = byKey(key) else { return [] }
+        return options(current.pattern, equipment: equipment, level: level, avoiding: joints).filter { $0.key != key && !routine.contains($0.key) }
+    }
 }

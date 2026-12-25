@@ -16,7 +16,7 @@ struct RoutineDetailView: View {
                 let items = routine.orderedItems
                 ForEach(items) { item in
                     if let exercise = item.exercise {
-                        NavigationLink { ExerciseDetailView(exercise: exercise) } label: {
+                        NavigationLink { ExerciseDetailView(exercise: exercise, item: item) } label: {
                             ExerciseRow(item: item, exercise: exercise, history: sets.filter { $0.exerciseKey == exercise.key })
                         }
                         .buttonStyle(.plain)

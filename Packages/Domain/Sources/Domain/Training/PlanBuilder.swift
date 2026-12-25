@@ -53,6 +53,11 @@ public struct GeneratedPlan: Equatable, Sendable {
     public var meals: [Meal]
     public var allocations: [Allocation]
     public var goals: [GoalPlan]
+
+    /// Every exercise of the week as `SetGrowth` reads it.
+    public var growthSlots: [SetGrowth.Slot] {
+        routines.flatMap { r in r.items.map { .init(routine: r.name, exerciseKey: $0.exerciseKey, isMain: $0.isMain, sets: $0.sets) } }
+    }
 }
 
 /// Builds the first plan from proven templates, on the device.

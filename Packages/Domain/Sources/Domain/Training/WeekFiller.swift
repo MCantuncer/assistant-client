@@ -17,7 +17,7 @@ struct WeekFiller {
 
     static let warmUpSeconds = 8 * 60
     static let setSeconds = 40
-    private static let maxAccessorySets = 4
+    static let maxAccessorySets = 4
 
     /// One list per distinct day, and the weekly sets per muscle they add up to.
     func fill(_ schedule: [SplitPlanner.Day]) -> (days: [String: [Entry]], weeklySets: [Muscle: Double]) {
@@ -40,8 +40,10 @@ struct WeekFiller {
             return false
         }
 
+        // In a short session the heavy lifts share the time, so none pushes the other out.
         for day in unique {
-            for pattern in day.mains { _ = add(pattern, to: day, main: true, sets: scheme.main.sets) }
+            let room = (sessionMinutes * 60 - Self.warmUpSeconds) / (Self.setSeconds + scheme.main.restSeconds) / max(day.mains.count, 1)
+            for pattern in day.mains { _ = add(pattern, to: day, main: true, sets: min(scheme.main.sets, max(room, 2))) }
         }
         for day in unique {
             for pattern in day.basics { _ = add(pattern, to: day, main: false, sets: scheme.accessory.sets) }

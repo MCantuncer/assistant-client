@@ -1,5 +1,6 @@
 import DesignSystem
 import Domain
+import Integrations
 import Persistence
 import SwiftData
 import SwiftUI
@@ -9,7 +10,10 @@ struct ActiveWorkoutView: View {
     let routine: Routine
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
+    @Environment(HealthService.self) private var health
     @Query private var allSets: [SetLog]
+    @Query private var sessions: [WorkoutSession]
+    @Query private var profiles: [Profile]
 
     @State private var session: WorkoutSession?
     @State private var index = 0
@@ -18,9 +22,13 @@ struct ActiveWorkoutView: View {
     @State private var restEndsAt: Date?
     @State private var recordHit = 0
     @State private var logged = 0
-    @State private var summary: [String]?
+    @State private var summary: [WorkoutChange]?
+    /// How today differs from the plan, fixed when the workout opens.
+    @State private var rules = SessionRules()
     /// The last set of an exercise whose weight is being found waits for one answer.
     @State private var asksFeel = false
+    /// After the last planned set of an exercise with a known weight.
+    @State private var asksRepsLeft = LaunchOptions.workout == "question"
     /// Exercises whose weight was found today; it is already set for next time.
     @State private var found: Set<String> = []
 
@@ -31,7 +39,7 @@ struct ActiveWorkoutView: View {
         NavigationStack {
             Group {
                 if let summary {
-                    FinishedView(routine: routine, lines: summary) { dismiss() }
+                    FinishedView(routine: routine, changes: summary, holdsWeights: !rules.allowsIncrease, losesFat: profiles.first?.goal == .loseFat) { dismiss() }
                 } else if let item, let exercise = item.exercise {
                     logger(item: item, exercise: exercise)
                 }
@@ -60,13 +68,13 @@ struct ActiveWorkoutView: View {
     // MARK: Logger
 
     private func logger(item: RoutineExercise, exercise: Exercise) -> some View {
-        let done = setsThisSession(exercise.key)
+        let done = setsThisSession(exercise.key), planned = rules.sets(for: item)
         return VStack(alignment: .leading, spacing: Space.s4) {
             // Exercise pager
             HStack(spacing: Space.s1) {
                 ForEach(items.indices, id: \.self) { i in
                     let key = items[i].exercise?.key ?? ""
-                    let complete = setsThisSession(key).count >= items[i].sets
+                    let complete = setsThisSession(key).count >= rules.sets(for: items[i])
                     Capsule()
                         .fill(i == index ? Theme.train : complete ? Theme.train.opacity(0.5) : Theme.track)
                         .frame(height: 4)
@@ -83,7 +91,7 @@ struct ActiveWorkoutView: View {
 
             // Set rings: one per planned set
             HStack(spacing: Space.s2) {
-                ForEach(0..<max(item.sets, done.count), id: \.self) { i in
+                ForEach(0..<max(planned, done.count), id: \.self) { i in
                     let set = done.indices.contains(i) ? done[i] : nil
                     VStack(spacing: 4) {
                         ZStack {
@@ -104,7 +112,15 @@ struct ActiveWorkoutView: View {
             .animation(.spring(duration: 0.4), value: done.count)
 
             if asksFeel {
-                FeelCard { feel in answer(feel, item: item, exercise: exercise) }
+                QuestionCard(question: "How Did That Feel?", answers: WeightFinder.Feel.allCases, text: { $0.text }, choose: { feel in
+                    answer(feel, item: item, exercise: exercise)
+                })
+            } else if asksRepsLeft {
+                QuestionCard(question: "How Many More Could You Have Done?", answers: RepsLeft.allCases, text: { $0.text }, choose: { left in
+                    answer(left, exercise: exercise)
+                })
+            } else if done.isEmpty, index == 0, item.isMain, let weight = rules.weight(for: exercise) {
+                WarmUpCard(steps: WarmUp.steps(for: weight, increment: exercise.incrementKg))
             } else if let restEndsAt {
                 RestTimerCard(endsAt: restEndsAt) { self.restEndsAt = nil }
             }
@@ -129,12 +145,12 @@ struct ActiveWorkoutView: View {
                         .buttonStyle(.grayLarge).frame(width: 64)
                         .accessibilityLabel("Previous exercise")
                 }
-                Button(done.count >= item.sets ? "Log Extra Set" : "Log Set \(done.count + 1)") {
+                Button(done.count >= planned ? "Log Extra Set" : "Log Set \(done.count + 1)") {
                     logSet(item: item, exercise: exercise)
                 }
                 .buttonStyle(.filled(large: true))
-                .disabled(asksFeel)
-                .opacity(asksFeel ? 0.35 : 1)
+                .disabled(isAsking)
+                .opacity(isAsking ? 0.35 : 1)
                 if index < items.count - 1 {
                     Button { move(to: index + 1) } label: { Image(systemName: "chevron.right") }
                         .buttonStyle(.grayLarge).frame(width: 64)
@@ -148,8 +164,11 @@ struct ActiveWorkoutView: View {
 
     private func plannedText(_ item: RoutineExercise, _ exercise: Exercise) -> String {
         if exercise.needsWeight { return "Find your weight: \(WeightFinder.reps) reps, starting light" }
-        return "\(item.repText) · Rest \(item.restSeconds / 60):\(String(format: "%02d", item.restSeconds % 60))"
+        let sets = rules.sets(for: item)
+        return "\(item.repText(sets: sets)) · Rest \(item.restSeconds / 60):\(String(format: "%02d", item.restSeconds % 60))"
     }
+
+    private var isAsking: Bool { asksFeel || asksRepsLeft }
 
     private func setsThisSession(_ key: String) -> [SetLog] {
         guard let session else { return [] }
@@ -160,12 +179,14 @@ struct ActiveWorkoutView: View {
 
     private func start() {
         guard session == nil else { return }
+        rules = TrainingLog(routines: [routine], sessions: sessions)
+            .rules(on: .now, profile: profiles.first, sleepMinutes: health.sleepLastNightMinutes)
         let descriptor = FetchDescriptor<WorkoutSession>(predicate: #Predicate { $0.endedAt == nil && $0.manual == false })
         let open = (try? context.fetch(descriptor))?.first { Calendar.current.isDateInToday($0.startedAt) && $0.routineName == routine.name }
         if let open {
             session = open
             // Resume at the first exercise that is not complete.
-            index = items.firstIndex { setsThisSession($0.exercise?.key ?? "").count < $0.sets } ?? 0
+            index = items.firstIndex { setsThisSession($0.exercise?.key ?? "").count < rules.sets(for: $0) } ?? 0
         } else {
             let s = WorkoutSession(routineName: routine.name)
             context.insert(s)
@@ -178,6 +199,7 @@ struct ActiveWorkoutView: View {
         index = i
         restEndsAt = nil
         asksFeel = false
+        asksRepsLeft = false
         loadDefaults()
     }
 
@@ -189,7 +211,7 @@ struct ActiveWorkoutView: View {
             reps = WeightFinder.reps
             return
         }
-        weight = last?.weightKg ?? exercise.workingWeightKg ?? 0
+        weight = last?.weightKg ?? rules.weight(for: exercise) ?? 0
         reps = last?.reps ?? item.repHigh
     }
 
@@ -206,7 +228,21 @@ struct ActiveWorkoutView: View {
             withAnimation(.snappy) { asksFeel = true }
             return
         }
+        let asks = exercise.workingWeightKg != nil && !found.contains(exercise.key) && !rules.isLighterWeek
+        if asks, setsThisSession(exercise.key).count == rules.sets(for: item) {
+            withAnimation(.snappy) { asksRepsLeft = true }
+            return
+        }
         moveOnIfDone(item: item, exercise: exercise)
+    }
+
+    /// Keeps the answer with the last set and goes on.
+    private func answer(_ left: RepsLeft, exercise: Exercise) {
+        setsThisSession(exercise.key).last?.rpe = left.rpe
+        withAnimation(.snappy) { asksRepsLeft = false }
+        guard index < items.count - 1 else { return }
+        index += 1
+        loadDefaults()
     }
 
     /// Takes the answer after a search set: another set, or the working weight.
@@ -225,7 +261,7 @@ struct ActiveWorkoutView: View {
 
     /// Goes to the next exercise when the planned sets are done.
     private func moveOnIfDone(item: RoutineExercise, exercise: Exercise) {
-        if setsThisSession(exercise.key).count >= item.sets, index < items.count - 1 {
+        if setsThisSession(exercise.key).count >= rules.sets(for: item), index < items.count - 1 {
             index += 1
             loadDefaults()
         }
@@ -238,42 +274,28 @@ struct ActiveWorkoutView: View {
             dismiss()
             return
         }
-        session.endedAt = .now
-        var lines: [String] = []
-        for item in items {
-            guard let exercise = item.exercise else { continue }
-            let done = setsThisSession(exercise.key).map { Progression.LoggedSet(weightKg: $0.weightKg, reps: $0.reps) }
-            guard !done.isEmpty else { continue }
-            if found.contains(exercise.key), let weight = exercise.workingWeightKg {
-                lines.append("\(exercise.name): your weight is \(weight.formatted()) kg")
-                continue
-            }
-            if let top = Progression.topWeight(done), top > (exercise.workingWeightKg ?? 0), exercise.workingWeightKg != nil {
-                exercise.workingWeightKg = top
-            }
-            if let next = Progression.nextWorkingWeight(current: exercise.workingWeightKg, increment: exercise.incrementKg,
-                                                        plannedSets: item.sets, repHigh: item.repHigh, logged: done) {
-                exercise.workingWeightKg = next
-                lines.append("\(exercise.name): next time \(next.formatted()) kg")
-            }
-        }
-        withAnimation(.snappy) { summary = lines }
+        let changes = (try? WorkoutFinisher.finish(session, routine: routine, rules: rules, found: found, in: context)) ?? []
+        withAnimation(.snappy) { summary = changes }
     }
 }
 
-/// The one question of "Find Your Weight".
-private struct FeelCard: View {
-    let choose: (WeightFinder.Feel) -> Void
+/// One question between sets, with three answers.
+private struct QuestionCard<Answer: Identifiable>: View {
+    let question: String
+    let answers: [Answer]
+    let text: (Answer) -> (title: String, detail: String?)
+    let choose: (Answer) -> Void
 
     var body: some View {
         Card {
-            Overline("How Did That Feel?")
+            Overline(question)
             HStack(spacing: Space.s2) {
-                ForEach(WeightFinder.Feel.allCases) { feel in
-                    Button { choose(feel) } label: {
+                ForEach(answers) { answer in
+                    let label = text(answer)
+                    Button { choose(answer) } label: {
                         VStack(spacing: 2) {
-                            Text(title(feel)).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.ink)
-                            Text(detail(feel)).font(.caption).foregroundStyle(Theme.ink2)
+                            Text(label.title).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.ink)
+                            if let detail = label.detail { Text(detail).font(.caption).foregroundStyle(Theme.ink2) }
                         }
                         .frame(maxWidth: .infinity, minHeight: 52)
                         .background(Theme.fill, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
@@ -283,20 +305,41 @@ private struct FeelCard: View {
             }
         }
     }
+}
 
-    private func title(_ feel: WeightFinder.Feel) -> String {
-        switch feel {
-        case .easy: "Easy"
-        case .good: "Good"
-        case .hard: "Hard"
+/// Light sets before the first heavy lift.
+private struct WarmUpCard: View {
+    let steps: [WarmUp.Step]
+
+    var body: some View {
+        Card {
+            Overline("Warm Up First")
+            HStack(spacing: Space.s4) {
+                ForEach(steps, id: \.weightKg) { step in
+                    Text("\(step.weightKg.formatted()) kg × \(step.reps)").font(.subheadline.monospacedDigit()).foregroundStyle(Theme.ink)
+                }
+            }
+            Text("Light and easy. These sets are not logged.").font(.footnote).foregroundStyle(Theme.ink2)
         }
     }
+}
 
-    private func detail(_ feel: WeightFinder.Feel) -> String {
-        switch feel {
-        case .easy: "5+ reps left"
-        case .good: "2 to 4 left"
-        case .hard: "1 or none left"
+private extension WeightFinder.Feel {
+    var text: (title: String, detail: String?) {
+        switch self {
+        case .easy: ("Easy", "5+ reps left")
+        case .good: ("Good", "2 to 4 left")
+        case .hard: ("Hard", "1 or none left")
+        }
+    }
+}
+
+private extension RepsLeft {
+    var text: (title: String, detail: String?) {
+        switch self {
+        case .none: ("None", nil)
+        case .oneOrTwo: ("1 to 2", nil)
+        case .threeOrMore: ("3 or More", nil)
         }
     }
 }
@@ -359,7 +402,10 @@ struct RestTimerCard: View {
 
 struct FinishedView: View {
     let routine: Routine
-    let lines: [String]
+    let changes: [WorkoutChange]
+    /// A lighter week or a short night: no weight was meant to move.
+    let holdsWeights: Bool
+    let losesFat: Bool
     let done: () -> Void
 
     var body: some View {
@@ -368,13 +414,13 @@ struct FinishedView: View {
             Image(systemName: "checkmark.seal.fill").font(.system(size: 56)).foregroundStyle(Theme.train)
                 .symbolEffect(.bounce, options: .nonRepeating)
             Text("\(routine.name) Done").font(.largeTitle.bold()).foregroundStyle(Theme.ink)
-            if lines.isEmpty {
-                Text("Weights stay the same next time. Hit the top of each rep range to move up.")
-                    .font(.body).foregroundStyle(Theme.ink2)
+            if changes.isEmpty {
+                Text(steadyText).font(.body).foregroundStyle(Theme.ink2)
             } else {
                 VStack(alignment: .leading, spacing: Space.s2) {
-                    ForEach(lines, id: \.self) { line in
-                        Label(line, systemImage: "arrow.up.circle.fill").font(.body).foregroundStyle(Theme.ink)
+                    ForEach(changes.indices, id: \.self) { i in
+                        let line = line(changes[i])
+                        Label(line.text, systemImage: line.symbol).font(.body).foregroundStyle(Theme.ink)
                             .symbolRenderingMode(.hierarchical)
                     }
                 }
@@ -383,5 +429,20 @@ struct FinishedView: View {
             Button("Done", action: done).buttonStyle(.filled(large: true))
         }
         .padding(Space.s4)
+    }
+
+    private var steadyText: String {
+        if holdsWeights { return "Weights stay the same, as planned for today." }
+        if losesFat { return "Your weights held. While you lose fat, that is success." }
+        return "Weights stay the same next time. Hit the top of each rep range to move up."
+    }
+
+    private func line(_ change: WorkoutChange) -> (text: String, symbol: String) {
+        switch change {
+        case let .found(name, kg): ("\(name): your weight is \(kg.formatted()) kg", "checkmark.circle.fill")
+        case let .up(name, kg): ("\(name): next time \(kg.formatted()) kg", "arrow.up.circle.fill")
+        case let .stalled(name, kg): ("\(name): back to \(kg.formatted()) kg to build up again", "arrow.counterclockwise.circle.fill")
+        case let .moreSets(muscles): ("More sets from now on: \(muscles.map(\.title).formatted(.list(type: .and)))", "plus.circle.fill")
+        }
     }
 }

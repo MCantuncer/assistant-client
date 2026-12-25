@@ -6,12 +6,13 @@ struct TrainingRulesTests {
     private static let dayChoices: [Set<Int>] = [[2, 5], [2, 3], [2, 4, 6], [2, 3, 6], [2, 3, 5, 6], [2, 3, 4, 5, 6], [2, 3, 4, 5, 6, 7]]
 
     /// Every sensible mix of level, days, minutes and equipment.
-    private func forEachPlan(_ check: (InterviewAnswers, GeneratedPlan, String) -> Void) {
+    private func forEachPlan(_ goal: TrainingGoal = .loseFat, _ check: (InterviewAnswers, GeneratedPlan, String) -> Void) {
         for level in Experience.allCases {
             for days in Self.dayChoices {
                 for minutes in [30, 45, 60, 75, 90] {
                     for equipment in Equipment.allCases {
                         var a = PlanBuilderTests.example
+                        a.goal = goal
                         a.experience = level
                         a.trainingDays = days
                         a.sessionMinutes = minutes
@@ -23,8 +24,9 @@ struct TrainingRulesTests {
         }
     }
 
-    @Test func everyPlanKeepsTheRules() {
-        forEachPlan { a, plan, label in
+    @Test(arguments: [TrainingGoal.loseFat, .getStronger])
+    func everyPlanKeepsTheRules(goal: TrainingGoal) {
+        forEachPlan(goal) { a, plan, label in
             for routine in plan.routines {
                 let items = routine.items
                 #expect(items.count >= 2, "\(label): \(routine.name)")

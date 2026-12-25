@@ -54,6 +54,17 @@ public final class Profile {
     public var carefulJointsRaw: [String] = []
     /// 1 for plans whose start weights were guessed from body weight.
     public var planVersion: Int = 1
+    // Added in SchemaV5: how the training plan adapts.
+    /// The day the user last accepted a lighter week.
+    public var lighterWeekStart: Date?
+    /// When the offer of a lighter week was last answered.
+    public var lighterWeekAnsweredAt: Date?
+    /// When weekly sets last grew, or when the plan started.
+    public var setsGrownAt: Date?
+    /// Rounds of extra sets since the plan started, so a rebuilt plan keeps them.
+    public var setGrowthRounds: Int = 0
+    /// Exercises the user swapped: "routine|planned key|chosen key".
+    public var swapsRaw: [String] = []
 
     public init() {}
 
@@ -95,6 +106,12 @@ public final class Profile {
         [trainingTime] + trainingTimes.filter { $0 != trainingTime }
     }
 
+    public var experience: Experience? { Experience(rawValue: experienceRaw) }
+    public var carefulJoints: Set<Joint> { Set(carefulJointsRaw.compactMap(Joint.init(rawValue:))) }
+    /// A doctor's limit keeps the training at the first level, as in `InterviewAnswers.trainingLevel`.
+    public var trainingLevel: Experience { hasHealthLimit ? .new : experience ?? .new }
+    public var scheme: TrainingScheme { .make(goal: goal, level: trainingLevel) }
+
     public var goal: TrainingGoal {
         get { TrainingGoal(rawValue: goalRaw) ?? .buildMuscle }
         set { goalRaw = newValue.rawValue }
@@ -115,6 +132,11 @@ public final class Exercise {
     /// Current working weight. Nil for bodyweight work.
     public var workingWeightKg: Double?
     public var incrementKg: Double = 2.5
+    // Added in SchemaV5.
+    /// When the lift stopped moving and its weight was lowered.
+    public var stalls: [Date] = []
+    /// When the offer to swap it was last answered.
+    public var swapAnsweredAt: Date?
 
     /// Lifted with weight, but the working weight is not known yet: the next session finds it.
     public var needsWeight: Bool { workingWeightKg == nil && ExerciseLibrary.byKey(key)?.isWeighted == true }
@@ -172,7 +194,9 @@ public final class RoutineExercise {
         self.isMain = isMain
     }
 
-    public var repText: String { repLow == repHigh ? "\(sets) × \(repLow)" : "\(sets) × \(repLow)–\(repHigh)" }
+    public var repText: String { repText(sets: sets) }
+
+    public func repText(sets: Int) -> String { repLow == repHigh ? "\(sets) × \(repLow)" : "\(sets) × \(repLow)–\(repHigh)" }
 }
 
 @Model

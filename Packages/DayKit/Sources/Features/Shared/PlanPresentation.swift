@@ -73,7 +73,7 @@ extension TrainingGoal {
     var detail: String {
         switch self {
         case .buildMuscle: "Eat a little more, 6 to 10 reps"
-        case .getStronger: "Heavier weights, 4 to 6 reps"
+        case .getStronger: "Heavier weights, 3 to 6 reps"
         case .loseFat: "Eat a little less, keep lifting"
         case .stayFit: "Balanced training you can keep up"
         }

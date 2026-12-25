@@ -46,4 +46,8 @@ public struct TrainingScheme: Equatable, Sendable {
     func weeklyTarget(_ muscle: Muscle) -> Double {
         muscle == .calves || muscle == .core ? Double(weeklySets) / 2 : Double(weeklySets)
     }
+
+    func weeklyCeiling(_ muscle: Muscle) -> Double {
+        muscle == .calves || muscle == .core ? Double(weeklySetsCeiling) / 2 : Double(weeklySetsCeiling)
+    }
 }

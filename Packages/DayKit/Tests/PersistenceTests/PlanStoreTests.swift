@@ -79,7 +79,7 @@ struct PlanStoreTests {
             try container.mainContext.save()
         }
 
-        let schema = Schema(versionedSchema: SchemaV4.self)
+        let schema = Schema(versionedSchema: SchemaV5.self)
         let container = try ModelContainer(
             for: schema, migrationPlan: AppMigrationPlan.self, configurations: [ModelConfiguration(schema: schema, url: url)]
         )
@@ -109,7 +109,7 @@ struct PlanStoreTests {
             try context.save()
         }
 
-        let schema = Schema(versionedSchema: SchemaV4.self)
+        let schema = Schema(versionedSchema: SchemaV5.self)
         let container = try ModelContainer(
             for: schema, migrationPlan: AppMigrationPlan.self, configurations: [ModelConfiguration(schema: schema, url: url)]
         )
@@ -164,7 +164,7 @@ struct PlanStoreTests {
             try container.mainContext.save()
         }
 
-        let schema = Schema(versionedSchema: SchemaV4.self)
+        let schema = Schema(versionedSchema: SchemaV5.self)
         let container = try ModelContainer(
             for: schema, migrationPlan: AppMigrationPlan.self, configurations: [ModelConfiguration(schema: schema, url: url)]
         )
@@ -172,5 +172,32 @@ struct PlanStoreTests {
         #expect(profile.hasBodyNumbers)
         #expect(profile.calorieTarget == 2_250)
         #expect(profile.planVersion == 1)
+    }
+
+    /// The version with the training rules.
+    @Test func aVersionFourStoreOpens() throws {
+        let url = FileManager.default.temporaryDirectory.appending(path: "v4-\(UUID().uuidString).store")
+        defer { try? FileManager.default.removeItem(at: url) }
+
+        do {
+            let schema = Schema(versionedSchema: SchemaV4.self)
+            let container = try ModelContainer(for: schema, configurations: [ModelConfiguration(schema: schema, url: url)])
+            let profile = SchemaV4.Profile()
+            profile.carefulJointsRaw = [Joint.wrists.rawValue]
+            profile.planVersion = 2
+            container.mainContext.insert(profile)
+            container.mainContext.insert(SchemaV4.Exercise(key: "back-squat", name: "", muscles: [], cues: [], steps: [], workingWeightKg: 90, incrementKg: 2.5))
+            try container.mainContext.save()
+        }
+
+        let schema = Schema(versionedSchema: SchemaV5.self)
+        let container = try ModelContainer(
+            for: schema, migrationPlan: AppMigrationPlan.self, configurations: [ModelConfiguration(schema: schema, url: url)]
+        )
+        let profile = try #require(try container.mainContext.fetch(FetchDescriptor<Profile>()).first)
+        #expect(profile.carefulJoints == [.wrists])
+        #expect(profile.planVersion == 2 && profile.setGrowthRounds == 0)
+        let squat = try #require(try container.mainContext.fetch(FetchDescriptor<Exercise>()).first)
+        #expect(squat.workingWeightKg == 90 && squat.stalls.isEmpty)
     }
 }

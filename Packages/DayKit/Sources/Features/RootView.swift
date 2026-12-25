@@ -90,4 +90,14 @@ enum LaunchOptions {
         false
         #endif
     }
+    /// `-workout start` opens the first routine; `-workout question` opens it at the question after the last set.
+    static var workout: String? {
+        #if DEBUG
+        let args = ProcessInfo.processInfo.arguments
+        guard let i = args.firstIndex(of: "-workout"), args.indices.contains(i + 1) else { return nil }
+        return args[i + 1]
+        #else
+        return nil
+        #endif
+    }
 }

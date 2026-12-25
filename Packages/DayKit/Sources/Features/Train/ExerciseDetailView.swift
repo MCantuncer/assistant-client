@@ -7,6 +7,11 @@ import SwiftUI
 
 struct ExerciseDetailView: View {
     @Bindable var exercise: Exercise
+    /// Its place in a routine, when opened from there.
+    var item: RoutineExercise?
+    @Environment(\.modelContext) private var context
+    @Environment(\.dismiss) private var dismiss
+    @Query private var profiles: [Profile]
     @Query private var allSets: [SetLog]
     @State private var addingPast = false
 
@@ -101,6 +106,13 @@ struct ExerciseDetailView: View {
                 Label("Add Past Session", systemImage: "plus.circle.fill").font(.body).frame(minHeight: Space.tapMin)
             }
             .padding(.top, Space.s2)
+
+            if let item, let profile = profiles.first {
+                SwapSection(options: Swap.options(for: item, profile: profile)) { option in
+                    try? Swap.apply(option, to: item, profile: profile, in: context)
+                    dismiss()
+                }
+            }
         }
         .sheet(isPresented: $addingPast) {
             AddPastSessionSheet(exercise: exercise).presentationDetents([.medium])
@@ -112,6 +124,35 @@ struct ExerciseDetailView: View {
         return grouped.keys.sorted().map { day in
             let logs = grouped[day]!.sorted { $0.loggedAt < $1.loggedAt }
             return SessionPoint(day: day, top: logs.map(\.weightKg).max() ?? 0, reps: logs.map(\.reps))
+        }
+    }
+}
+
+/// Other exercises for the same place in the routine.
+private struct SwapSection: View {
+    let options: [ExerciseTemplate]
+    let choose: (ExerciseTemplate) -> Void
+
+    var body: some View {
+        if !options.isEmpty {
+            SectionHeader("Swap For")
+            InsetGroup {
+                ForEach(options) { option in
+                    Button { choose(option) } label: {
+                        HStack {
+                            Text(option.name).font(.body).foregroundStyle(Theme.ink)
+                            Spacer()
+                            Image(systemName: "arrow.left.arrow.right").font(.footnote.weight(.semibold)).foregroundStyle(Theme.glyph)
+                        }
+                        .padding(.horizontal, Space.s4).frame(minHeight: Space.row)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    if option.key != options.last?.key { RowDivider() }
+                }
+            }
+            Text("The same movement. Your history with each exercise stays.").font(.footnote).foregroundStyle(Theme.ink3)
+                .padding(.horizontal, 4)
         }
     }
 }
