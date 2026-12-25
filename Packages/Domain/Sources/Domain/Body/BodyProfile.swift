@@ -45,9 +45,11 @@ public enum Movement: String, Codable, CaseIterable, Identifiable, Sendable {
 }
 
 /// Lifting experience: under 6 months, 6 months to 2 years, over 2 years.
-public enum Experience: String, Codable, CaseIterable, Identifiable, Sendable {
+public enum Experience: String, Codable, CaseIterable, Identifiable, Comparable, Sendable {
     case new, some, experienced
     public var id: String { rawValue }
+
+    public static func < (a: Experience, b: Experience) -> Bool { allCases.firstIndex(of: a)! < allCases.firstIndex(of: b)! }
 }
 
 /// The body numbers behind calories, protein and water.

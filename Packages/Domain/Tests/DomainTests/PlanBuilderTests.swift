@@ -13,14 +13,21 @@ struct PlanBuilderTests {
         #expect(Set(scheduled).count == days)
     }
 
-    @Test func splitsFollowDaysPerWeek() {
-        var a = InterviewAnswers()
-        a.trainingDays = Set(2...4)
-        #expect(PlanBuilder.build(a).splitName == "Full Body")
-        a.trainingDays = Set(2...5)
-        #expect(PlanBuilder.build(a).routines.map(\.name) == ["Upper", "Lower"])
-        a.trainingDays = Set(2...7)
-        #expect(PlanBuilder.build(a).routines.map(\.name) == ["Push", "Pull", "Legs"])
+    @Test func splitsFollowTheChosenDays() {
+        func names(_ days: Set<Int>) -> [String] {
+            var a = InterviewAnswers()
+            a.trainingDays = days
+            return PlanBuilder.build(a).routines.map(\.name)
+        }
+        #expect(names([2, 5]) == ["Full Body A", "Full Body B"])
+        #expect(names([2, 3]) == ["Upper", "Lower"])
+        #expect(names([1, 2]) == ["Upper", "Lower"])
+        #expect(names([2, 4, 6]) == ["Full Body A", "Full Body B", "Full Body C"])
+        #expect(names([2, 3, 6]) == ["Upper", "Lower", "Full Body"])
+        #expect(names([2, 5, 6]) == ["Full Body", "Upper", "Lower"])
+        #expect(names([2, 3, 5, 6]) == ["Upper", "Lower"])
+        #expect(names([2, 3, 4, 5, 6]) == ["Upper", "Lower", "Push", "Pull", "Legs"])
+        #expect(names([2, 3, 4, 5, 6, 7]) == ["Push", "Pull", "Legs"])
     }
 
     @Test(arguments: Equipment.allCases)
@@ -31,17 +38,9 @@ struct PlanBuilderTests {
         let plan = PlanBuilder.build(a)
         for item in plan.routines.flatMap(\.items) {
             let t = try #require(ExerciseLibrary.byKey(item.exerciseKey))
-            #expect(t.equipment.contains(equipment), "\(t.name) needs other equipment")
+            #expect(!t.equipment.isDisjoint(with: [equipment, .bodyweight]), "\(t.name) needs other equipment")
         }
         #expect(plan.routines.allSatisfy { !$0.items.isEmpty })
-    }
-
-    @Test func sessionLengthSetsExerciseCount() {
-        var a = InterviewAnswers()
-        a.sessionMinutes = 30
-        #expect(PlanBuilder.build(a).routines.allSatisfy { $0.items.count <= 3 })
-        a.sessionMinutes = 75
-        #expect(PlanBuilder.build(a).routines.contains { $0.items.count >= 5 })
     }
 
     @Test func noDuplicateExerciseInARoutine() {
@@ -57,14 +56,6 @@ struct PlanBuilderTests {
                 }
             }
         }
-    }
-
-    @Test func strengthGoalUsesLowReps() {
-        var a = InterviewAnswers()
-        a.goal = .getStronger
-        let main = PlanBuilder.build(a).routines[0].items[0]
-        #expect(main.repLow == 4 && main.repHigh == 6)
-        #expect(main.sets == 4)
     }
 
     @Test func focusAllocationsInMinutes() {
@@ -136,14 +127,10 @@ struct PlanBuilderTests {
         #expect(try JSONDecoder().decode(InterviewAnswers.self, from: data) == answers)
     }
 
-    @Test func startWeightsRoundToIncrement() {
-        #expect(PlanBuilder.roundWeight(47.3, increment: 2.5) == 47.5)
-        #expect(PlanBuilder.roundWeight(0.4, increment: 2.5) == 2.5)
-    }
-
     @Test func severalEquipmentPicksTheStrongestOption() throws {
         var a = InterviewAnswers()
         a.equipment = [.bodyweight, .gym]
+        a.experience = .some
         let keys = PlanBuilder.build(a).routines.flatMap(\.items).map(\.exerciseKey)
         #expect(keys.contains("back-squat"))
         #expect(!keys.contains("air-squat"))

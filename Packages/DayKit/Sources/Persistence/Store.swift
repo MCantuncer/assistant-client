@@ -29,9 +29,22 @@ public nonisolated enum SchemaV2: VersionedSchema {
     }
 }
 
-/// Version 3: a profile keeps the body numbers, pace, eating pattern and work days.
+/// Version 3: a profile keeps the body numbers, pace, eating pattern and work days. Frozen in ModelsV3.swift.
 public nonisolated enum SchemaV3: VersionedSchema {
     public static var versionIdentifier: Schema.Version { Schema.Version(3, 0, 0) }
+
+    public static var models: [any PersistentModel.Type] {
+        [
+            SchemaV3.Profile.self, SchemaV3.Exercise.self, SchemaV3.Routine.self, SchemaV3.RoutineExercise.self,
+            SchemaV3.WorkoutSession.self, SchemaV3.SetLog.self, SchemaV3.PlannedMeal.self, SchemaV3.MealLog.self, SchemaV3.WaterLog.self,
+            SchemaV3.Allocation.self, SchemaV3.FocusSession.self, SchemaV3.Postponement.self, SchemaV3.DayClose.self, SchemaV3.Goal.self,
+        ]
+    }
+}
+
+/// Version 4: joints to go easy on, and which exercises are the heavy lifts.
+public nonisolated enum SchemaV4: VersionedSchema {
+    public static var versionIdentifier: Schema.Version { Schema.Version(4, 0, 0) }
 
     public static var models: [any PersistentModel.Type] {
         [
@@ -43,12 +56,13 @@ public nonisolated enum SchemaV3: VersionedSchema {
 }
 
 public nonisolated enum AppMigrationPlan: SchemaMigrationPlan {
-    public static var schemas: [any VersionedSchema.Type] { [SchemaV1.self, SchemaV2.self, SchemaV3.self] }
-    /// Both steps only add properties with defaults.
+    public static var schemas: [any VersionedSchema.Type] { [SchemaV1.self, SchemaV2.self, SchemaV3.self, SchemaV4.self] }
+    /// Every step only adds properties with defaults.
     public static var stages: [MigrationStage] {
         [
             .lightweight(fromVersion: SchemaV1.self, toVersion: SchemaV2.self),
             .lightweight(fromVersion: SchemaV2.self, toVersion: SchemaV3.self),
+            .lightweight(fromVersion: SchemaV3.self, toVersion: SchemaV4.self),
         ]
     }
 }
@@ -56,7 +70,7 @@ public nonisolated enum AppMigrationPlan: SchemaMigrationPlan {
 public enum AppStore {
     /// The app's container. In memory for previews and tests.
     public static func makeContainer(inMemory: Bool = false) throws -> ModelContainer {
-        let schema = Schema(versionedSchema: SchemaV3.self)
+        let schema = Schema(versionedSchema: SchemaV4.self)
         let configuration = ModelConfiguration("DayTracker", schema: schema, isStoredInMemoryOnly: inMemory)
         return try ModelContainer(for: schema, migrationPlan: AppMigrationPlan.self, configurations: [configuration])
     }

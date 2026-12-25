@@ -21,6 +21,10 @@ public enum SampleData {
         a.hasHealthLimit = false
         a.experience = .some
         a.trainingDays = [2, 3, 5, 6]
+        a.knownLifts = [
+            "back-squat": .init(weightKg: 90, reps: 6), "bench-press": .init(weightKg: 75, reps: 6),
+            "romanian-deadlift": .init(weightKg: 90, reps: 8), "overhead-press": .init(weightKg: 45, reps: 6),
+        ]
         a.eating = .everything
         a.mealsPerDay = 4
         return a
@@ -36,6 +40,12 @@ public enum SampleData {
         for offset in 1...12 {
             let day = cal.date(byAdding: .day, value: -offset, to: today)!
             context.insert(DayClose(day: day, trainDone: offset % 2 == 0, eatDone: true, workDone: offset % 3 != 0, restDay: offset % 2 == 1))
+        }
+
+        // Weights the first sessions would have found.
+        for exercise in (try? context.fetch(FetchDescriptor<Exercise>())) ?? [] where exercise.needsWeight {
+            let first = ExerciseLibrary.byKey(exercise.key)?.firstWeightKg ?? 0
+            exercise.workingWeightKg = max(first * 2, exercise.incrementKg * 4)
         }
 
         // Three past weeks of sessions for every routine.

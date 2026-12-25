@@ -33,6 +33,13 @@ struct PlanReviewPage: View {
             section("Protein", proteinTitle(plan), proteinReason) {}
             RowDivider()
             section("Training", "\(plan.splitName) · \(answers.trainingDays.count) days", trainingReason(plan)) {}
+            if !plan.shortMuscles.isEmpty {
+                let muscles = plan.shortMuscles.map { $0.title.lowercased() }.formatted()
+                Text("This time covers less than the full plan for \(muscles). One more day or 15 more minutes reaches it.")
+                    .font(.footnote).foregroundStyle(Theme.ink)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, Space.s4).padding(.bottom, Space.s3)
+            }
             RowDivider()
             section("Every Day", everyDayTitle(plan.nutrition), everyDayReason(plan.nutrition)) {}
         }
@@ -123,7 +130,12 @@ struct PlanReviewPage: View {
 
     private func trainingReason(_ plan: GeneratedPlan) -> String {
         let times = plan.trainingTimes.map(Clock.timeText).formatted(.list(type: .or))
-        return "\(answers.sessionMinutes) min at \(times). \(Split.reason(days: answers.trainingDays.count))"
+        var text = "\(answers.sessionMinutes) min at \(times). \(plan.scheme.weeklySets) hard sets per muscle a week."
+        let items = plan.routines.flatMap(\.items)
+        if items.contains(where: { $0.startWeightKg == nil && ExerciseLibrary.byKey($0.exerciseKey)?.isWeighted == true }) {
+            text += " Your first sessions find the right weights."
+        }
+        return text
     }
 
     private func everyDayTitle(_ n: NutritionPlan) -> String {
@@ -215,6 +227,8 @@ struct AnswersPage: View {
         case .days: "Training Days"
         case .session: "Session"
         case .equipment: "Equipment"
+        case .joints: "Go Easy On"
+        case .lifts: "Lifts You Know"
         case .eating: "Eating"
         case .meals: "Meals"
         case .work: "Work"
@@ -235,6 +249,8 @@ struct AnswersPage: View {
         case .days: weekdays(answers.trainingDays)
         case .session: answers.sessionMinutes.minutesText
         case .equipment: Equipment.allCases.filter(answers.equipment.contains).map(\.title).joined(separator: ", ")
+        case .joints: answers.carefulJoints.isEmpty ? "Nothing" : Joint.allCases.filter(answers.carefulJoints.contains).map(\.title).joined(separator: ", ")
+        case .lifts: answers.knownLifts.isEmpty ? "None" : "\(answers.knownLifts.count)"
         case .eating: answers.eating?.title ?? ""
         case .meals: answers.mealsPerDay.map { "\($0) a day" } ?? ""
         case .work: "\(Clock.timeText(answers.workStart)) to \(Clock.timeText(answers.workEnd))"

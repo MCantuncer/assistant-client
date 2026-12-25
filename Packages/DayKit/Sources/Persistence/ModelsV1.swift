@@ -4,7 +4,7 @@ import SwiftData
 
 // Version 1 of the stored models, frozen as they shipped on 2026-12-22.
 // Do not edit: SwiftData matches stores on the phone against this shape.
-// The live models are in Models.swift (SchemaV2).
+// The live models are in Models.swift (SchemaV4).
 
 // swiftlint:disable file_length type_body_length
 extension SchemaV1 {

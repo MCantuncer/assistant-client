@@ -9,12 +9,13 @@ struct PlanStoreTests {
     @Test func applyingAPlanStoresRoutinesMealsAndGoals() throws {
         let container = try AppStore.makeContainer(inMemory: true)
         let context = container.mainContext
-        let answers = InterviewAnswers()
+        var answers = InterviewAnswers()
+        answers.experience = .some
         try PlanStore.apply(PlanBuilder.build(answers), answers: answers, to: context)
 
         let profile = try #require(try context.fetch(FetchDescriptor<Profile>()).first)
         #expect(profile.onboardingDone)
-        #expect(try context.fetchCount(FetchDescriptor<Routine>()) == 2)
+        #expect(try context.fetchCount(FetchDescriptor<Routine>()) == 3)
         #expect(try context.fetchCount(FetchDescriptor<PlannedMeal>()) == 3)
         #expect(try context.fetchCount(FetchDescriptor<Goal>()) == 3)
     }
@@ -22,7 +23,8 @@ struct PlanStoreTests {
     @Test func reapplyingKeepsWorkingWeightsAndHistory() throws {
         let container = try AppStore.makeContainer(inMemory: true)
         let context = container.mainContext
-        let answers = InterviewAnswers()
+        var answers = InterviewAnswers()
+        answers.experience = .some
         try PlanStore.apply(PlanBuilder.build(answers), answers: answers, to: context)
 
         let squat = try #require(try context.fetch(FetchDescriptor<Exercise>()).first { $0.key == "back-squat" })
@@ -47,6 +49,7 @@ struct PlanStoreTests {
         answers.equipment = [.gym, .bodyweight]
         answers.trainingTimes = [.morning, .evening]
         answers.workDays = [1, 2, 3]
+        answers.carefulJoints = [.wrists]
         let plan = PlanBuilder.build(answers)
         try PlanStore.apply(plan, answers: answers, to: context)
 
@@ -56,6 +59,7 @@ struct PlanStoreTests {
         #expect(profile.waterTarget(trainingDay: true) == 2_500)
 
         var saved = try #require(try PlanStore.savedAnswers(in: context))
+        saved.knownLifts = answers.knownLifts // They live on as working weights.
         saved.focusKinds = answers.focusKinds // Ids are new; names and hours are checked below.
         #expect(saved == answers)
         #expect(try PlanStore.savedAnswers(in: context)?.focusKinds.map(\.weeklyHours) == [15, 5])
@@ -75,7 +79,7 @@ struct PlanStoreTests {
             try container.mainContext.save()
         }
 
-        let schema = Schema(versionedSchema: SchemaV3.self)
+        let schema = Schema(versionedSchema: SchemaV4.self)
         let container = try ModelContainer(
             for: schema, migrationPlan: AppMigrationPlan.self, configurations: [ModelConfiguration(schema: schema, url: url)]
         )
@@ -105,7 +109,7 @@ struct PlanStoreTests {
             try context.save()
         }
 
-        let schema = Schema(versionedSchema: SchemaV3.self)
+        let schema = Schema(versionedSchema: SchemaV4.self)
         let container = try ModelContainer(
             for: schema, migrationPlan: AppMigrationPlan.self, configurations: [ModelConfiguration(schema: schema, url: url)]
         )
@@ -123,5 +127,50 @@ struct PlanStoreTests {
         #expect(answers.trainingDays == [2, 5])
         #expect(answers.sex == nil)
         #expect(answers.goal == nil)
+    }
+
+    @Test func guessedWeightsGoAwayAndTrainedOnesStay() throws {
+        let container = try AppStore.makeContainer(inMemory: true)
+        let context = container.mainContext
+        let old = Profile()
+        old.onboardingDone = true
+        context.insert(old)
+        for key in ["back-squat", "bench-press"] {
+            context.insert(Exercise(key: key, name: key, muscles: [], cues: [], steps: [], workingWeightKg: 60, incrementKg: 2.5))
+        }
+        context.insert(SetLog(exerciseKey: "back-squat", weightKg: 60, reps: 8))
+        try context.save()
+
+        var answers = SampleData.answers
+        answers.knownLifts = [:]
+        try PlanStore.apply(PlanBuilder.build(answers), answers: answers, to: context)
+        let weights = Dictionary(uniqueKeysWithValues: try context.fetch(FetchDescriptor<Exercise>()).map { ($0.key, $0.workingWeightKg) })
+        #expect(weights["back-squat"] == .some(60))
+        #expect(weights["bench-press"] == .some(nil))
+    }
+
+    /// The version with the new onboarding questions.
+    @Test func aVersionThreeStoreOpens() throws {
+        let url = FileManager.default.temporaryDirectory.appending(path: "v3-\(UUID().uuidString).store")
+        defer { try? FileManager.default.removeItem(at: url) }
+
+        do {
+            let schema = Schema(versionedSchema: SchemaV3.self)
+            let container = try ModelContainer(for: schema, configurations: [ModelConfiguration(schema: schema, url: url)])
+            let profile = SchemaV3.Profile()
+            profile.sexRaw = Sex.male.rawValue
+            profile.calorieTarget = 2_250
+            container.mainContext.insert(profile)
+            try container.mainContext.save()
+        }
+
+        let schema = Schema(versionedSchema: SchemaV4.self)
+        let container = try ModelContainer(
+            for: schema, migrationPlan: AppMigrationPlan.self, configurations: [ModelConfiguration(schema: schema, url: url)]
+        )
+        let profile = try #require(try container.mainContext.fetch(FetchDescriptor<Profile>()).first)
+        #expect(profile.hasBodyNumbers)
+        #expect(profile.calorieTarget == 2_250)
+        #expect(profile.planVersion == 1)
     }
 }

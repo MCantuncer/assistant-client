@@ -6,7 +6,7 @@ nonisolated enum OnboardingStep: String, Codable, CaseIterable {
     case welcome
     case body
     case goal, pace
-    case health, experience, days, session, equipment
+    case health, experience, days, session, equipment, joints, lifts
     case eating, meals
     case work, focus, sleep
     case connections, plan
@@ -31,7 +31,7 @@ nonisolated enum OnboardingStep: String, Codable, CaseIterable {
         switch self {
         case .body: .you
         case .goal, .pace: .goal
-        case .health, .experience, .days, .session, .equipment: .train
+        case .health, .experience, .days, .session, .equipment, .joints, .lifts: .train
         case .eating, .meals: .eat
         case .work, .focus, .sleep: .day
         case .welcome, .connections, .plan, .answers: nil
@@ -52,6 +52,7 @@ nonisolated enum OnboardingStep: String, Codable, CaseIterable {
             switch step {
             case .answers: false
             case .pace: a.asksPace
+            case .lifts: !StartWeight.lifts(for: a).isEmpty
             default: true
             }
         }

@@ -65,6 +65,8 @@ struct ExerciseRow: View {
                     Text("\(w, specifier: "%g")").font(.metricMD).foregroundStyle(Theme.ink)
                     Text("kg").font(.footnote).foregroundStyle(Theme.ink2)
                 }
+            } else if exercise.needsWeight {
+                Text("Find It").font(.subheadline).foregroundStyle(Theme.ink2)
             } else {
                 Text("Body").font(.subheadline).foregroundStyle(Theme.ink2)
             }

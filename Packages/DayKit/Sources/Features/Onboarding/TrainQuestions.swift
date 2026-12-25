@@ -120,7 +120,7 @@ struct YourWeekCard: View {
         Card {
             Overline("Your Week")
             Text(plan.splitName).font(.title3.bold()).foregroundStyle(Theme.ink)
-            Text(Split.reason(days: answers.trainingDays.count)).font(.subheadline).foregroundStyle(Theme.ink2)
+            Text(Split.reason(plan.routines.map(\.name))).font(.subheadline).foregroundStyle(Theme.ink2)
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: min(answers.trainingDays.count, 4)), spacing: 6) {
                 ForEach(PlanBuilder.ordered(answers.trainingDays), id: \.self) { day in
                     VStack(spacing: 2) {
@@ -176,6 +176,71 @@ struct EquipmentQuestion: View {
         ForEach(Equipment.allCases) { item in
             ChoiceRow(title: item.title, symbol: item.symbol, selected: answers.equipment.contains(item)) { answers.equipment.toggle(item) }
         }
+    }
+}
+
+struct JointsQuestion: View {
+    @Binding var answers: InterviewAnswers
+
+    var body: some View {
+        QuestionTitle(title: "Anything to Go Easy On?", helper: "Exercises that load it are swapped for ones that do not.")
+        ForEach(Joint.allCases) { joint in
+            ChoiceRow(title: joint.title, selected: answers.carefulJoints.contains(joint)) {
+                if answers.carefulJoints.remove(joint) == nil { answers.carefulJoints.insert(joint) }
+            }
+        }
+        ChoiceRow(title: "Nothing", selected: answers.carefulJoints.isEmpty) { answers.carefulJoints = [] }
+    }
+}
+
+/// Weight and reps for lifts the user already does. Every row is optional.
+struct KnownLiftsQuestion: View {
+    @Binding var answers: InterviewAnswers
+    @State private var editing: ExerciseTemplate?
+
+    var body: some View {
+        let lifts = StartWeight.lifts(for: answers)
+        QuestionTitle(
+            title: "Which Lifts Do You Know?",
+            helper: "A weight you lifted lately and the most reps you got. Leave the rest empty: your first session finds them."
+        )
+        InsetGroup {
+            ForEach(lifts, id: \.key) { lift in
+                row(lift)
+                if lift.key != lifts.last?.key { RowDivider() }
+            }
+        }
+        .sheet(item: $editing) { lift in
+            NumberPadSheet(title: lift.name, value: answers.knownLifts[lift.key]?.weightKg, units: NumberEntry.Unit.weight, range: 5...400) { weight in
+                answers.knownLifts[lift.key] = .init(weightKg: weight, reps: answers.knownLifts[lift.key]?.reps ?? 5)
+            }
+        }
+    }
+
+    private func row(_ lift: ExerciseTemplate) -> some View {
+        HStack(spacing: Space.s2) {
+            Text(lift.name).font(.body).foregroundStyle(Theme.ink)
+            Spacer()
+            if let known = answers.knownLifts[lift.key] {
+                Button(Measure.weight(known.weightKg)) { editing = lift }
+                    .font(.body.weight(.semibold)).foregroundStyle(Theme.ink)
+                Picker("Reps", selection: Binding(get: { known.reps }, set: { answers.knownLifts[lift.key]?.reps = $0 })) {
+                    ForEach(1...12, id: \.self) { Text("× \($0)").tag($0) }
+                }
+                .labelsHidden().tint(Theme.ink)
+                Button { answers.knownLifts[lift.key] = nil } label: {
+                    Image(systemName: "xmark.circle.fill").foregroundStyle(Theme.glyph).frame(width: 32, height: Space.tapMin)
+                }
+                .accessibilityLabel("Clear \(lift.name)")
+            } else {
+                Button("Add") { editing = lift }
+                    .font(.body.weight(.semibold)).foregroundStyle(Theme.ink2)
+                    .frame(minWidth: Space.tapMin, minHeight: Space.tapMin)
+            }
+        }
+        .buttonStyle(.plain)
+        .padding(.leading, Space.s4).padding(.trailing, Space.s2)
+        .frame(minHeight: Space.row)
     }
 }
 

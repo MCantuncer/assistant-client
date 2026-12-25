@@ -54,8 +54,8 @@ enum GoalWriter {
 
     private static func mainLifts(_ routines: [GeneratedPlan.RoutinePlan]) -> [String] {
         var names: [String] = []
-        for item in routines.flatMap(\.items) where item.startWeightKg != nil {
-            guard let lift = ExerciseLibrary.byKey(item.exerciseKey), lift.isMain, !names.contains(lift.name) else { continue }
+        for item in routines.flatMap(\.items) where item.isMain {
+            guard let lift = ExerciseLibrary.byKey(item.exerciseKey), lift.isWeighted, !names.contains(lift.name) else { continue }
             names.append(lift.name)
         }
         return Array(names.prefix(2))

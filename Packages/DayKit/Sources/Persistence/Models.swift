@@ -50,6 +50,10 @@ public final class Profile {
     /// 0 means the same as on rest days (`waterTargetMl`).
     public var waterTrainingDayMl: Double = 0
     public var stepGoal: Int = 0
+    // Added in SchemaV4: the training rules.
+    public var carefulJointsRaw: [String] = []
+    /// 1 for plans whose start weights were guessed from body weight.
+    public var planVersion: Int = 1
 
     public init() {}
 
@@ -112,6 +116,9 @@ public final class Exercise {
     public var workingWeightKg: Double?
     public var incrementKg: Double = 2.5
 
+    /// Lifted with weight, but the working weight is not known yet: the next session finds it.
+    public var needsWeight: Bool { workingWeightKg == nil && ExerciseLibrary.byKey(key)?.isWeighted == true }
+
     public init(key: String, name: String, muscles: [String], cues: [String], steps: [String], workingWeightKg: Double?, incrementKg: Double) {
         self.key = key
         self.name = name
@@ -150,16 +157,19 @@ public final class RoutineExercise {
     public var repLow: Int = 8
     public var repHigh: Int = 12
     public var restSeconds: Int = 90
+    /// One of the heavy lifts of the day. Added in SchemaV4.
+    public var isMain: Bool = false
     public var exercise: Exercise?
     public var routine: Routine?
 
-    public init(order: Int, exercise: Exercise, sets: Int, repLow: Int, repHigh: Int, restSeconds: Int) {
+    public init(order: Int, exercise: Exercise, sets: Int, repLow: Int, repHigh: Int, restSeconds: Int, isMain: Bool = false) {
         self.order = order
         self.exercise = exercise
         self.sets = sets
         self.repLow = repLow
         self.repHigh = repHigh
         self.restSeconds = restSeconds
+        self.isMain = isMain
     }
 
     public var repText: String { repLow == repHigh ? "\(sets) × \(repLow)" : "\(sets) × \(repLow)–\(repHigh)" }
