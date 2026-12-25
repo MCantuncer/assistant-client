@@ -26,7 +26,7 @@ Dependencies point one way: `Features` uses everything below it; `Persistence` a
 
 ## Build configurations
 
-`Configs/*.xcconfig` hold build settings. Debug builds use the bundle id `com.mcantuncer.daytracker.dev` and the name "Day Dev", so they install beside a release build. Put your signing team in `Configs/Local.xcconfig` (git-ignored).
+`Configs/*.xcconfig` hold build settings. Debug builds use the bundle id `com.mcantuncer.assist.dev` and the name "Assist Dev", so they install beside a release build. Put your signing team in `Configs/Local.xcconfig` (git-ignored).
 
 ## Concurrency
 
@@ -37,6 +37,12 @@ Swift 6 language mode. UI modules default to the main actor; Domain is nonisolat
 - `Packages/Domain/Tests`: Swift Testing, runs on Linux in CI (`swift test --package-path Packages/Domain`).
 - `Packages/DayKit/Tests/PersistenceTests`: plan storage against an in-memory store.
 - CI (`.github/workflows/ios.yml`): SwiftLint, Linux domain tests, then an iOS simulator build with all tests and screenshots of each tab using `-demo` sample data.
+
+- CI also builds the release archive for a real iPhone (`scripts/archive.sh`) and checks what App Store Connect would reject.
+
+## TestFlight
+
+`.github/workflows/testflight.yml` runs after each merge whose iOS checks passed: it archives, signs with the certificate Apple keeps for the team, and uploads. It needs four repository secrets, listed at the top of the file, and skips itself while they are missing. The build number is the workflow's run number; the version is `MARKETING_VERSION` in `Configs/Base.xcconfig`.
 
 ## Debug launch arguments
 

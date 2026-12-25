@@ -1,7 +1,7 @@
 // Shared build settings. Language and platform settings live in project.yml.
 MARKETING_VERSION = 0.1.0
 CURRENT_PROJECT_VERSION = 1
-PRODUCT_BASE_BUNDLE_IDENTIFIER = com.mcantuncer.daytracker
+PRODUCT_BASE_BUNDLE_IDENTIFIER = com.mcantuncer.assist
 
 // Set your team here or in Xcode. A free Apple ID's personal team works for your own phone.
 DEVELOPMENT_TEAM =

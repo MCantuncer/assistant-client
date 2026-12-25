@@ -2,5 +2,5 @@
 
 // Debug builds install beside release builds with their own name and data.
 PRODUCT_BUNDLE_IDENTIFIER = $(PRODUCT_BASE_BUNDLE_IDENTIFIER).dev
-APP_DISPLAY_NAME = Day Dev
+APP_DISPLAY_NAME = Assist Dev
 SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG

@@ -44,8 +44,11 @@ targets:
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        # No encryption beyond what iOS provides, so TestFlight builds skip the export question.
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.healthcare-fitness
         INFOPLIST_KEY_NSHealthShareUsageDescription: "Reads your workouts, heart rate, sleep, steps and active energy from Apple Health to confirm training and show the picture of your day. Nothing leaves your phone."
+        INFOPLIST_KEY_NSHealthUpdateUsageDescription: "The app only reads from Apple Health. It does not save anything there."
         INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription: "Reads your calendars, including Google accounts added in Settings, to show meetings and find open time for workouts and focus blocks."
 schemes:
   DayTracker:

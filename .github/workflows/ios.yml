@@ -59,7 +59,7 @@ jobs:
         run: |
           UDID=${{ steps.sim.outputs.udid }}
           APP=build/Build/Products/Debug-iphonesimulator/DayTracker.app
-          BUNDLE=com.mcantuncer.daytracker.dev
+          BUNDLE=com.mcantuncer.assist.dev
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b
           xcrun simctl ui "$UDID" appearance dark
@@ -101,3 +101,19 @@ jobs:
         with:
           name: build-log
           path: build.log
+
+  release:
+    name: Release archive (iOS)
+    needs: [lint, domain]
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode_26.6.app
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate project
+        run: xcodegen generate
+      - name: Archive
+        run: scripts/archive.sh 1

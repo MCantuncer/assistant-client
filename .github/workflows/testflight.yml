@@ -1,0 +1,79 @@
+# Sends main to TestFlight after every merge that passes the iOS workflow, or by
+# hand from the Actions tab.
+#
+# Repository secrets (Settings > Secrets and variables > Actions):
+#   APPLE_TEAM_ID    Team ID, from developer.apple.com > Membership details
+#   ASC_KEY_ID       Key ID of an App Store Connect team key with Admin access
+#   ASC_ISSUER_ID    Issuer ID, shown above the list of keys
+#   ASC_PRIVATE_KEY  Contents of the downloaded AuthKey_XXXX.p8 file
+#
+# Admin access is needed because Apple keeps the distribution certificate and
+# only lets Admin keys sign with it. Until the secrets exist, the run ends early
+# without failing.
+name: TestFlight
+
+on:
+  workflow_run:
+    workflows: [iOS]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testflight
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    name: Build and upload
+    # Only this repository's own main branch: a fork can also have a branch
+    # called "main", and its code must never run next to the secrets.
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: macos-26
+    timeout-minutes: 45
+    env:
+      TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      BUILD_NUMBER: ${{ github.run_number }}.${{ github.run_attempt }}
+    steps:
+      - name: Check that the secrets are set
+        id: ready
+        env:
+          PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: |
+          if [ -n "$TEAM_ID" ] && [ -n "$KEY_ID" ] && [ -n "$ISSUER_ID" ] && [ -n "$PRIVATE_KEY" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::TestFlight is not set up yet: the App Store Connect secrets are missing."
+          fi
+      - uses: actions/checkout@v4
+        if: steps.ready.outputs.ok
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
+      - name: Generate project
+        if: steps.ready.outputs.ok
+        run: |
+          sudo xcode-select -s /Applications/Xcode_26.6.app
+          brew install xcodegen
+          xcodegen generate
+      - name: Archive
+        if: steps.ready.outputs.ok
+        run: scripts/archive.sh "$BUILD_NUMBER"
+      - name: Sign and upload
+        if: steps.ready.outputs.ok
+        env:
+          PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: scripts/upload.sh
+      - name: Remove the key
+        if: always()
+        run: rm -rf ~/.appstoreconnect
