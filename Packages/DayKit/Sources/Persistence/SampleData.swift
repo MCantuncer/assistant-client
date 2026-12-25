@@ -8,9 +8,27 @@ import SwiftData
 public enum SampleData {
     public static var isRequested: Bool { ProcessInfo.processInfo.arguments.contains("-demo") }
 
+    /// The worked example from the plan logic doc.
+    public static var answers: InterviewAnswers {
+        var a = InterviewAnswers()
+        a.sex = .male
+        a.birthYear = Calendar.current.component(.year, from: .now) - 32
+        a.heightCm = 180
+        a.weightKg = 102
+        a.movement = .someWalking
+        a.averageSteps = 6_200
+        a.goal = .loseFat
+        a.hasHealthLimit = false
+        a.experience = .some
+        a.trainingDays = [2, 3, 5, 6]
+        a.eating = .everything
+        a.mealsPerDay = 4
+        return a
+    }
+
     public static func seedIfNeeded(_ context: ModelContext) {
         guard isRequested, (try? context.fetchCount(FetchDescriptor<Profile>())) == 0 else { return }
-        let answers = InterviewAnswers()
+        let answers = self.answers
         try? PlanStore.apply(PlanBuilder.build(answers), answers: answers, to: context)
 
         let cal = Calendar.current

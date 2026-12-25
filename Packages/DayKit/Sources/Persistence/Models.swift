@@ -31,8 +31,36 @@ public final class Profile {
     public var equipmentRaws: [String] = []
     /// Training start minutes in order of preference. `trainingTime` is the first choice.
     public var trainingTimes: [Int] = []
+    // Added in SchemaV3: the body numbers and choices behind calories, protein and the schedule.
+    /// Empty until the new questions are answered.
+    public var sexRaw: String = ""
+    public var birthYear: Int = 0
+    public var heightCm: Double = 0
+    public var movementRaw: String = ""
+    /// Thirty-day average from Apple Health; 0 when unknown.
+    public var averageSteps: Int = 0
+    public var paceRaw: String = Pace.steady.rawValue
+    public var experienceRaw: String = ""
+    public var hasHealthLimit: Bool = false
+    public var eatingRaw: String = EatingPattern.everything.rawValue
+    /// Calendar weekdays; empty means Monday to Friday.
+    public var workDaysRaw: [Int] = []
+    public var fatTargetG: Double = 0
+    public var carbsTargetG: Double = 0
+    /// 0 means the same as on rest days (`waterTargetMl`).
+    public var waterTrainingDayMl: Double = 0
+    public var stepGoal: Int = 0
 
     public init() {}
+
+    /// False for plans written before the body numbers were asked.
+    public var hasBodyNumbers: Bool { !sexRaw.isEmpty }
+    public var eating: EatingPattern { EatingPattern(rawValue: eatingRaw) ?? .everything }
+    public var workDays: Set<Int> { workDaysRaw.isEmpty ? [2, 3, 4, 5, 6] : Set(workDaysRaw) }
+
+    public func waterTarget(trainingDay: Bool) -> Double {
+        trainingDay && waterTrainingDayMl > 0 ? waterTrainingDayMl : waterTargetMl
+    }
 
     /// All goals; falls back to the lead goal for profiles saved before V2.
     public var goals: Set<TrainingGoal> {
