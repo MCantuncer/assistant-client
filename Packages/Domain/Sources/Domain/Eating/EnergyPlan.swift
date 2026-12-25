@@ -26,6 +26,8 @@ public struct EnergyPlan: Equatable, Sendable {
     /// Expected change per week at the target; negative when losing.
     public let weeklyChangeKg: Double
     public let limit: Limit?
+    /// The target never goes under this.
+    public let floorKcal: Double
 
     /// Energy in a kilogram of body weight change.
     static let kcalPerKg = 7_700.0
@@ -44,8 +46,10 @@ public struct EnergyPlan: Equatable, Sendable {
         let resting = body.restingKcal
         let maintenance = resting * activityLevel(movement: movement, trainingHoursPerWeek: trainingHoursPerWeek)
 
+        let floor = (max(resting, maintenance * 0.75, body.sex == .male ? 1_500 : 1_200) / 50).rounded(.up) * 50
+
         func plan(target: Double, weekly: Double, limit: Limit? = nil) -> EnergyPlan {
-            EnergyPlan(restingKcal: resting, maintenanceKcal: maintenance, targetKcal: target, weeklyChangeKg: weekly, limit: limit)
+            EnergyPlan(restingKcal: resting, maintenanceKcal: maintenance, targetKcal: target, weeklyChangeKg: weekly, limit: limit, floorKcal: floor)
         }
 
         switch goal {
@@ -70,13 +74,19 @@ public struct EnergyPlan: Equatable, Sendable {
             case .fast: 0.0075
             }
             let wanted = maintenance - body.weightKg * weeklyShare * kcalPerKg / 7
-            let floor = max(resting, maintenance * 0.75, body.sex == .male ? 1_500 : 1_200)
             // Rounding must not slip under the floor, and the floor must not pass maintenance.
-            var target = max(round50(wanted), (floor / 50).rounded(.up) * 50)
+            var target = max(round50(wanted), floor)
             target = min(target, round50(maintenance))
             let weekly = min(0, (target - maintenance) * 7 / kcalPerKg)
-            return plan(target: target, weekly: weekly, limit: wanted < floor ? .floor : nil)
+            return plan(target: target, weekly: weekly, limit: round50(wanted) < floor ? .floor : nil)
         }
+    }
+
+    /// The same plan after the two-week checks moved its calories. The planned pace stays the measure.
+    public func tuned(by tuning: PlanTuning) -> EnergyPlan {
+        let base = tuning.atMaintenance ? Self.round50(maintenanceKcal) : targetKcal
+        return EnergyPlan(restingKcal: restingKcal, maintenanceKcal: maintenanceKcal, targetKcal: max(base + tuning.calories, floorKcal),
+                          weeklyChangeKg: weeklyChangeKg, limit: limit, floorKcal: floorKcal)
     }
 
     /// Nearest 50 kcal. The small nudge keeps exact halves from falling down through floating point.

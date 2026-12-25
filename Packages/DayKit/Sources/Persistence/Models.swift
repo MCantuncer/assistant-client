@@ -65,6 +65,22 @@ public final class Profile {
     public var setGrowthRounds: Int = 0
     /// Exercises the user swapped: "routine|planned key|chosen key".
     public var swapsRaw: [String] = []
+    // Added in SchemaV6: the two-week check.
+    /// When the current goal began.
+    public var planStartedAt: Date?
+    /// The last check, or the last change of the targets.
+    public var checkedAt: Date?
+    /// Calories and steps the checks added to the plan.
+    public var calorieAdjustment: Double = 0
+    public var extraSteps: Int = 0
+    /// Where twelve weeks of the plan lead; 0 when unknown.
+    public var goalWeightKg: Double = 0
+    public var deficitSince: Date?
+    /// The end of a break at maintenance.
+    public var maintenanceUntil: Date?
+    /// The weight at which new targets were declined; 0 when never.
+    public var declinedWeightKg: Double = 0
+    public var flatChecks: Int = 0
 
     public init() {}
 
@@ -268,6 +284,20 @@ public final class MealLog {
         self.proteinG = proteinG
         self.kcal = kcal
         self.asPlanned = asPlanned
+    }
+}
+
+/// One morning weight per day, typed in or read from Apple Health. Added in SchemaV6.
+@Model
+public final class WeighIn {
+    public var date: Date = Date.now
+    public var weightKg: Double = 0
+    public var fromHealth: Bool = false
+
+    public init(date: Date, weightKg: Double, fromHealth: Bool = false) {
+        self.date = date
+        self.weightKg = weightKg
+        self.fromHealth = fromHealth
     }
 }
 

@@ -10,6 +10,7 @@ struct TodayView: View {
     @Binding var tab: AppTab
     @Environment(\.modelContext) private var context
     @Environment(CalendarService.self) private var calendars
+    @Environment(HealthService.self) private var health
 
     @Query private var profiles: [Profile]
     @Query(sort: \Routine.order) private var routines: [Routine]
@@ -21,11 +22,13 @@ struct TodayView: View {
     @Query private var focusSessions: [FocusSession]
     @Query private var postponements: [Postponement]
     @Query private var closes: [DayClose]
+    @Query(sort: \WeighIn.date) private var weighIns: [WeighIn]
 
     @State private var postponeArea: Area?
     @State private var workoutRoutine: Routine?
     @State private var showClose = false
-    @State private var route: Route?
+    @State private var weighingIn = false
+    @State private var route: Route? = LaunchOptions.opensProgress ? .progress : nil
     /// Day or Week. Kept while the app runs; a cold start opens on Day.
     @State private var mode: TodayMode = LaunchOptions.startsOnWeek ? .week : .day
     @State private var dayAhead: DayAhead?
@@ -48,6 +51,11 @@ struct TodayView: View {
             PostponeSheet(area: area).presentationDetents([.height(360)])
         }
         .fullScreenCover(item: $workoutRoutine) { ActiveWorkoutView(routine: $0) }
+        .sheet(isPresented: $weighingIn) { WeighInSheet(last: weighIns.last?.weightKg) }
+        .task {
+            try? PlanKeeper.settle(in: context)
+            try? PlanKeeper.add(fromHealth: await health.weights(), in: context)
+        }
         .sheet(isPresented: $showClose) {
             if let profile = profiles.first {
                 CloseDaySheet(data: data(profile: profile, now: .now)).presentationDetents([.medium, .large])
@@ -122,6 +130,7 @@ struct TodayView: View {
             NewQuestionsCard { d.profile.onboardingDone = false }
                 .padding(.bottom, Space.s5)
         }
+        planCheck(d)
         Button { route = .progress } label: {
             StreakStrip(streak: d.streak, closedToday: d.closedToday, now: d.now)
         }
@@ -148,6 +157,29 @@ struct TodayView: View {
             .padding(.bottom, 10)
             TimeRail(blocks: rest, now: d.now)
                 .padding(.horizontal, 4)
+        }
+    }
+
+    // MARK: Weight and the two-week check
+
+    @ViewBuilder
+    private func planCheck(_ d: DayData) -> some View {
+        if let proposal = PlanKeeper.proposal(profile: d.profile, weighIns: weighIns, mealLogs: mealLogs, now: d.now) {
+            PlanCheckCard(
+                proposal: proposal, targetKcal: d.profile.calorieTarget,
+                answer: { accepted in
+                    withAnimation(.snappy) { try? PlanKeeper.answer(proposal, accepted: accepted, profile: d.profile, in: context) }
+                },
+                startGoal: { goal in
+                    guard case let .goalReached(weight) = proposal else { return }
+                    withAnimation(.snappy) { try? PlanKeeper.start(goal, at: weight, in: context) }
+                },
+                weighIn: { weighingIn = true }
+            )
+            .padding(.bottom, Space.s5)
+        } else if PlanKeeper.asksForWeighIn(profile: d.profile, weighIns: weighIns, now: d.now) {
+            WeighInCard(last: weighIns.last?.weightKg) { weighingIn = true }
+                .padding(.bottom, Space.s5)
         }
     }
 

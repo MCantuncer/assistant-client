@@ -55,28 +55,43 @@ public nonisolated enum SchemaV4: VersionedSchema {
     }
 }
 
-/// Version 5: stalls, lighter weeks, set growth and swapped exercises.
+/// Version 5: stalls, lighter weeks, set growth and swapped exercises. Frozen in ModelsV5.swift.
 public nonisolated enum SchemaV5: VersionedSchema {
     public static var versionIdentifier: Schema.Version { Schema.Version(5, 0, 0) }
+
+    public static var models: [any PersistentModel.Type] {
+        [
+            SchemaV5.Profile.self, SchemaV5.Exercise.self, SchemaV5.Routine.self, SchemaV5.RoutineExercise.self,
+            SchemaV5.WorkoutSession.self, SchemaV5.SetLog.self, SchemaV5.PlannedMeal.self, SchemaV5.MealLog.self, SchemaV5.WaterLog.self,
+            SchemaV5.Allocation.self, SchemaV5.FocusSession.self, SchemaV5.Postponement.self, SchemaV5.DayClose.self, SchemaV5.Goal.self,
+        ]
+    }
+}
+
+/// Version 6: weigh-ins and what the two-week check changed.
+public nonisolated enum SchemaV6: VersionedSchema {
+    public static var versionIdentifier: Schema.Version { Schema.Version(6, 0, 0) }
 
     public static var models: [any PersistentModel.Type] {
         [
             Profile.self, Exercise.self, Routine.self, RoutineExercise.self,
             WorkoutSession.self, SetLog.self, PlannedMeal.self, MealLog.self, WaterLog.self,
             Allocation.self, FocusSession.self, Postponement.self, DayClose.self, Goal.self,
+            WeighIn.self,
         ]
     }
 }
 
 public nonisolated enum AppMigrationPlan: SchemaMigrationPlan {
-    public static var schemas: [any VersionedSchema.Type] { [SchemaV1.self, SchemaV2.self, SchemaV3.self, SchemaV4.self, SchemaV5.self] }
-    /// Every step only adds properties with defaults.
+    public static var schemas: [any VersionedSchema.Type] { [SchemaV1.self, SchemaV2.self, SchemaV3.self, SchemaV4.self, SchemaV5.self, SchemaV6.self] }
+    /// Every step only adds properties with defaults, or a new model.
     public static var stages: [MigrationStage] {
         [
             .lightweight(fromVersion: SchemaV1.self, toVersion: SchemaV2.self),
             .lightweight(fromVersion: SchemaV2.self, toVersion: SchemaV3.self),
             .lightweight(fromVersion: SchemaV3.self, toVersion: SchemaV4.self),
             .lightweight(fromVersion: SchemaV4.self, toVersion: SchemaV5.self),
+            .lightweight(fromVersion: SchemaV5.self, toVersion: SchemaV6.self),
         ]
     }
 }
@@ -84,7 +99,7 @@ public nonisolated enum AppMigrationPlan: SchemaMigrationPlan {
 public enum AppStore {
     /// The app's container. In memory for previews and tests.
     public static func makeContainer(inMemory: Bool = false) throws -> ModelContainer {
-        let schema = Schema(versionedSchema: SchemaV5.self)
+        let schema = Schema(versionedSchema: SchemaV6.self)
         let configuration = ModelConfiguration("DayTracker", schema: schema, isStoredInMemoryOnly: inMemory)
         return try ModelContainer(for: schema, migrationPlan: AppMigrationPlan.self, configurations: [configuration])
     }

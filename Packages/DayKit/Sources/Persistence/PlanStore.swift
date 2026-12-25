@@ -19,6 +19,8 @@ public enum PlanStore {
             profile.setGrowthRounds = 0
             profile.setsGrownAt = .now
         }
+        startChecks(plan, profile, isNew: !before.isTrained || before.goal != profile.goal || profile.planStartedAt == nil)
+        if !before.isTrained, let weight = answers.weightKg { context.insert(WeighIn(date: .now, weightKg: weight)) }
         let sets = grownSets(plan, rounds: profile.setGrowthRounds, sessionMinutes: profile.sessionMinutes)
         let swaps = Swap.all(profile)
 
@@ -75,7 +77,47 @@ public enum PlanStore {
         }
 
         profile.onboardingDone = true
+        // The plan comes from the answers alone; what the checks corrected goes on top.
+        if profile.tuning != PlanTuning() { try refreshTargets(in: context) }
         try context.save()
+    }
+
+    private static func startChecks(_ plan: GeneratedPlan, _ profile: Profile, isNew: Bool) {
+        profile.goalWeightKg = plan.energy.weight(after: 12, from: profile.bodyWeightKg)
+        profile.declinedWeightKg = 0
+        guard isNew else {
+            profile.checkedAt = .now
+            return
+        }
+        profile.planStartedAt = .now
+        profile.checkedAt = nil
+        profile.calorieAdjustment = 0
+        profile.extraSteps = 0
+        profile.flatChecks = 0
+        profile.maintenanceUntil = nil
+        profile.deficitSince = plan.energy.weeklyChangeKg < 0 ? .now : nil
+    }
+
+    /// Calculates calories, protein, steps and meals again, and leaves training and goals alone.
+    static func refreshTargets(in context: ModelContext) throws {
+        guard let profile = try context.fetch(FetchDescriptor<Profile>()).first, profile.hasBodyNumbers,
+              let answers = try savedAnswers(in: context) else { return }
+        let plan = PlanBuilder.build(answers, tuning: profile.tuning)
+        writeTargets(plan, to: profile)
+        let meals = try context.fetch(FetchDescriptor<PlannedMeal>(sortBy: [SortDescriptor(\.order)]))
+        for (meal, new) in zip(meals, plan.meals) {
+            meal.detail = new.detail
+            meal.proteinG = new.proteinG
+            meal.kcal = new.kcal
+        }
+    }
+
+    private static func writeTargets(_ plan: GeneratedPlan, to profile: Profile) {
+        profile.proteinTargetG = plan.nutrition.proteinG
+        profile.fatTargetG = plan.nutrition.fatG
+        profile.carbsTargetG = plan.nutrition.carbsG
+        profile.calorieTarget = plan.energy.targetKcal
+        profile.stepGoal = plan.nutrition.stepGoal
     }
 
     /// The plan's sets after the rounds of growth the user already earned.
@@ -106,13 +148,9 @@ public enum PlanStore {
         profile.planVersion = 2
         profile.eatingRaw = (answers.eating ?? .everything).rawValue
         profile.mealsPerDay = plan.meals.count
-        profile.proteinTargetG = plan.nutrition.proteinG
-        profile.fatTargetG = plan.nutrition.fatG
-        profile.carbsTargetG = plan.nutrition.carbsG
-        profile.calorieTarget = plan.energy.targetKcal
+        writeTargets(plan, to: profile)
         profile.waterTargetMl = plan.nutrition.waterRestDayMl
         profile.waterTrainingDayMl = plan.nutrition.waterTrainingDayMl
-        profile.stepGoal = plan.nutrition.stepGoal
         profile.workDaysRaw = PlanBuilder.ordered(answers.workDays)
         profile.workStart = answers.workStart
         profile.workEnd = answers.workEnd

@@ -54,6 +54,8 @@ struct StreaksView: View {
                 areaStreak(.work, StreakCalculator.areaStreak(closes.map { ($0.day, $0.workDone) }), "Days of focus")
             }
 
+            WeightSection()
+
             SectionHeader("This Week")
             Card { recap }
 

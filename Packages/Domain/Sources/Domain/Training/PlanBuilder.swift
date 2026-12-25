@@ -76,7 +76,7 @@ public enum PlanBuilder {
         return best
     }
 
-    public static func build(_ a: InterviewAnswers) -> GeneratedPlan {
+    public static func build(_ a: InterviewAnswers, tuning: PlanTuning = .init()) -> GeneratedPlan {
         let weekdays = ordered(a.trainingDays.isEmpty ? [2, 4, 6] : a.trainingDays)
         let (splitName, schedule) = SplitPlanner.plan(weekdays)
         let goal = a.goal ?? .stayFit
@@ -103,9 +103,10 @@ public enum PlanBuilder {
         let hours = Double(weekdays.count * a.sessionMinutes) / 60
         let energy = EnergyPlan.make(
             body: body, goal: goal, pace: a.effectivePace, experience: a.trainingLevel, movement: movement, trainingHoursPerWeek: hours
-        )
+        ).tuned(by: tuning)
         let nutrition = NutritionPlan.make(
-            body: body, goal: goal, pace: a.effectivePace, targetKcal: energy.targetKcal, movement: movement, averageSteps: a.averageSteps
+            body: body, goal: goal, pace: a.effectivePace, targetKcal: energy.targetKcal, movement: movement,
+            averageSteps: a.averageSteps, extraSteps: tuning.steps
         )
 
         let allocations = a.focusKinds
