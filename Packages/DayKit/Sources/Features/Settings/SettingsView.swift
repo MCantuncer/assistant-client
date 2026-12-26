@@ -5,6 +5,7 @@ import Integrations
 import Persistence
 import SwiftData
 import SwiftUI
+import UIKit
 
 struct SettingsView: View {
     @Environment(\.modelContext) private var context
@@ -12,6 +13,7 @@ struct SettingsView: View {
     @Environment(CalendarService.self) private var calendars
     @Query private var profiles: [Profile]
     @AppStorage("appearance") private var appearance = Appearance.dark
+    @Environment(\.openURL) private var openURL
 
     var body: some View {
         Form {
@@ -35,17 +37,17 @@ struct SettingsView: View {
                     }
                 }
                 Section("Schedule") {
-                    TimeRow(title: "Training", minutes: Bindable(profile).trainingTime).padding(.horizontal, -Space.s4)
-                    TimeRow(title: "Work Starts", minutes: Bindable(profile).workStart).padding(.horizontal, -Space.s4)
-                    TimeRow(title: "Work Ends", minutes: Bindable(profile).workEnd).padding(.horizontal, -Space.s4)
-                    TimeRow(title: "Wake Up", minutes: Bindable(profile).wakeTime).padding(.horizontal, -Space.s4)
-                    TimeRow(title: "Sleep", minutes: Bindable(profile).sleepTime).padding(.horizontal, -Space.s4)
+                    TimeRow(title: String(localized: "Training"), minutes: Bindable(profile).trainingTime).padding(.horizontal, -Space.s4)
+                    TimeRow(title: String(localized: "Work Starts"), minutes: Bindable(profile).workStart).padding(.horizontal, -Space.s4)
+                    TimeRow(title: String(localized: "Work Ends"), minutes: Bindable(profile).workEnd).padding(.horizontal, -Space.s4)
+                    TimeRow(title: String(localized: "Wake Up"), minutes: Bindable(profile).wakeTime).padding(.horizontal, -Space.s4)
+                    TimeRow(title: String(localized: "Sleep"), minutes: Bindable(profile).sleepTime).padding(.horizontal, -Space.s4)
                 }
             }
 
             Section {
                 if health.requested {
-                    LabeledContent("Apple Health", value: "Connected")
+                    LabeledContent("Apple Health", value: String(localized: "Connected"))
                 } else {
                     Button("Connect Apple Health") { Task { await health.requestAccess() } }
                 }
@@ -67,10 +69,19 @@ struct SettingsView: View {
                 Text("To see more Google accounts, add them in iOS Settings > Apps > Calendar > Calendar Accounts.")
             }
 
-            Section("Appearance") {
+            Section {
                 Picker("Theme", selection: $appearance) {
                     ForEach(Appearance.allCases) { Text($0.title).tag($0) }
                 }
+                Button {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                } label: {
+                    LabeledContent("Language", value: languageName).foregroundStyle(Theme.ink)
+                }
+            } header: {
+                Text("Appearance")
+            } footer: {
+                Text("Dayvam is in English and Turkish. The language is chosen in iOS Settings, which this opens.")
             }
 
             Section {
@@ -83,5 +94,12 @@ struct SettingsView: View {
         .scrollContentBackground(.hidden)
         .background(Theme.bg)
         .navigationTitle("Settings")
+    }
+
+    /// The language the app shows, in that language: "English", "Türkçe".
+    private var languageName: String {
+        let code = Bundle.main.preferredLocalizations.first ?? "en"
+        let locale = Locale(identifier: code)
+        return locale.localizedString(forLanguageCode: code)?.capitalized(with: locale) ?? code
     }
 }

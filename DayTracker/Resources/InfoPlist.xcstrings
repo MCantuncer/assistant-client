@@ -1,0 +1,39 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSCalendarsFullAccessUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toplantılarını göstermek, antrenman ve odak blokları için boş zaman bulmak üzere takvimlerini okur. Ayarlar'da eklediğin Google hesapları da buna dahildir."
+          }
+        }
+      }
+    },
+    "NSHealthShareUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planını hazırlamak için Apple Sağlık'tan cinsiyetini, doğum tarihini, boyunu, kilonu, adımlarını ve uykunu; antrenmanını doğrulamak için de egzersizlerini, nabzını ve aktif enerjini okur. Hiçbir veri telefonundan çıkmaz."
+          }
+        }
+      }
+    },
+    "NSHealthUpdateUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uygulama Apple Sağlık'tan yalnızca okuma yapar, oraya hiçbir şey kaydetmez."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

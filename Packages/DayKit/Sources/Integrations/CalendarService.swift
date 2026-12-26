@@ -52,7 +52,7 @@ public final class CalendarService {
         let predicate = store.predicateForEvents(withStart: start, end: end, calendars: enabled)
         return store.events(matching: predicate)
             .filter { !$0.isAllDay }
-            .map { MeetingInput(id: $0.eventIdentifier ?? UUID().uuidString, title: $0.title ?? "Meeting",
+            .map { MeetingInput(id: $0.eventIdentifier ?? UUID().uuidString, title: $0.title ?? String(localized: "Meeting"),
                                 calendar: $0.calendar.title, start: $0.startDate, end: $0.endDate) }
     }
 }

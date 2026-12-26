@@ -18,12 +18,12 @@ struct GoalQuestion: View {
             Card {
                 HStack(spacing: Space.s2) {
                     SignalDot()
-                    Overline("Recommended for You")
+                    Overline(String(localized: "Recommended for You"))
                 }
-                Text(recommendation.goal == .loseFat ? "Lose Fat, Keep Muscle" : recommendation.goal.title)
+                Text(recommendation.goal == .loseFat ? String(localized: "Lose Fat, Keep Muscle") : recommendation.goal.title)
                     .font(.title3.bold()).foregroundStyle(Theme.ink)
                 Text(reason(recommendation.goal)).font(.subheadline).foregroundStyle(Theme.ink2)
-                Button(answers.goal == recommendation.goal ? "Selected" : "Use This") {
+                Button(answers.goal == recommendation.goal ? String(localized: "Selected") : String(localized: "Use This")) {
                     answers.pace = recommendation.pace
                     choose(recommendation.goal)
                 }
@@ -48,10 +48,10 @@ struct GoalQuestion: View {
     }
 
     private func reason(_ goal: TrainingGoal) -> String {
-        if goal == .buildMuscle { return "At your height and weight, eating a little more and lifting gives the biggest change." }
-        let base = "At your height and weight this gives the biggest change. You keep lifting heavy, so strength stays."
+        if goal == .buildMuscle { return String(localized: "At your height and weight, eating a little more and lifting gives the biggest change.") }
+        let base = String(localized: "At your height and weight this gives the biggest change. You keep lifting heavy, so strength stays.")
         guard let bmi = answers.body()?.bmi, bmi < 30 else { return base }
-        return base + " If much of your weight is muscle, pick another goal."
+        return base + " " + String(localized: "If much of your weight is muscle, pick another goal.")
     }
 }
 
@@ -69,8 +69,8 @@ struct PaceQuestion: View {
             let energy = PlanBuilder.build(answers.with(pace)).energy
             ChoiceRow(
                 title: pace.title,
-                subtitle: "\(Measure.weeklyChange(energy.weeklyChangeKg)) a week · about \(Int(energy.targetKcal).formatted()) kcal",
-                trailing: answers.weightKg.map { (WeightText().whole(energy.weight(after: 12, from: $0)), "by \(PlanDates.end(short: true))") },
+                subtitle: String(localized: "\(Measure.weeklyChange(energy.weeklyChangeKg)) a week · about \(Int(energy.targetKcal).formatted()) kcal"),
+                trailing: answers.weightKg.map { (WeightText().whole(energy.weight(after: 12, from: $0)), PlanDates.by(PlanDates.endDate, short: true)) },
                 selected: answers.effectivePace == pace
             ) { answers.pace = pace }
         }
@@ -84,7 +84,7 @@ struct PaceQuestion: View {
         let limited = answers.allowedPaces.first { PlanBuilder.build(answers.with($0)).energy.limit == .floor }
         guard let limited else { return nil }
         let weekly = PlanBuilder.build(answers.with(limited)).energy.weeklyChangeKg
-        return "\(limited.title) is limited to \(Measure.weeklyChange(weekly)) a week for you, so you always eat enough."
+        return String(localized: "\(limited.title) is limited to \(Measure.weeklyChange(weekly)) a week for you, so you always eat enough.")
     }
 }
 

@@ -18,25 +18,26 @@ struct WorkView: View {
         let running = focusSessions.first { $0.end == nil }
         let weekStart = Clock.startOfWeek()
 
-        Screen(title: "Work") {
+        Screen(title: String(localized: "Work")) {
             focusCard(running: running)
                 .padding(.top, Space.s2)
 
             if let next = meetings.first(where: { $0.end > .now }) {
                 Card {
                     HStack {
-                        Overline(next.start <= .now ? "In a Meeting" : "Next Meeting", color: Theme.work)
+                        Overline(next.start <= .now ? String(localized: "In a Meeting") : String(localized: "Next Meeting"), color: Theme.work)
                         Spacer()
                         Text(Clock.relative(next.start, end: next.end)).font(.footnote.weight(.semibold)).foregroundStyle(Theme.ink2)
                     }
                     Text(next.title).font(.headline).foregroundStyle(Theme.ink)
-                    Text("\(next.start.formatted(date: .omitted, time: .shortened)) – \(next.end.formatted(date: .omitted, time: .shortened)) · \(next.calendar)")
+                    let times = "\(next.start.formatted(date: .omitted, time: .shortened)) – \(next.end.formatted(date: .omitted, time: .shortened))"
+                    Text(verbatim: "\(times) · \(next.calendar)")
                         .font(.subheadline).foregroundStyle(Theme.ink2)
                 }
                 .padding(.top, Space.s3)
             }
 
-            SectionHeader("Focus This Week")
+            SectionHeader(String(localized: "Focus This Week"))
             InsetGroup {
                 if allocations.isEmpty {
                     Text("No focus allocations yet.").font(.subheadline).foregroundStyle(Theme.ink3)
@@ -49,7 +50,7 @@ struct WorkView: View {
                 }
             }
 
-            SectionHeader("Meetings Today", trailing: meetings.isEmpty ? nil : "\(meetings.count)")
+            SectionHeader(String(localized: "Meetings Today"), trailing: meetings.isEmpty ? nil : "\(meetings.count)")
             if !calendars.authorized {
                 Card {
                     Text("Connect your calendars to see meetings and the open time between them.")
@@ -85,7 +86,7 @@ struct WorkView: View {
                 TimelineView(.periodic(from: .now, by: 1)) { ctx in
                     let seconds = Int(ctx.date.timeIntervalSince(running.start))
                     VStack(alignment: .leading, spacing: Space.s2) {
-                        Overline("Focusing · \(running.kind)", color: Theme.work)
+                        Overline(String(localized: "Focusing · \(Content.text(running.kind))"), color: Theme.work)
                         Text(String(format: "%d:%02d:%02d", seconds / 3600, (seconds / 60) % 60, seconds % 60))
                             .font(.metricXL).foregroundStyle(Theme.ink).contentTransition(.numericText())
                     }
@@ -94,9 +95,9 @@ struct WorkView: View {
                     .buttonStyle(.filled())
                     .sensoryFeedback(.success, trigger: running.end)
             } else {
-                Overline("Focus Timer", color: Theme.work)
+                Overline(String(localized: "Focus Timer"), color: Theme.work)
                 Picker("Kind of Work", selection: Binding(get: { selectedKind ?? allocations.first?.kind ?? "" }, set: { selectedKind = $0 })) {
-                    ForEach(allocations) { Text($0.kind).tag($0.kind) }
+                    ForEach(allocations) { Text(Content.text($0.kind)).tag($0.kind) }
                 }
                 .pickerStyle(.segmented)
                 Button("Start Focus") {
@@ -117,7 +118,7 @@ struct AllocationRow: View {
         let p = allocation.weeklyMinutes > 0 ? min(Double(spent) / Double(allocation.weeklyMinutes), 1) : 0
         VStack(alignment: .leading, spacing: Space.s2) {
             HStack {
-                Text(allocation.kind).font(.body).foregroundStyle(Theme.ink)
+                Text(Content.text(allocation.kind)).font(.body).foregroundStyle(Theme.ink)
                 Spacer()
                 Text("\(spent.minutesText) of \(allocation.weeklyMinutes / 60) h").font(.metricSM).foregroundStyle(Theme.ink2)
             }

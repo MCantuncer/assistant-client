@@ -15,7 +15,7 @@ struct PostponeSheet: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s4) {
             VStack(alignment: .leading, spacing: 4) {
-                Text("Postpone \(area.title)").font(.title3.weight(.semibold)).foregroundStyle(Theme.ink)
+                Text(title).font(.title3.weight(.semibold)).foregroundStyle(Theme.ink)
                 Text("Once a day for each area.").font(.subheadline).foregroundStyle(Theme.ink2)
             }
             HStack(spacing: Space.s2) {
@@ -51,13 +51,21 @@ struct PostponeSheet: View {
         .animation(.snappy, value: minutes)
     }
 
+    private var title: String {
+        switch area {
+        case .train: String(localized: "Postpone Training")
+        case .eat: String(localized: "Postpone the Meal")
+        case .work: String(localized: "Postpone Focus")
+        }
+    }
+
     private func stepButton(_ symbol: String, enabled: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: symbol).font(.body.weight(.semibold))
                 .frame(width: 52, height: Space.controlMD)
         }
         .disabled(!enabled)
-        .accessibilityLabel(symbol == "plus" ? "Five minutes more" : "Five minutes less")
+        .accessibilityLabel(symbol == "plus" ? String(localized: "Five minutes more") : String(localized: "Five minutes less"))
     }
 
     private func save() {
@@ -79,18 +87,22 @@ struct CloseDaySheet: View {
                 VStack(alignment: .leading, spacing: Space.s3) {
                     Text("Here's how today went.").font(.subheadline).foregroundStyle(Theme.ink2)
                     InsetGroup {
-                        row(.train, data.routine == nil ? "Rest day" : data.workoutDone ? "\(data.routine?.name ?? "Workout") done" : "Not done today", data.routine == nil || data.workoutDone)
+                        row(.train, trainSummary, data.routine == nil || data.workoutDone)
                         RowDivider(inset: 58)
                         row(.eat, eatSummary, data.eatProgress >= 0.8)
                         RowDivider(inset: 58)
-                        row(.work, data.focusPlannedToday == 0 ? "Day off" : "\(data.focusDoneToday.minutesText) of focus", data.workProgress >= 0.8)
+                        row(.work,
+                            data.focusPlannedToday == 0 ? String(localized: "Day off") : String(localized: "\(data.focusDoneToday.minutesText) of focus"),
+                            data.workProgress >= 0.8)
                     }
                     Card {
-                        Overline("Streak", color: Theme.streak)
+                        Overline(String(localized: "Streak"), color: Theme.streak)
                         HStack(alignment: .firstTextBaseline) {
-                            Text("\(closed ? data.streak.current + (data.closedToday ? 0 : 1) : data.streak.current)")
+                            let days = closed ? data.streak.current + (data.closedToday ? 0 : 1) : data.streak.current
+                            Text("\(days)")
                                 .font(.metricLG).foregroundStyle(Theme.ink).contentTransition(.numericText())
-                            Text("days").font(.subheadline).foregroundStyle(Theme.ink2)
+                            Text("days after \(days)", comment: "Only the word for days after a number shown separately. Do not show the number.")
+                                .font(.subheadline).foregroundStyle(Theme.ink2)
                         }
                         Text("Moved or missed blocks still count. Closing the day is what keeps the streak.")
                             .font(.footnote).foregroundStyle(Theme.ink3)
@@ -102,7 +114,7 @@ struct CloseDaySheet: View {
             .navigationTitle("Close Today")
             .navigationBarTitleDisplayMode(.inline)
             .safeAreaInset(edge: .bottom) {
-                Button(closed ? "Done" : "Close Day") {
+                Button(closed ? String(localized: "Done") : String(localized: "Close Day")) {
                     if closed { dismiss() } else { close() }
                 }
                 .buttonStyle(.filled(large: true))
@@ -112,10 +124,15 @@ struct CloseDaySheet: View {
         }
     }
 
+    private var trainSummary: String {
+        guard let routine = data.routine else { return String(localized: "Rest day") }
+        return data.workoutDone ? String(localized: "\(Content.text(routine.name)) done") : String(localized: "Not done today")
+    }
+
     private var eatSummary: String {
         data.profile.tracksProtein
-            ? "\(Int(data.proteinToday)) of \(Int(data.profile.proteinTargetG)) g protein"
-            : "\(data.mealsLogged.count) of \(data.mealCount) meals"
+            ? String(localized: "\(Int(data.proteinToday)) of \(Int(data.profile.proteinTargetG)) g protein")
+            : String(localized: "\(data.mealsLogged.count) of \(data.mealCount) meals")
     }
 
     private func row(_ area: Area, _ text: String, _ done: Bool) -> some View {

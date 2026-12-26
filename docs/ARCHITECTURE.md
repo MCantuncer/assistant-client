@@ -32,6 +32,17 @@ Dependencies point one way: `Features` uses everything below it; `Persistence` a
 
 Swift 6 language mode. UI modules default to the main actor; Domain is nonisolated and `Sendable`.
 
+## Languages
+
+English is the main language; Turkish is the second. People pick the app's language in iOS Settings (Settings opens it from the "Language" row), so the app follows Apple's per-app language setting.
+
+- Screen text lives in `DayTracker/Resources/Localizable.xcstrings`, permission texts in `InfoPlist.xcstrings`. Both are in the app target, so `Text("…")` and `String(localized:)` in the packages find them in the main bundle. A `String` parameter is not localized by itself: wrap it in `String(localized:)`. Write each branch of a ternary as its own `String(localized:)`.
+- The plan stores names and goals in English (exercises with cues and steps, routines, splits, meals, recipes, foods, focus kinds, goal titles). Screens show them with `Content.text(_:)`, which looks them up in `Content.xcstrings`. History never mixes languages, and switching language changes everything at once. A new exercise, recipe or food needs a Turkish line there.
+- Goal titles carry numbers and lift names. Domain writes them from fixed patterns (`GoalWriter.formats`, filled with `Phrase`); `GoalText.show` reads the parts back and fills the translated pattern with numbers in the current format.
+- Numbers and dates use `formatted()`, never a fixed pattern, so Turkish shows "1,5" and "2.140". Use `localizedUppercase` (Turkish "i" becomes "İ").
+- Turkish uses informal "sen", Turkish title case on titles and buttons, and no plural after a number ("3 antrenman").
+- CI runs `scripts/check-strings.py` after the build: it fails when a text in the code has no Turkish value. It also takes Turkish screenshots (`-AppleLanguages "(tr)" -AppleLocale tr_TR`).
+
 ## Tests and CI
 
 - `Packages/Domain/Tests`: Swift Testing, runs on Linux in CI (`swift test --package-path Packages/Domain`).
@@ -46,4 +57,4 @@ Swift 6 language mode. UI modules default to the main actor; Domain is nonisolat
 
 ## Debug launch arguments
 
-`-demo` seeds sample data into an empty store; `-tab today|train|eat|work` opens a tab. Both exist in Debug builds only.
+`-demo` seeds sample data into an empty store; `-tab today|train|eat|work` opens a tab; `-settings` opens Settings. They exist in Debug builds only.

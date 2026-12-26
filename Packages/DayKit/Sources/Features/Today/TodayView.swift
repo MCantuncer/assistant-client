@@ -28,7 +28,7 @@ struct TodayView: View {
     @State private var workoutRoutine: Routine?
     @State private var showClose = false
     @State private var weighingIn = false
-    @State private var route: Route? = LaunchOptions.opensProgress ? .progress : nil
+    @State private var route: Route? = LaunchOptions.opensProgress ? .progress : LaunchOptions.opensSettings ? .settings : nil
     /// Day or Week. Kept while the app runs; a cold start opens on Day.
     @State private var mode: TodayMode = LaunchOptions.startsOnWeek ? .week : .day
     @State private var dayAhead: DayAhead?
@@ -73,7 +73,7 @@ struct TodayView: View {
 
     private func content(_ d: DayData) -> some View {
         TabScreen(
-            title: mode == .day ? "Today" : "Week",
+            title: mode == .day ? String(localized: "Today") : String(localized: "Week"),
             overline: mode == .day ? Clock.headerDate(d.now) : Clock.weekRange(from: d.now)
         ) {
             HStack(alignment: .bottom, spacing: Space.s2) {
@@ -189,16 +189,17 @@ struct TodayView: View {
     private func upNext(_ d: DayData) -> some View {
         if let running = d.runningFocus {
             UpNextCard(
-                overline: "Now", title: running.kind, subtitle: "Focus block",
-                primary: ("Continue", { tab = .work })
+                overline: String(localized: "Now"), title: Content.text(running.kind), subtitle: String(localized: "Focus block"),
+                primary: (String(localized: "Continue"), { tab = .work })
             ) {
                 Text(running.start, style: .timer)
                     .font(.footnote.weight(.semibold).monospacedDigit()).foregroundStyle(Theme.ink2)
             }
         } else if let session = d.activeSession, let routine = d.routine {
             UpNextCard(
-                overline: "Now", title: routine.name, subtitle: "\(d.setsLogged) of \(d.setsPlanned) sets",
-                primary: ("Continue", { workoutRoutine = routine })
+                overline: String(localized: "Now"), title: Content.text(routine.name),
+                subtitle: String(localized: "\(d.setsLogged) of \(d.setsPlanned) sets"),
+                primary: (String(localized: "Continue"), { workoutRoutine = routine })
             ) {
                 Text(session.startedAt, style: .timer)
                     .font(.footnote.weight(.semibold).monospacedDigit()).foregroundStyle(Theme.ink2)
@@ -206,14 +207,14 @@ struct TodayView: View {
         } else if let block = DayPlanner.upFirst(d.blocks, now: d.now) {
             let used = d.postponed[block.area]
             UpNextCard(
-                overline: block.start <= d.now ? "Now" : "Up Next",
-                title: block.title,
-                subtitle: "\(Clock.range(block.start, block.end)) · \(block.subtitle)",
+                overline: block.start <= d.now ? String(localized: "Now") : String(localized: "Up Next"),
+                title: block.displayTitle,
+                subtitle: "\(Clock.range(block.start, block.end)) · \(block.displaySubtitle)",
                 primary: primaryAction(for: block, data: d),
-                secondary: block.canPostpone && used == nil ? ("Postpone", { postponeArea = block.area }) : nil,
-                note: used.map { "Postponed \(Clock.duration($0))" }
+                secondary: block.canPostpone && used == nil ? (String(localized: "Postpone"), { postponeArea = block.area }) : nil,
+                note: used.map { String(localized: "Postponed \(Clock.duration($0))") }
             ) {
-                Text(block.start <= d.now ? "until \(Clock.time(block.end))" : Clock.countdown(to: block.start, now: d.now))
+                Text(block.start <= d.now ? String(localized: "until \(Clock.time(block.end))") : Clock.countdown(to: block.start, now: d.now))
                     .font(.footnote.weight(.semibold).monospacedDigit()).foregroundStyle(Theme.ink2)
             }
         } else if d.closedToday {
@@ -223,8 +224,9 @@ struct TodayView: View {
             }
         } else {
             UpNextCard(
-                overline: "Evening", title: "Close Today", subtitle: "Thirty seconds to keep your streak.",
-                primary: ("Close Today", { showClose = true })
+                overline: String(localized: "Evening"), title: String(localized: "Close Today"),
+                subtitle: String(localized: "Thirty seconds to keep your streak."),
+                primary: (String(localized: "Close Today"), { showClose = true })
             ) { EmptyView() }
         }
     }
@@ -232,14 +234,14 @@ struct TodayView: View {
     private func primaryAction(for block: DayBlock, data d: DayData) -> (title: String, action: () -> Void)? {
         switch block.kind {
         case .workout:
-            return ("Start Workout", { workoutRoutine = d.routine })
+            return (String(localized: "Start Workout"), { workoutRoutine = d.routine })
         case .meal(let name):
-            return ("Log Meal", {
+            return (String(localized: "Log Meal"), {
                 guard let meal = meals.first(where: { $0.name == name }) else { return }
                 context.insert(MealLog(day: .now, mealName: meal.name, proteinG: meal.proteinG, kcal: meal.kcal, asPlanned: true))
             })
         case .focus(let kind):
-            return ("Start Focus", {
+            return (String(localized: "Start Focus"), {
                 context.insert(FocusSession(kind: kind))
                 tab = .work
             })
@@ -261,7 +263,7 @@ struct StreakStrip: View {
         VStack(alignment: .leading, spacing: Space.s3) {
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Image(systemName: "flame").font(.system(size: 18, weight: .semibold)).foregroundStyle(Theme.accent)
-                Text(streak.current > 0 ? "\(streak.current)-day streak" : "Start a streak today")
+                Text(streak.current > 0 ? String(localized: "\(streak.current)-day streak") : String(localized: "Start a streak today"))
                     .font(.headline).foregroundStyle(Theme.ink)
                 Spacer()
                 Text(milestoneText).font(.footnote).foregroundStyle(Theme.ink2)
@@ -282,13 +284,13 @@ struct StreakStrip: View {
         }
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(streak.current > 0 ? "\(streak.current)-day streak. \(milestoneText)" : "No streak yet")
+        .accessibilityLabel(streak.current > 0 ? String(localized: "\(streak.current)-day streak") + ". " + milestoneText : String(localized: "No streak yet"))
         .accessibilityHint("Opens Progress")
     }
 
     private var milestoneText: String {
         let left = streak.nextMilestone - streak.current
-        return "\(left) \(left == 1 ? "day" : "days") to the next milestone"
+        return String(localized: "\(left) days to the next milestone")
     }
 
     private func state(_ index: Int) -> DayCircle.State {
@@ -328,7 +330,7 @@ private struct NewQuestionsCard: View {
         Card {
             HStack(spacing: 6) {
                 SignalDot()
-                Overline("Your Plan Can Fit You Better")
+                Overline(String(localized: "Your Plan Can Fit You Better"))
             }
             Text("Calories, protein, water and meals now follow your body and your goal. A few questions, and your history stays.")
                 .font(.subheadline).foregroundStyle(Theme.ink2)
@@ -346,17 +348,21 @@ struct StatStrip: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            column("Train", symbol: "dumbbell", tab: .train, value: trainValue, unit: trainUnit, progress: data.routine == nil ? nil : data.trainProgress)
+            column(
+                String(localized: "Train"), symbol: "dumbbell", tab: .train,
+                value: trainValue, unit: trainUnit, progress: data.routine == nil ? nil : data.trainProgress
+            )
             divider
             if data.profile.tracksProtein {
-                column("Protein", symbol: "fork.knife", tab: .eat,
+                column(String(localized: "Protein"), symbol: "fork.knife", tab: .eat,
                        value: "\(Int(data.proteinToday))/\(Int(data.profile.proteinTargetG))", unit: "g", progress: data.eatProgress)
             } else {
-                column("Meals", symbol: "fork.knife", tab: .eat,
+                column(String(localized: "Meals"), symbol: "fork.knife", tab: .eat,
                        value: "\(data.mealsLogged.count)/\(data.mealCount)", unit: "", progress: data.eatProgress)
             }
             divider
-            column("Focus", symbol: "scope", tab: .work, value: focusValue, unit: data.focusPlannedToday == 0 ? "" : "h",
+            column(String(localized: "Focus"), symbol: "scope", tab: .work, value: focusValue,
+                   unit: data.focusPlannedToday == 0 ? "" : String(localized: "h", comment: "Unit after hours of focus: 1.5/4 h"),
                    progress: data.focusPlannedToday == 0 ? nil : data.workProgress)
         }
         .padding(.top, 14)
@@ -370,15 +376,15 @@ struct StatStrip: View {
     }
 
     private var trainValue: String {
-        data.routine == nil ? "Rest" : "\(data.setsLogged)/\(data.setsPlanned)"
+        data.routine == nil ? String(localized: "Rest") : "\(data.setsLogged)/\(data.setsPlanned)"
     }
-    private var trainUnit: String { data.routine == nil ? "" : "sets" }
+    private var trainUnit: String { data.routine == nil ? "" : String(localized: "sets", comment: "Unit after done/planned sets: 3/12 sets") }
 
     private var focusValue: String {
-        guard data.focusPlannedToday > 0 else { return "Off" }
+        guard data.focusPlannedToday > 0 else { return String(localized: "Off", comment: "No focus planned today") }
         let fmt: (Int) -> String = { m in
             let h = Double(m) / 60
-            return h.truncatingRemainder(dividingBy: 1) == 0 ? "\(Int(h))" : String(format: "%.1f", h)
+            return h.formatted(.number.precision(.fractionLength(0...1)))
         }
         return "\(fmt(data.focusDoneToday))/\(fmt(data.focusPlannedToday))"
     }
@@ -410,7 +416,7 @@ struct StatStrip: View {
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
-        .accessibilityHint("Opens \(tab == .train ? "Train" : tab == .eat ? "Eat" : "Work")")
+        .accessibilityHint(String(localized: "Opens \((tab == .train ? Area.train : tab == .eat ? Area.eat : Area.work).title)", comment: "The name of a tab"))
     }
 }
 
@@ -446,7 +452,7 @@ extension RailItem {
             id: block.id,
             start: block.start,
             symbol: block.symbol,
-            title: block.title,
+            title: block.displayTitle,
             detail: detail ?? block.railDetail,
             minutes: Int(block.end.timeIntervalSince(block.start) / 60),
             emphasized: emphasized
@@ -515,11 +521,26 @@ extension DayBlock {
         }
     }
 
+    /// The title in the app's language. Meeting titles come from the calendar as written.
+    var displayTitle: String {
+        if case .meeting = kind { return title }
+        return Content.text(title)
+    }
+
+    /// The routine's focus or the meal idea in the app's language, or the calendar's name.
+    var displaySubtitle: String {
+        switch kind {
+        case .meeting: subtitle
+        case .focus: String(localized: "Focus block")
+        case .workout, .meal: Content.text(subtitle)
+        }
+    }
+
     var railDetail: String {
         let base: String = switch kind {
-        case .meeting: "Meeting"
-        default: subtitle
+        case .meeting: String(localized: "Meeting")
+        default: displaySubtitle
         }
-        return postponedMinutes > 0 ? "\(base) · Postponed \(Clock.duration(postponedMinutes))" : base
+        return postponedMinutes > 0 ? "\(base) · \(String(localized: "Postponed \(Clock.duration(postponedMinutes))"))" : base
     }
 }

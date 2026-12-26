@@ -28,8 +28,8 @@ struct ConnectionsPage: View {
 
 struct ConnectionCard: View {
     let symbol: String
-    let title: String
-    let detail: String
+    let title: LocalizedStringKey
+    let detail: LocalizedStringKey
     let connected: Bool
     let action: () -> Void
 

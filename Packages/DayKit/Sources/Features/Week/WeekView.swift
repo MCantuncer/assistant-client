@@ -29,7 +29,7 @@ struct DayWeekControl: View {
         .accessibilityLabel("Show the day or the week")
     }
 
-    private func segment(_ title: String, _ value: TodayMode) -> some View {
+    private func segment(_ title: LocalizedStringKey, _ value: TodayMode) -> some View {
         let selected = mode == value
         return Button {
             withAnimation(.easeInOut(duration: 0.2)) { mode = value }
@@ -93,12 +93,25 @@ extension DayData {
 
 /// "4 h", "1.5 h", "45 min".
 private func hoursText(_ minutes: Int) -> String {
-    if minutes < 60 { return "\(minutes) min" }
-    let h = Double(minutes) / 60
-    return h.truncatingRemainder(dividingBy: 1) == 0 ? "\(Int(h)) h" : String(format: "%.1f h", h)
+    if minutes < 60 { return String(localized: "\(minutes) min") }
+    let hours = (Double(minutes) / 60).formatted(.number.precision(.fractionLength(0...1)))
+    return String(localized: "\(hours) h", comment: "Hours with one decimal: 1.5 h")
 }
 
-private func plural(_ n: Int, _ one: String, _ many: String) -> String { n == 1 ? one : many }
+/// Words that follow a number shown in its own style ("3" then "meals").
+/// The count picks the form; the number itself is not part of the word.
+private enum Words {
+    static func meals(_ count: Int) -> String {
+        String(localized: "meals after \(count)", comment: "Only the word for meals after a number shown separately. Do not show the number.")
+    }
+
+    static func meetings(_ count: Int) -> String {
+        String(localized: "meetings after \(count)", comment: "Only the word for meetings after a number shown separately. Do not show the number.")
+    }
+
+    static var focus: String { String(localized: "focus", comment: "After hours of focus: 4 h focus") }
+    static var protein: String { String(localized: "protein", comment: "After grams of protein: 140 g protein") }
+}
 
 struct WeekAheadStrip: View {
     let days: [DayData]
@@ -113,7 +126,7 @@ struct WeekAheadStrip: View {
         VStack(alignment: .leading, spacing: Space.s3) {
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Image(systemName: "dumbbell").font(.system(size: 16, weight: .semibold)).foregroundStyle(Theme.ink)
-                Text(workouts == 0 ? "No workouts planned" : "\(workouts) \(plural(workouts, "workout", "workouts")) ahead")
+                Text(workouts == 0 ? String(localized: "No workouts planned") : String(localized: "\(workouts) workouts ahead"))
                     .font(.headline).foregroundStyle(Theme.ink)
                 Spacer()
                 Text(summary(focus: focus, meetings: meetings)).font(.footnote).foregroundStyle(Theme.ink2)
@@ -132,15 +145,18 @@ struct WeekAheadStrip: View {
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel(day.now.formatted(.dateTime.weekday(.wide).day()) + (day.routine.map { ", \($0.name)" } ?? ", rest day"))
+                    .accessibilityLabel(
+                        day.now.formatted(.dateTime.weekday(.wide).day()) + ", "
+                            + (day.routine.map { Content.text($0.name) } ?? String(localized: "rest day"))
+                    )
                 }
             }
         }
     }
 
     private func summary(focus: Int, meetings: Int) -> String {
-        var parts = ["\(hoursText(focus)) focus"]
-        if showsMeetings { parts.append("\(meetings) \(plural(meetings, "meeting", "meetings"))") }
+        var parts = [String(localized: "\(hoursText(focus)) focus")]
+        if showsMeetings { parts.append(String(localized: "\(meetings) meetings")) }
         return parts.joined(separator: " · ")
     }
 
@@ -190,12 +206,12 @@ struct WeekDayCard: View {
         .contentShape(RoundedRectangle(cornerRadius: Radius.lg, style: .continuous))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(accessibilityText)
-        .accessibilityHint(isToday ? "Shows today" : "Opens the plan for this day")
+        .accessibilityHint(isToday ? String(localized: "Shows today") : String(localized: "Opens the plan for this day"))
     }
 
     private var dateColumn: some View {
         VStack(spacing: 2) {
-            Text(isToday ? "TODAY" : day.now.formatted(.dateTime.weekday(.abbreviated)).uppercased())
+            Text((isToday ? String(localized: "Today") : day.now.formatted(.dateTime.weekday(.abbreviated))).localizedUppercase)
                 .font(.caption2.weight(.semibold))
                 .foregroundStyle(isToday ? Theme.ink : Theme.ink2)
                 .lineLimit(1)
@@ -215,7 +231,7 @@ struct WeekDayCard: View {
     private var titleLine: some View {
         if let routine = day.routine {
             HStack(alignment: .firstTextBaseline) {
-                Text(routine.name).font(.headline).foregroundStyle(Theme.ink).lineLimit(1)
+                Text(Content.text(routine.name)).font(.headline).foregroundStyle(Theme.ink).lineLimit(1)
                 Spacer(minLength: Space.s2)
                 if let block = day.workoutBlock {
                     Text("\(Clock.time(block.start)) · \(Clock.duration(Int(block.end.timeIntervalSince(block.start) / 60)))")
@@ -230,9 +246,9 @@ struct WeekDayCard: View {
 
     private var counts: some View {
         HStack(spacing: 14) {
-            if day.mealCount > 0 { count("fork.knife", day.mealCount, plural(day.mealCount, "meal", "meals")) }
-            if day.focusPlannedToday > 0 { count("scope", nil, "focus", lead: hoursText(day.focusPlannedToday)) }
-            if showsMeetings, day.meetingCount > 0 { count("calendar", day.meetingCount, plural(day.meetingCount, "meeting", "meetings")) }
+            if day.mealCount > 0 { count("fork.knife", day.mealCount, Words.meals(day.mealCount)) }
+            if day.focusPlannedToday > 0 { count("scope", nil, Words.focus, lead: hoursText(day.focusPlannedToday)) }
+            if showsMeetings, day.meetingCount > 0 { count("calendar", day.meetingCount, Words.meetings(day.meetingCount)) }
             if day.focusPlannedToday == 0, !(showsMeetings && day.meetingCount > 0) {
                 Text("Nothing from work").font(.footnote).foregroundStyle(Theme.ink2)
             }
@@ -252,13 +268,14 @@ struct WeekDayCard: View {
     private var accessibilityText: String {
         var parts = [day.now.formatted(.dateTime.weekday(.wide).day())]
         if let routine = day.routine, let block = day.workoutBlock {
-            parts.append("\(routine.name) at \(Clock.time(block.start)), \(Int(block.end.timeIntervalSince(block.start) / 60)) minutes")
+            let minutes = Int(block.end.timeIntervalSince(block.start) / 60)
+            parts.append(String(localized: "\(Content.text(routine.name)) at \(Clock.time(block.start)), \(minutes) minutes"))
         } else {
-            parts.append("Rest Day")
+            parts.append(String(localized: "Rest Day"))
         }
-        if day.mealCount > 0 { parts.append("\(day.mealCount) meals") }
-        if day.focusPlannedToday > 0 { parts.append("\(hoursText(day.focusPlannedToday)) of focus") }
-        if showsMeetings, day.meetingCount > 0 { parts.append("\(day.meetingCount) meetings") }
+        if day.mealCount > 0 { parts.append(String(localized: "\(day.mealCount) meals")) }
+        if day.focusPlannedToday > 0 { parts.append(String(localized: "\(hoursText(day.focusPlannedToday)) of focus")) }
+        if showsMeetings, day.meetingCount > 0 { parts.append(String(localized: "\(day.meetingCount) meetings")) }
         return parts.joined(separator: ", ")
     }
 }
@@ -336,10 +353,10 @@ struct DayAheadSheet: View {
                 .padding(.top, Space.s5)
 
                 HStack(spacing: 14) {
-                    if data.profile.tracksProtein { stat("fork.knife", "\(Int(data.profile.proteinTargetG)) g", "protein") }
-                    if data.focusPlannedToday > 0 { stat("scope", hoursText(data.focusPlannedToday), "focus") }
+                    if data.profile.tracksProtein { stat("fork.knife", "\(Int(data.profile.proteinTargetG)) g", Words.protein) }
+                    if data.focusPlannedToday > 0 { stat("scope", hoursText(data.focusPlannedToday), Words.focus) }
                     if showsMeetings, data.meetingCount > 0 {
-                        stat("calendar", "\(data.meetingCount)", plural(data.meetingCount, "meeting", "meetings"))
+                        stat("calendar", "\(data.meetingCount)", Words.meetings(data.meetingCount))
                     }
                 }
                 .padding(.top, Space.s2)
@@ -362,7 +379,7 @@ struct DayAheadSheet: View {
 
     private var overline: String {
         let days = Calendar.current.dateComponents([.day], from: Calendar.current.startOfDay(for: today), to: data.now).day ?? 0
-        return days == 1 ? "TOMORROW" : "IN \(days) DAYS"
+        return (days == 1 ? String(localized: "Tomorrow") : String(localized: "In \(days) days")).localizedUppercase
     }
 
     private var items: [RailItem] {
@@ -371,7 +388,7 @@ struct DayAheadSheet: View {
             switch block.kind {
             case .meal(let name):
                 let grams = protein[name].map { " · \(Int($0)) g" } ?? ""
-                return RailItem(block: block, detail: block.subtitle + grams)
+                return RailItem(block: block, detail: block.displaySubtitle + grams)
             case .workout:
                 return RailItem(block: block, detail: workoutDetail)
             default:
@@ -379,8 +396,8 @@ struct DayAheadSheet: View {
             }
         }
         let review = DayPlanner.at(max(data.profile.sleepTime - 90, 0), on: data.now, calendar: .current)
-        list.append(RailItem(id: "review", start: review, symbol: "moon", title: "Evening Review",
-                             detail: "Close the day in 30 seconds", minutes: nil))
+        list.append(RailItem(id: "review", start: review, symbol: "moon", title: String(localized: "Evening Review"),
+                             detail: String(localized: "Close the day in 30 seconds"), minutes: nil))
         return list
     }
 
@@ -392,8 +409,8 @@ struct DayAheadSheet: View {
                 muscles.append(muscle)
             }
         }
-        let tail = muscles.isEmpty ? routine.focus : muscles.joined(separator: ", ")
-        return "\(routine.items.count) exercises" + (tail.isEmpty ? "" : " · \(tail)")
+        let tail = muscles.isEmpty ? Content.text(routine.focus) : muscles.map(Content.text).joined(separator: ", ")
+        return String(localized: "\(routine.items.count) exercises") + (tail.isEmpty ? "" : " · \(tail)")
     }
 
     private func stat(_ symbol: String, _ value: String, _ word: String) -> some View {

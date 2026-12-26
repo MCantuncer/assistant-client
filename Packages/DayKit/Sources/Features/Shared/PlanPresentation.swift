@@ -5,27 +5,27 @@ import Persistence
 // Words and formats for the plan's answers and numbers.
 
 extension Sex {
-    var title: String { self == .male ? "Male" : "Female" }
+    var title: String { self == .male ? String(localized: "Male") : String(localized: "Female") }
 }
 
 extension Movement {
     var title: String {
         switch self {
-        case .sitting: "Mostly Sitting"
-        case .someWalking: "Some Walking"
-        case .onFeet: "On My Feet"
-        case .veryActive: "Very Active"
-        case .physicalJob: "Physical Job"
+        case .sitting: String(localized: "Mostly Sitting")
+        case .someWalking: String(localized: "Some Walking")
+        case .onFeet: String(localized: "On My Feet")
+        case .veryActive: String(localized: "Very Active")
+        case .physicalJob: String(localized: "Physical Job")
         }
     }
 
     var detail: String {
         switch self {
-        case .sitting: "Under 5,000 steps"
-        case .someWalking: "5,000 to 7,500 steps"
-        case .onFeet: "7,500 to 10,000 steps"
-        case .veryActive: "10,000 to 12,500 steps"
-        case .physicalJob: "More than 12,500 steps, or lifting all day"
+        case .sitting: String(localized: "Under 5,000 steps")
+        case .someWalking: String(localized: "5,000 to 7,500 steps")
+        case .onFeet: String(localized: "7,500 to 10,000 steps")
+        case .veryActive: String(localized: "10,000 to 12,500 steps")
+        case .physicalJob: String(localized: "More than 12,500 steps, or lifting all day")
         }
     }
 }
@@ -33,9 +33,9 @@ extension Movement {
 extension Pace {
     var title: String {
         switch self {
-        case .gentle: "Gentle"
-        case .steady: "Steady"
-        case .fast: "Fast"
+        case .gentle: String(localized: "Gentle")
+        case .steady: String(localized: "Steady")
+        case .fast: String(localized: "Fast")
         }
     }
 }
@@ -43,17 +43,17 @@ extension Pace {
 extension Experience {
     var title: String {
         switch self {
-        case .new: "New to It"
-        case .some: "Some Experience"
-        case .experienced: "Experienced"
+        case .new: String(localized: "New to It")
+        case .some: String(localized: "Some Experience")
+        case .experienced: String(localized: "Experienced")
         }
     }
 
     var detail: String {
         switch self {
-        case .new: "Under 6 months"
-        case .some: "6 months to 2 years"
-        case .experienced: "More than 2 years"
+        case .new: String(localized: "Under 6 months")
+        case .some: String(localized: "6 months to 2 years")
+        case .experienced: String(localized: "More than 2 years")
         }
     }
 }
@@ -61,10 +61,10 @@ extension Experience {
 extension EatingPattern {
     var title: String {
         switch self {
-        case .everything: "Everything"
-        case .noRedMeat: "No Red Meat"
-        case .vegetarian: "Vegetarian"
-        case .vegan: "Vegan"
+        case .everything: String(localized: "Everything")
+        case .noRedMeat: String(localized: "No Red Meat")
+        case .vegetarian: String(localized: "Vegetarian")
+        case .vegan: String(localized: "Vegan")
         }
     }
 }
@@ -72,10 +72,10 @@ extension EatingPattern {
 extension TrainingGoal {
     var detail: String {
         switch self {
-        case .buildMuscle: "Eat a little more, 6 to 10 reps"
-        case .getStronger: "Heavier weights, 3 to 6 reps"
-        case .loseFat: "Eat a little less, keep lifting"
-        case .stayFit: "Balanced training you can keep up"
+        case .buildMuscle: String(localized: "Eat a little more, 6 to 10 reps")
+        case .getStronger: String(localized: "Heavier weights, 3 to 6 reps")
+        case .loseFat: String(localized: "Eat a little less, keep lifting")
+        case .stayFit: String(localized: "Balanced training you can keep up")
         }
     }
 }
@@ -83,26 +83,28 @@ extension TrainingGoal {
 extension Joint {
     var title: String {
         switch self {
-        case .shoulders: "Shoulders"
-        case .lowerBack: "Lower Back"
-        case .knees: "Knees"
-        case .wrists: "Wrists"
+        case .shoulders: String(localized: "Shoulders")
+        case .lowerBack: String(localized: "Lower Back")
+        case .knees: String(localized: "Knees")
+        case .wrists: String(localized: "Wrists")
         }
     }
 }
 
 enum Split {
-    /// Why these days become this split.
+    /// Why these days become this split. `routines` are the stored English names.
     static func reason(_ routines: [String]) -> String {
-        if routines.count == 2, routines.contains("Lower") { return "Upper and lower body take turns, so each one rests while the other works." }
+        if routines.count == 2, routines.contains("Lower") {
+            return String(localized: "Upper and lower body take turns, so each one rests while the other works.")
+        }
         if routines.count <= 3, routines.contains(where: { $0.hasPrefix("Full Body") }) {
             return routines.contains("Lower")
-                ? "Two of your days touch, so they split into upper and lower. The third trains everything."
-                : "Every session trains the whole body, so a missed day costs little."
+                ? String(localized: "Two of your days touch, so they split into upper and lower. The third trains everything.")
+                : String(localized: "Every session trains the whole body, so a missed day costs little.")
         }
         return routines.count == 5
-            ? "Every muscle twice a week: upper and lower first, then one day each for push, pull and legs."
-            : "Every muscle twice a week, in shorter, focused sessions."
+            ? String(localized: "Every muscle twice a week: upper and lower first, then one day each for push, pull and legs.")
+            : String(localized: "Every muscle twice a week, in shorter, focused sessions.")
     }
 }
 
@@ -111,10 +113,26 @@ enum Weekday {
 }
 
 enum PlanDates {
-    /// Twelve weeks from today: "19 March", or "19 Mar" when short.
-    static func end(short: Bool) -> String {
-        let date = Calendar.current.date(byAdding: .weekOfYear, value: 12, to: .now) ?? .now
-        return date.formatted(.dateTime.day().month(short ? .abbreviated : .wide))
+    /// Twelve weeks from today.
+    static var endDate: Date { Calendar.current.date(byAdding: .weekOfYear, value: 12, to: .now) ?? .now }
+
+    /// "19 March", or "19 Mar" when short.
+    static func end(short: Bool) -> String { dayMonth(endDate, short: short) }
+
+    static func dayMonth(_ date: Date, short: Bool = false) -> String {
+        date.formatted(.dateTime.day().month(short ? .abbreviated : .wide))
+    }
+
+    /// "by 19 March"; Turkish puts the date first with its ending: "19 Mart'a kadar".
+    static func by(_ date: Date, short: Bool = false) -> String {
+        String(localized: "by \(dated(date, short: short))", comment: "A deadline. Turkish: the date already carries its dative ending.")
+    }
+
+    /// The date as `by` needs it in the app's language. Turkish always writes the month out,
+    /// because the ending goes on the spoken word.
+    static func dated(_ date: Date, short: Bool = false) -> String {
+        guard AppLanguage.isTurkish else { return dayMonth(date, short: short) }
+        return dayMonth(date) + Turkish.dative(month: Calendar.current.component(.month, from: date))
     }
 }
 
@@ -135,6 +153,9 @@ enum Measure {
     }
 
     static func liters(_ ml: Double) -> String { "\((ml / 1000).formatted(.number.precision(.fractionLength(0...1)))) L" }
+
+    /// "2,140" or "2.140": whole numbers in the phone's format.
+    static func whole(_ value: Double) -> String { Int(value.rounded()).formatted() }
 }
 
 extension Collection where Element == PlannedMeal {

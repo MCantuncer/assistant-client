@@ -53,8 +53,11 @@ jobs:
             -destination "id=${{ steps.sim.outputs.udid }}" \
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO \
+            SWIFT_EMIT_LOC_STRINGS=YES \
             | tee build.log | grep -E "error:|warning:|Test .* (passed|failed)|\*\* (BUILD|TEST)" || true
           grep -q "TEST SUCCEEDED" build.log
+      - name: Check translations
+        run: python3 scripts/check-strings.py build
       - name: Screenshots with sample data
         run: |
           UDID=${{ steps.sim.outputs.udid }}
@@ -108,6 +111,28 @@ jobs:
           xcrun simctl launch --terminate-running-process "$UDID" $BUNDLE -onboarding body -numberPad -AppleLocale en_GB
           sleep 4
           xcrun simctl io "$UDID" screenshot "shots/onboarding-pad.png"
+          # Turkish: the same app with the phone set to Turkish.
+          TR=(-AppleLanguages "(tr)" -AppleLocale tr_TR)
+          for TAB in today train eat work; do
+            xcrun simctl launch --terminate-running-process "$UDID" $BUNDLE -demo -tab $TAB "${TR[@]}"
+            sleep 6
+            xcrun simctl io "$UDID" screenshot "shots/tr-$TAB.png"
+          done
+          for ARG in -week -progress -settings; do
+            xcrun simctl launch --terminate-running-process "$UDID" $BUNDLE -demo -tab today $ARG "${TR[@]}"
+            sleep 6
+            xcrun simctl io "$UDID" screenshot "shots/tr-${ARG#-}.png"
+          done
+          for STEP in start question; do
+            xcrun simctl launch --terminate-running-process "$UDID" $BUNDLE -demo -tab train -workout $STEP "${TR[@]}"
+            sleep 6
+            xcrun simctl io "$UDID" screenshot "shots/tr-workout-$STEP.png"
+          done
+          for STEP in welcome body goal days meals plan answers; do
+            xcrun simctl launch --terminate-running-process "$UDID" $BUNDLE -onboarding $STEP "${TR[@]}"
+            sleep 4
+            xcrun simctl io "$UDID" screenshot "shots/tr-onboarding-$STEP.png"
+          done
           cd shots
           for f in *.png; do
             sips -Z 900 -s format jpeg -s formatOptions 70 "$f" --out "${f%.png}.jpg" >/dev/null

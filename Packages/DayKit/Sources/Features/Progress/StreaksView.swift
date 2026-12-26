@@ -17,9 +17,9 @@ struct StreaksView: View {
 
     var body: some View {
         let summary = StreakCalculator.summary(closedDays: closes.map(\.day))
-        Screen(title: "Progress") {
+        Screen(title: String(localized: "Progress")) {
             Card {
-                Overline("Day Streak", color: Theme.streak)
+                Overline(String(localized: "Day Streak"), color: Theme.streak)
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
                     Text("\(summary.current)").font(.metricXL).foregroundStyle(Theme.ink)
                     Image(systemName: "flame.fill").font(.title).foregroundStyle(summary.current > 0 ? Theme.streak : Theme.glyph)
@@ -47,27 +47,27 @@ struct StreaksView: View {
             }
             .padding(.top, Space.s2)
 
-            SectionHeader("By Area")
+            SectionHeader(String(localized: "By Area"))
             HStack(spacing: Space.s3) {
-                areaStreak(.train, StreakCalculator.areaStreak(closes.map { ($0.day, $0.trainDone) }), "Workouts on plan")
-                areaStreak(.eat, StreakCalculator.areaStreak(closes.map { ($0.day, $0.eatDone) }), "Days on target")
-                areaStreak(.work, StreakCalculator.areaStreak(closes.map { ($0.day, $0.workDone) }), "Days of focus")
+                areaStreak(.train, StreakCalculator.areaStreak(closes.map { ($0.day, $0.trainDone) }), String(localized: "Workouts on plan"))
+                areaStreak(.eat, StreakCalculator.areaStreak(closes.map { ($0.day, $0.eatDone) }), String(localized: "Days on target"))
+                areaStreak(.work, StreakCalculator.areaStreak(closes.map { ($0.day, $0.workDone) }), String(localized: "Days of focus"))
             }
 
             WeightSection()
 
-            SectionHeader("This Week")
+            SectionHeader(String(localized: "This Week"))
             Card { recap }
 
             if !records.isEmpty {
-                SectionHeader("Records")
+                SectionHeader(String(localized: "Records"))
                 InsetGroup {
                     ForEach(records, id: \.name) { r in
                         HStack(spacing: Space.s3) {
                             IconTile(symbol: "trophy.fill", color: Theme.record)
-                            Text(r.name).font(.body).foregroundStyle(Theme.ink)
+                            Text(Content.text(r.name)).font(.body).foregroundStyle(Theme.ink)
                             Spacer()
-                            Text("\(r.weight, specifier: "%g") kg × \(r.reps)").font(.metricSM).foregroundStyle(Theme.ink)
+                            Text(verbatim: "\(r.weight.formatted()) kg × \(r.reps)").font(.metricSM).foregroundStyle(Theme.ink)
                         }
                         .padding(.horizontal, Space.s4).frame(minHeight: Space.row)
                         if r.name != records.last?.name { RowDivider(inset: 58) }
@@ -76,12 +76,12 @@ struct StreaksView: View {
             }
 
             if !goals.isEmpty {
-                SectionHeader("Goals")
+                SectionHeader(String(localized: "Goals"))
                 InsetGroup {
                     ForEach(goals) { g in
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(g.title).font(.body).foregroundStyle(Theme.ink)
-                            Text("\(g.detail) By \(g.targetDate.formatted(.dateTime.day().month(.wide))).")
+                            Text(GoalText.show(g.title)).font(.body).foregroundStyle(Theme.ink)
+                            Text(verbatim: "\(GoalText.show(g.detail)) \(String(localized: "By \(PlanDates.dated(g.targetDate)).", comment: "Goal deadline"))")
                                 .font(.subheadline).foregroundStyle(Theme.ink2)
                         }
                         .frame(maxWidth: .infinity, minHeight: Space.row2, alignment: .leading)
@@ -110,9 +110,9 @@ struct StreaksView: View {
         let meals = mealLogs.filter { $0.day >= weekStart }.count
         let focus = focusSessions.filter { $0.start >= weekStart }.reduce(0) { $0 + $1.minutes }
         HStack(spacing: 0) {
-            stat("\(workouts)", "Workouts", Theme.train)
-            stat("\(meals)", "Meals Logged", Theme.eat)
-            stat(focus.minutesText, "Focus", Theme.work)
+            stat("\(workouts)", String(localized: "Workouts"), Theme.train)
+            stat("\(meals)", String(localized: "Meals Logged"), Theme.eat)
+            stat(focus.minutesText, String(localized: "Focus"), Theme.work)
         }
     }
 

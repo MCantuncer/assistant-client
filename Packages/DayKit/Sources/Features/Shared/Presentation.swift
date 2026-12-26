@@ -7,9 +7,9 @@ import SwiftUI
 extension Area {
     var title: String {
         switch self {
-        case .train: "Train"
-        case .eat: "Eat"
-        case .work: "Work"
+        case .train: String(localized: "Train")
+        case .eat: String(localized: "Eat")
+        case .work: String(localized: "Work")
         }
     }
 
@@ -40,6 +40,15 @@ extension Area {
 }
 
 extension TrainingGoal {
+    var title: String {
+        switch self {
+        case .buildMuscle: String(localized: "Build Muscle")
+        case .getStronger: String(localized: "Get Stronger")
+        case .loseFat: String(localized: "Lose Fat")
+        case .stayFit: String(localized: "Stay Fit and Healthy")
+        }
+    }
+
     var symbol: String {
         switch self {
         case .buildMuscle: "figure.strengthtraining.traditional"
@@ -51,6 +60,15 @@ extension TrainingGoal {
 }
 
 extension Equipment {
+    var title: String {
+        switch self {
+        case .gym: String(localized: "Full Gym")
+        case .dumbbells: String(localized: "Dumbbells and a Bench")
+        case .pullUpBar: String(localized: "Pull-Up Bar")
+        case .bodyweight: String(localized: "No Equipment")
+        }
+    }
+
     var symbol: String {
         switch self {
         case .gym: "building.2.fill"
@@ -64,9 +82,9 @@ extension Equipment {
 extension InterviewAnswers.TrainingTime {
     var title: String {
         switch self {
-        case .morning: "Morning"
-        case .midday: "Midday"
-        case .evening: "After Work"
+        case .morning: String(localized: "Morning")
+        case .midday: String(localized: "Midday")
+        case .evening: String(localized: "After Work")
         }
     }
 }
@@ -76,7 +94,13 @@ public enum Appearance: String, CaseIterable, Identifiable, Sendable {
     case dark, light, system
 
     public var id: String { rawValue }
-    var title: String { rawValue.capitalized }
+    var title: String {
+        switch self {
+        case .dark: String(localized: "Dark")
+        case .light: String(localized: "Light")
+        case .system: String(localized: "System")
+        }
+    }
 
     public var scheme: ColorScheme? {
         switch self {
@@ -87,7 +111,12 @@ public enum Appearance: String, CaseIterable, Identifiable, Sendable {
     }
 }
 
-/// An icon per kind of training day, read from the routine's name or focus.
+extension Muscle {
+    /// The stored English name in the app's language.
+    var localizedTitle: String { Content.text(title) }
+}
+
+/// An icon per kind of training day, read from the routine's name or focus (stored in English).
 enum RoutineIcon {
     private static let rules: [(keys: [String], icon: IconTile.Icon)] = [
         (["full"], .routine(.fullBody)),

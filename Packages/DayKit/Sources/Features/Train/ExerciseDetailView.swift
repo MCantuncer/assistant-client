@@ -19,14 +19,14 @@ struct ExerciseDetailView: View {
 
     var body: some View {
         let points = sessionPoints
-        Screen(title: exercise.name) {
-            Text(exercise.muscles.joined(separator: " · ")).font(.subheadline).foregroundStyle(Theme.ink2)
+        Screen(title: Content.text(exercise.name)) {
+            Text(exercise.muscles.map(Content.text).joined(separator: " · ")).font(.subheadline).foregroundStyle(Theme.ink2)
 
             Card {
-                Overline("Working Weight", color: Theme.train)
+                Overline(String(localized: "Working Weight"), color: Theme.train)
                 HStack {
                     if let w = exercise.workingWeightKg {
-                        Text("\(w, specifier: "%g")").font(.metricLG).foregroundStyle(Theme.ink).contentTransition(.numericText())
+                        Text(w.formatted()).font(.metricLG).foregroundStyle(Theme.ink).contentTransition(.numericText())
                         Text("kg").font(.subheadline).foregroundStyle(Theme.ink2)
                     } else {
                         Text("Bodyweight").font(.headline).foregroundStyle(Theme.ink)
@@ -46,7 +46,7 @@ struct ExerciseDetailView: View {
             .padding(.top, Space.s3)
 
             if points.count >= 2 {
-                SectionHeader("Weight History")
+                SectionHeader(String(localized: "Weight History"))
                 Card {
                     Chart(points) { p in
                         AreaMark(x: .value("Day", p.day), y: .value("kg", p.top))
@@ -66,23 +66,23 @@ struct ExerciseDetailView: View {
                 }
             }
 
-            ListLabel("Form Cues")
+            ListLabel(String(localized: "Form Cues"))
             VStack(alignment: .leading, spacing: Space.s2) {
                 ForEach(exercise.cues, id: \.self) { cue in
-                    Label(cue, systemImage: "checkmark").font(.subheadline).foregroundStyle(Theme.ink2)
+                    Label(Content.text(cue), systemImage: "checkmark").font(.subheadline).foregroundStyle(Theme.ink2)
                 }
             }
-            ListLabel("Steps")
+            ListLabel(String(localized: "Steps"))
             VStack(alignment: .leading, spacing: Space.s2) {
                 ForEach(Array(exercise.steps.enumerated()), id: \.offset) { i, step in
                     HStack(alignment: .top, spacing: Space.s2) {
                         Text("\(i + 1)").font(.metric(15, weight: .semibold)).foregroundStyle(Theme.ink3).frame(width: 18)
-                        Text(step).font(.subheadline).foregroundStyle(Theme.ink2)
+                        Text(Content.text(step)).font(.subheadline).foregroundStyle(Theme.ink2)
                     }
                 }
             }
 
-            SectionHeader("Recent Sessions")
+            SectionHeader(String(localized: "Recent Sessions"))
             InsetGroup {
                 let recent = Array(points.reversed().prefix(6))
                 if recent.isEmpty {
@@ -94,7 +94,7 @@ struct ExerciseDetailView: View {
                         Text(p.day.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated))).font(.body).foregroundStyle(Theme.ink)
                         Spacer()
                         RepBars(reps: p.reps)
-                        Text("\(p.top, specifier: "%g") kg").font(.metricSM).foregroundStyle(Theme.ink).frame(minWidth: 64, alignment: .trailing)
+                        Text(verbatim: "\(p.top.formatted()) kg").font(.metricSM).foregroundStyle(Theme.ink).frame(minWidth: 64, alignment: .trailing)
                     }
                     .padding(.horizontal, Space.s4).frame(minHeight: Space.row)
                     if p.day != recent.last?.day { RowDivider() }
@@ -135,12 +135,12 @@ private struct SwapSection: View {
 
     var body: some View {
         if !options.isEmpty {
-            SectionHeader("Swap For")
+            SectionHeader(String(localized: "Swap For"))
             InsetGroup {
                 ForEach(options) { option in
                     Button { choose(option) } label: {
                         HStack {
-                            Text(option.name).font(.body).foregroundStyle(Theme.ink)
+                            Text(Content.text(option.name)).font(.body).foregroundStyle(Theme.ink)
                             Spacer()
                             Image(systemName: "arrow.left.arrow.right").font(.footnote.weight(.semibold)).foregroundStyle(Theme.glyph)
                         }
@@ -175,7 +175,7 @@ struct RepBars: View {
             }
         }
         .frame(height: 20)
-        .accessibilityLabel(reps.map(String.init).joined(separator: ", ") + " reps")
+        .accessibilityLabel(String(localized: "\(reps.map(String.init).joined(separator: ", ")) reps"))
     }
 }
 

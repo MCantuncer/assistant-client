@@ -15,26 +15,26 @@ nonisolated enum Clock {
 
     /// "in 25 min", "now", "2 h ago" style phrase for a block start.
     static func relative(_ start: Date, end: Date, now: Date = .now) -> String {
-        if start <= now && end > now { return "Now" }
+        if start <= now && end > now { return String(localized: "Now") }
         let minutes = Int(start.timeIntervalSince(now) / 60)
-        if minutes > 0 { return "In \(minutes.minutesText)" }
+        if minutes > 0 { return String(localized: "In \(minutes.minutesText)", comment: "A start time ahead: In 25 min") }
         return start.formatted(date: .omitted, time: .shortened)
     }
 
     /// "in 20 min", "in 2 h 50".
     static func countdown(to start: Date, now: Date = .now) -> String {
         let minutes = max(Int(start.timeIntervalSince(now) / 60), 0)
-        if minutes < 1 { return "now" }
+        if minutes < 1 { return String(localized: "now", comment: "Lowercase, after a title: starts now") }
         let h = minutes / 60, m = minutes % 60
-        if h == 0 { return "in \(m) min" }
-        return m == 0 ? "in \(h) h" : "in \(h) h \(m)"
+        if h == 0 { return String(localized: "in \(m) min") }
+        return m == 0 ? String(localized: "in \(h) h") : String(localized: "in \(h) h \(m)", comment: "Hours and minutes: in 2 h 50")
     }
 
     /// "1 h 30", "45 min".
     static func duration(_ minutes: Int) -> String {
         let h = minutes / 60, m = minutes % 60
-        if h == 0 { return "\(m) min" }
-        return m == 0 ? "\(h) h" : "\(h) h \(m)"
+        if h == 0 { return String(localized: "\(m) min") }
+        return m == 0 ? String(localized: "\(h) h") : String(localized: "\(h) h \(m)", comment: "Hours and minutes: 1 h 30")
     }
 
     /// "14:00–15:30" in the phone's time format.
@@ -53,7 +53,7 @@ nonisolated enum Clock {
         return "\(left) – \(end.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated)))"
     }
 
-    /// "Tuesday, 22 Dec" for the header overline.
+    /// "Tuesday, 22 Dec" for the header overline, in the phone's date format.
     static func headerDate(_ date: Date = .now) -> String {
         date.formatted(.dateTime.weekday(.wide).day().month(.abbreviated))
     }
@@ -65,8 +65,8 @@ nonisolated extension Int {
     /// "1 h 20 min", "45 min".
     var minutesText: String {
         let h = self / 60, m = self % 60
-        if h > 0 && m > 0 { return "\(h) h \(m) min" }
-        if h > 0 { return "\(h) h" }
-        return "\(m) min"
+        if h > 0 && m > 0 { return String(localized: "\(h) h \(m) min") }
+        if h > 0 { return String(localized: "\(h) h") }
+        return String(localized: "\(m) min")
     }
 }
