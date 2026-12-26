@@ -60,7 +60,7 @@ extension Recipe {
                      cue: Words("Stir slowly. Stop while they still look glossy.", "Yavaşça karıştır. Hâlâ parlakken ocaktan al.")),
                 step("Fold in half the cheese", "Lorun yarısını ekle", ["cottage-cheese"], share: 0.5, heat: .off),
                 step("Plate", "Tabağa al", tags: [Words("eggs and avocado on the toast", "yumurta ve avokado ekmeğin üstüne"),
-                                                 Words("the rest beside it", "kalanı yanına")]),
+                                                 Words("the rest beside it", "kalanı yanına")])
             ]
         ),
         Recipe(
@@ -71,7 +71,7 @@ extension Recipe {
             steps: [
                 step("Stir in the oats", "Yulafı yoğurda karıştır", ["greek-yogurt", "oats"], minutes: 2,
                      cue: Words("Two minutes soften the oats.", "İki dakika bekleyince yulaf yumuşar.")),
-                step("Top", "Üstünü süsle", ["blueberries", "almonds"], tags: [Words("almonds roughly chopped", "bademler iri doğranmış")]),
+                step("Top", "Üstünü süsle", ["blueberries", "almonds"], tags: [Words("almonds roughly chopped", "bademler iri doğranmış")])
             ]
         ),
         Recipe(
@@ -85,7 +85,8 @@ extension Recipe {
                      cue: Words("Eight minutes give a firm yolk. Cool under cold water, then peel.",
                                 "Sekiz dakikada sarısı katı olur. Soğuk suda soğut, sonra soy.")),
                 step("Toast and slice", "Kızart ve dilimle", ["bread", "cucumber"]),
-                step("Build the toast", "Ekmeği hazırla", ["cottage-cheese", "walnuts"], tags: [Words("eggs halved beside it", "yumurtalar ikiye bölünmüş, yanında")]),
+                step("Build the toast", "Ekmeği hazırla", ["cottage-cheese", "walnuts"],
+                     tags: [Words("eggs halved beside it", "yumurtalar ikiye bölünmüş, yanında")])
             ]
         ),
         Recipe(
@@ -95,9 +96,10 @@ extension Recipe {
             minutes: 10, tools: Tools.pan, pantry: Words("Salt, black pepper, turmeric", "tuz, karabiber, zerdeçal"),
             steps: [
                 step("Toast and crumble", "Kızart ve ufala", ["bread", "tofu"], tags: [Tag.patDry]),
-                step("Cook the tofu", "Tofuyu pişir", heat: .mediumHigh, minutes: 4, tags: [Words("salt, pepper, a pinch of turmeric", "tuz, karabiber, bir tutam zerdeçal")]),
+                step("Cook the tofu", "Tofuyu pişir", heat: .mediumHigh, minutes: 4,
+                     tags: [Words("salt, pepper, a pinch of turmeric", "tuz, karabiber, bir tutam zerdeçal")]),
                 step("Wilt the spinach", "Ispanağı söndür", ["spinach"], minutes: 1),
-                step("Plate", "Tabağa al", ["avocado"], tags: [Tag.sliced]),
+                step("Plate", "Tabağa al", ["avocado"], tags: [Tag.sliced])
             ]
         ),
         Recipe(
@@ -109,9 +111,9 @@ extension Recipe {
                 step("Simmer the oats", "Yulafı pişir", ["oats"], heat: .low, minutes: 4, tags: [Tag.twiceWater]),
                 step("Stir in the protein", "Protein tozunu ekle", ["soy-protein"], heat: .off,
                      cue: Words("Mix the powder with a splash of water first, so it stays smooth.", "Tozu önce biraz suyla karıştır ki topaklanmasın.")),
-                step("Top", "Üstünü süsle", ["banana", "peanut-butter"], tags: [Tag.sliced]),
+                step("Top", "Üstünü süsle", ["banana", "peanut-butter"], tags: [Tag.sliced])
             ]
-        ),
+        )
     ]
 
     static let lunches: [Recipe] = [
@@ -127,7 +129,7 @@ extension Recipe {
                 step("Sear the chicken", "Tavuğu pişir", ["olive-oil"], heat: .mediumHigh, minutes: 5.5, perSide: true,
                      cue: Words("Done when white all the way through. Rest 3 minutes, then slice.",
                                 "İçi tamamen beyazlaşınca hazır. 3 dakika dinlendir, sonra dilimle.")),
-                Shared.broccoli,
+                Shared.broccoli
             ]
         ),
         Recipe(
@@ -139,7 +141,7 @@ extension Recipe {
                 Shared.pasta,
                 step("Chop", "Doğra", ["tomatoes"], tags: [Tag.garlic]),
                 step("Cook the tomatoes", "Domatesi pişir", ["olive-oil"], heat: .medium, minutes: 2, tags: [Words("in the empty pot", "boşalan tencerede")]),
-                step("Toss together", "Hepsini karıştır", ["tuna"], tags: [Words("pasta water", "haşlama suyu"), Words("pepper, oregano", "karabiber, kekik")]),
+                step("Toss together", "Hepsini karıştır", ["tuna"], tags: [Words("pasta water", "haşlama suyu"), Words("pepper, oregano", "karabiber, kekik")])
             ]
         ),
         Recipe(
@@ -151,7 +153,8 @@ extension Recipe {
                 Shared.grain("bulgur", "bulgur", "Bulguru", minutes: 10, rinse: false),
                 step("Cut into strips", "Şeritler hâlinde kes", ["turkey", "peppers"], tags: [Words("salt, pepper, cumin", "tuz, karabiber, kimyon")]),
                 step("Cook the turkey", "Hindiyi pişir", ["olive-oil"], heat: .mediumHigh, minutes: 5),
-                step("Add the peppers", "Biberi ekle", minutes: 4, cue: Words("Done when the turkey is white all the way through.", "Hindinin içi tamamen beyazlaşınca hazır.")),
+                step("Add the peppers", "Biberi ekle",
+                     minutes: 4, cue: Words("Done when the turkey is white all the way through.", "Hindinin içi tamamen beyazlaşınca hazır."))
             ]
         ),
         Recipe(
@@ -162,9 +165,10 @@ extension Recipe {
             minutes: 15, tools: Tools.both, pantry: Words("Salt, cumin, chili flakes, dried mint", "tuz, kimyon, pul biber, kuru nane"),
             steps: [
                 Shared.grain("bulgur", "bulgur", "Bulguru", minutes: 10, rinse: false),
-                step("Cook the tomatoes", "Domatesi pişir", ["tomatoes", "olive-oil"], heat: .medium, minutes: 3, tags: [Words("cumin, chili flakes", "kimyon, pul biber")]),
+                step("Cook the tomatoes", "Domatesi pişir", ["tomatoes", "olive-oil"], heat: .medium, minutes: 3,
+                     tags: [Words("cumin, chili flakes", "kimyon, pul biber")]),
                 step("Warm the lentils", "Mercimeği ısıt", ["lentils"], minutes: 2),
-                step("Top with yogurt", "Üstüne yoğurt ekle", ["greek-yogurt"], tags: [Words("dried mint", "kuru nane")]),
+                step("Top with yogurt", "Üstüne yoğurt ekle", ["greek-yogurt"], tags: [Words("dried mint", "kuru nane")])
             ]
         ),
         Recipe(
@@ -177,7 +181,7 @@ extension Recipe {
                 Shared.grain("quinoa", "quinoa", "Kinoayı", minutes: 15),
                 step("Dice and drain", "Doğra ve süz", ["cucumber", "chickpeas"]),
                 step("Toss", "Karıştır", ["olive-oil"], tags: [Words("lemon, salt, pepper", "limon, tuz, karabiber")]),
-                step("Top with the cheese", "Üstüne loru ekle", ["cottage-cheese"], tags: [Words("parsley", "maydanoz")]),
+                step("Top with the cheese", "Üstüne loru ekle", ["cottage-cheese"], tags: [Words("parsley", "maydanoz")])
             ]
         ),
         Recipe(
@@ -190,7 +194,7 @@ extension Recipe {
                 step("Slice the tempeh", "Tempehi dilimle", ["tempeh"], tags: [Words("1 cm slices", "1 cm’lik dilimler")]),
                 step("Brown the tempeh", "Tempehi kızart", ["olive-oil"], heat: .medium, minutes: 3, perSide: true,
                      tags: [Words("garlic and soy sauce at the end", "sonda sarımsak ve soya sosu")]),
-                Shared.broccoli,
+                Shared.broccoli
             ]
         ),
         Recipe(
@@ -203,9 +207,9 @@ extension Recipe {
                 Shared.grain("quinoa", "quinoa", "Kinoayı", minutes: 15),
                 step("Add the edamame", "Edamameyi ekle", ["edamame"], tags: [Words("for the last 3 minutes", "son 3 dakikada")]),
                 step("Grate and drain", "Rendele ve süz", ["carrots", "lentils"]),
-                step("Toss", "Karıştır", ["olive-oil"], tags: [Words("lemon, cumin, salt, pepper", "limon, kimyon, tuz, karabiber")]),
+                step("Toss", "Karıştır", ["olive-oil"], tags: [Words("lemon, cumin, salt, pepper", "limon, kimyon, tuz, karabiber")])
             ]
-        ),
+        )
     ]
 
     static let dinners: [Recipe] = [
@@ -219,7 +223,7 @@ extension Recipe {
                      cue: Words("Add the asparagus for the last 3 minutes.", "Son 3 dakikada kuşkonmazı ekle.")),
                 step("Season the salmon", "Somonu hazırla", ["salmon"], tags: [Tag.patDry, Tag.saltPepper]),
                 step("Sear skin side down", "Derili tarafından pişir", ["olive-oil"], heat: .mediumHigh, minutes: 4),
-                step("Turn and finish", "Çevir ve bitir", minutes: 3, tags: [Tag.lemon]),
+                step("Turn and finish", "Çevir ve bitir", minutes: 3, tags: [Tag.lemon])
             ]
         ),
         Recipe(
@@ -233,7 +237,7 @@ extension Recipe {
                 step("Sear the steak", "Bifteği mühürle", ["beef", "olive-oil"], heat: .veryHot, minutes: 2.5, perSide: true,
                      tags: [Tag.patDry], cue: Words("This gives medium-rare for a 2 cm steak.", "2 cm’lik biftek için orta-az pişmiş olur.")),
                 step("Rest the steak", "Bifteği dinlendir", minutes: 5, tags: [Words("toss the vegetables in the pan", "sebzeleri tavada çevir")]),
-                step("Slice and serve", "Dilimle ve servis et", tags: [Words("across the grain", "liflerine dik")]),
+                step("Slice and serve", "Dilimle ve servis et", tags: [Words("across the grain", "liflerine dik")])
             ]
         ),
         Recipe(
@@ -246,7 +250,7 @@ extension Recipe {
                 step("Cook the fish", "Balığı pişir", ["cod", "olive-oil"], heat: .mediumHigh, minutes: 3, perSide: true,
                      tags: [Tag.patDry, Tag.saltPepper], cue: Words("Done when it flakes easily.", "Kolayca ayrılınca hazır.")),
                 step("Wilt the spinach", "Ispanağı söndür", ["spinach"], minutes: 1.5, tags: [Words("same pan", "aynı tavada"), Tag.garlic]),
-                step("Serve", "Servis et", tags: [Tag.lemon]),
+                step("Serve", "Servis et", tags: [Tag.lemon])
             ]
         ),
         Recipe(
@@ -259,7 +263,7 @@ extension Recipe {
                 Shared.grain("brown-rice", "rice", "Pilavı", minutes: 25),
                 step("Cube and slice", "Küp küp kes ve dilimle", ["tofu", "peppers"], tags: [Tag.patDry]),
                 step("Brown the tofu", "Tofuyu kızart", ["olive-oil"], heat: .mediumHigh, minutes: 6),
-                step("Add the rest", "Kalanları ekle", ["edamame"], minutes: 4, tags: [Words("garlic, ginger, soy sauce", "sarımsak, zencefil, soya sosu")]),
+                step("Add the rest", "Kalanları ekle", ["edamame"], minutes: 4, tags: [Words("garlic, ginger, soy sauce", "sarımsak, zencefil, soya sosu")])
             ]
         ),
         Recipe(
@@ -270,8 +274,9 @@ extension Recipe {
             steps: [
                 Shared.pasta,
                 step("Brown the beef", "Kıymayı kavur", ["ground-beef", "olive-oil"], heat: .mediumHigh, minutes: 5),
-                step("Simmer the sauce", "Sosu pişir", ["tomatoes"], heat: .low, minutes: 8, tags: [Tag.garlic, Words("salt, pepper, oregano", "tuz, karabiber, kekik")]),
-                step("Stir in the pasta", "Makarnayı sosa ekle"),
+                step("Simmer the sauce", "Sosu pişir", ["tomatoes"], heat: .low, minutes: 8,
+                     tags: [Tag.garlic, Words("salt, pepper, oregano", "tuz, karabiber, kekik")]),
+                step("Stir in the pasta", "Makarnayı sosa ekle")
             ]
         ),
         Recipe(
@@ -284,7 +289,7 @@ extension Recipe {
                 step("Cook the peppers", "Biberi pişir", ["peppers"], heat: .mediumHigh, minutes: 3, tags: [Tag.sliced]),
                 step("Add the shrimp", "Karidesi ekle", ["shrimp"], minutes: 2, perSide: true, tags: [Tag.garlic, Words("chili flakes", "pul biber")],
                      cue: Words("Done when the shrimp turn pink.", "Karidesler pembeleşince hazır.")),
-                step("Serve", "Servis et", ["avocado"], tags: [Tag.sliced, Tag.lemon]),
+                step("Serve", "Servis et", ["avocado"], tags: [Tag.sliced, Tag.lemon])
             ]
         ),
         Recipe(
@@ -299,7 +304,7 @@ extension Recipe {
                                                                              Words("salt, pepper, thyme", "tuz, karabiber, kekik")]),
                 step("Sear the chicken", "Tavuğu pişir", ["olive-oil"], heat: .mediumHigh, minutes: 5.5, perSide: true,
                      cue: Words("Done when white all the way through. Rest 3 minutes.", "İçi tamamen beyazlaşınca hazır. 3 dakika dinlendir.")),
-                step("Serve", "Servis et", tags: [Tag.lemon]),
+                step("Serve", "Servis et", tags: [Tag.lemon])
             ]
         ),
         Recipe(
@@ -311,10 +316,11 @@ extension Recipe {
             steps: [
                 step("Boil the sweet potato", "Tatlı patatesi haşla", ["sweet-potato"], heat: .boiling, minutes: 11, tags: [Tag.cubes]),
                 step("Brown the tofu", "Tofuyu kızart", ["tofu"], heat: .mediumHigh, minutes: 5, tags: [Words("cubed", "küp küp")]),
-                step("Add beans and spinach", "Fasulye ve ıspanağı ekle", ["black-beans", "spinach"], minutes: 2, tags: [Words("cumin, chili flakes", "kimyon, pul biber")]),
-                step("Serve", "Servis et", ["avocado"], tags: [Tag.sliced, Tag.lemon]),
+                step("Add beans and spinach", "Fasulye ve ıspanağı ekle", ["black-beans", "spinach"], minutes: 2,
+                     tags: [Words("cumin, chili flakes", "kimyon, pul biber")]),
+                step("Serve", "Servis et", ["avocado"], tags: [Tag.sliced, Tag.lemon])
             ]
-        ),
+        )
     ]
 
     static let snacks: [Recipe] = [
@@ -325,7 +331,7 @@ extension Recipe {
             minutes: 3, tools: Tools.none, pantry: Words("Cinnamon, if you like", "istersen tarçın"),
             steps: [
                 step("Fill the bowl", "Kâseyi doldur", ["greek-yogurt", "strawberries"], tags: [Tag.sliced]),
-                step("Top", "Üstünü süsle", ["walnuts"], tags: [Words("crushed", "kırılmış")]),
+                step("Top", "Üstünü süsle", ["walnuts"], tags: [Words("crushed", "kırılmış")])
             ]
         ),
         Recipe(
@@ -335,7 +341,7 @@ extension Recipe {
             minutes: 3, tools: Tools.blender, pantry: Words("Ice, cinnamon if you like", "buz, istersen tarçın"),
             steps: [
                 step("Blend until smooth", "Pürüzsüz olana kadar karıştır", ["whey", "oats", "banana"], tags: [Words("300 ml cold water", "300 ml soğuk su")]),
-                step("Almonds on the side", "Bademi yanında ye", ["almonds"]),
+                step("Almonds on the side", "Bademi yanında ye", ["almonds"])
             ]
         ),
         Recipe(
@@ -345,7 +351,7 @@ extension Recipe {
             minutes: 3, tools: Tools.none, pantry: Words("Cinnamon", "tarçın"),
             steps: [
                 step("Fill the bowl", "Kâseyi doldur", ["cottage-cheese", "apple"], tags: [Words("diced", "küp küp")]),
-                step("Top", "Üstünü süsle", ["walnuts"], tags: [Words("crushed", "kırılmış")]),
+                step("Top", "Üstünü süsle", ["walnuts"], tags: [Words("crushed", "kırılmış")])
             ]
         ),
         Recipe(
@@ -355,7 +361,7 @@ extension Recipe {
             minutes: 6, tools: Tools.pot, pantry: Words("Coarse salt", "iri tuz"),
             steps: [
                 step("Boil the edamame", "Edamameyi haşla", ["edamame"], heat: .boiling, minutes: 4, tags: [Words("coarse salt after", "sonra iri tuz")]),
-                step("Serve", "Servis et", ["apple", "pumpkin-seeds"], tags: [Tag.sliced]),
+                step("Serve", "Servis et", ["apple", "pumpkin-seeds"], tags: [Tag.sliced])
             ]
         ),
         Recipe(
@@ -364,8 +370,9 @@ extension Recipe {
             main: Part("chickpeas", 60, 120), produce: Part("carrots", 100, 100), fat: Part("pumpkin-seeds", 10, 40),
             minutes: 6, tools: Tools.pan, pantry: Words("Salt, cumin, paprika", "tuz, kimyon, toz kırmızı biber"),
             steps: [
-                step("Toast the chickpeas", "Nohutu tavada çevir", ["chickpeas"], heat: .medium, minutes: 4, tags: [Words("cumin, paprika, salt", "kimyon, toz kırmızı biber, tuz")]),
-                step("Serve", "Servis et", ["carrots", "pumpkin-seeds"], tags: [Words("carrots cut into sticks", "havuç çubuk çubuk")]),
+                step("Toast the chickpeas", "Nohutu tavada çevir", ["chickpeas"], heat: .medium, minutes: 4,
+                     tags: [Words("cumin, paprika, salt", "kimyon, toz kırmızı biber, tuz")]),
+                step("Serve", "Servis et", ["carrots", "pumpkin-seeds"], tags: [Words("carrots cut into sticks", "havuç çubuk çubuk")])
             ]
         ),
         Recipe(
@@ -375,8 +382,8 @@ extension Recipe {
             minutes: 3, tools: Tools.blender, pantry: Words("Ice", "buz"),
             steps: [
                 step("Blend until smooth", "Pürüzsüz olana kadar karıştır", ["soy-protein", "oats", "banana", "peanut-butter"],
-                     tags: [Words("300 ml cold water", "300 ml soğuk su")]),
+                     tags: [Words("300 ml cold water", "300 ml soğuk su")])
             ]
-        ),
+        )
     ]
 }

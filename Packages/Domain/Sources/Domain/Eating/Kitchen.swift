@@ -75,7 +75,7 @@ struct Kitchen: Sendable {
         "almonds": .init(name: "Badem", measure: .pieces(grams: 1.2, one: "almond", many: "almonds", tr: "adet")),
         "walnuts": .init(name: "Ceviz içi", measure: .pieces(grams: 2, one: "half", many: "halves", tr: "yarım")),
         "peanut-butter": .init(name: "Fıstık ezmesi", measure: .spoon(grams: 16)),
-        "pumpkin-seeds": .init(name: "Kabak çekirdeği içi", measure: .spoon(grams: 9)),
+        "pumpkin-seeds": .init(name: "Kabak çekirdeği içi", measure: .spoon(grams: 9))
     ]
 }
 
@@ -96,7 +96,7 @@ extension Kitchen.Measure {
             return "\(Self.number(count, language)) \(tr ? trUnit : (count == 1 ? one : many))"
         case let .cup(density):
             let cups = Self.rounded(grams / density / (tr ? 200 : 240))
-            guard cups > 0 else { return nil }
+            guard cups >= 0.25 else { return nil }
             if tr { return "\(cups < 1 ? Self.part(cups, language) : Self.number(cups, language)) su bardağı" }
             return "\(Self.number(cups, language)) \(cups > 1 ? "cups" : "cup")"
         case let .spoon(each):
@@ -111,10 +111,10 @@ extension Kitchen.Measure {
             let count = max((grams / each).rounded(), 1)
             return "\(Int(count)) \(tr ? "avuç" : (count == 1 ? "handful" : "handfuls"))"
         case let .scoop(each):
-            let count = Self.rounded(grams / each)
-            guard count > 0 else { return nil }
-            if tr { return "\(count < 1 ? Self.part(count, language) : Self.number(count, language)) ölçek" }
-            return count == 0.5 ? "half a scoop" : "\(Self.number(count, language)) \(count > 1 ? "scoops" : "scoop")"
+            let scoops = Self.rounded(grams / each)
+            guard scoops >= 0.25 else { return nil }
+            if tr { return "\(scoops < 1 ? Self.part(scoops, language) : Self.number(scoops, language)) ölçek" }
+            return scoops == 0.5 ? "half a scoop" : "\(Self.number(scoops, language)) \(scoops > 1 ? "scoops" : "scoop")"
         }
     }
 
