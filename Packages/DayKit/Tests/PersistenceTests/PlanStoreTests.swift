@@ -79,7 +79,7 @@ struct PlanStoreTests {
             try container.mainContext.save()
         }
 
-        let schema = Schema(versionedSchema: SchemaV5.self)
+        let schema = Schema(versionedSchema: SchemaV6.self)
         let container = try ModelContainer(
             for: schema, migrationPlan: AppMigrationPlan.self, configurations: [ModelConfiguration(schema: schema, url: url)]
         )
@@ -109,7 +109,7 @@ struct PlanStoreTests {
             try context.save()
         }
 
-        let schema = Schema(versionedSchema: SchemaV5.self)
+        let schema = Schema(versionedSchema: SchemaV6.self)
         let container = try ModelContainer(
             for: schema, migrationPlan: AppMigrationPlan.self, configurations: [ModelConfiguration(schema: schema, url: url)]
         )
@@ -164,7 +164,7 @@ struct PlanStoreTests {
             try container.mainContext.save()
         }
 
-        let schema = Schema(versionedSchema: SchemaV5.self)
+        let schema = Schema(versionedSchema: SchemaV6.self)
         let container = try ModelContainer(
             for: schema, migrationPlan: AppMigrationPlan.self, configurations: [ModelConfiguration(schema: schema, url: url)]
         )
@@ -190,7 +190,7 @@ struct PlanStoreTests {
             try container.mainContext.save()
         }
 
-        let schema = Schema(versionedSchema: SchemaV5.self)
+        let schema = Schema(versionedSchema: SchemaV6.self)
         let container = try ModelContainer(
             for: schema, migrationPlan: AppMigrationPlan.self, configurations: [ModelConfiguration(schema: schema, url: url)]
         )
@@ -199,5 +199,29 @@ struct PlanStoreTests {
         #expect(profile.planVersion == 2 && profile.setGrowthRounds == 0)
         let squat = try #require(try container.mainContext.fetch(FetchDescriptor<Exercise>()).first)
         #expect(squat.workingWeightKg == 90 && squat.stalls.isEmpty)
+    }
+
+    /// The version with the adapting training plan.
+    @Test func aVersionFiveStoreOpens() throws {
+        let url = FileManager.default.temporaryDirectory.appending(path: "v5-\(UUID().uuidString).store")
+        defer { try? FileManager.default.removeItem(at: url) }
+
+        do {
+            let schema = Schema(versionedSchema: SchemaV5.self)
+            let container = try ModelContainer(for: schema, configurations: [ModelConfiguration(schema: schema, url: url)])
+            let profile = SchemaV5.Profile()
+            profile.swapsRaw = ["Upper|bench-press|machine-chest-press"]
+            container.mainContext.insert(profile)
+            try container.mainContext.save()
+        }
+
+        let schema = Schema(versionedSchema: SchemaV6.self)
+        let container = try ModelContainer(
+            for: schema, migrationPlan: AppMigrationPlan.self, configurations: [ModelConfiguration(schema: schema, url: url)]
+        )
+        let profile = try #require(try container.mainContext.fetch(FetchDescriptor<Profile>()).first)
+        #expect(profile.swapsRaw.count == 1)
+        #expect(profile.calorieAdjustment == 0 && profile.planStartedAt == nil)
+        #expect(try container.mainContext.fetchCount(FetchDescriptor<WeighIn>()) == 0)
     }
 }

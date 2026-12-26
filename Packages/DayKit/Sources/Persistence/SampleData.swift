@@ -68,6 +68,19 @@ public enum SampleData {
             }
         }
 
+        // `-planCheck`: five weeks of weigh-ins that fall slower than planned, with protein on target.
+        if ProcessInfo.processInfo.arguments.contains("-planCheck"), let profile = (try? context.fetch(FetchDescriptor<Profile>()))?.first {
+            profile.planStartedAt = cal.date(byAdding: .day, value: -35, to: today)
+            try? context.delete(model: WeighIn.self)
+            for offset in stride(from: 34, through: 0, by: -2) {
+                let date = cal.date(byAdding: .day, value: -offset, to: today)!.addingTimeInterval(7 * 3600)
+                context.insert(WeighIn(date: date, weightKg: 101.4 + Double(offset) * 0.03 + (offset % 4 == 0 ? 0.2 : -0.2)))
+                context.insert(MealLog(day: date, mealName: "Day", proteinG: profile.proteinTargetG, kcal: 2_200, asPlanned: true))
+                let next = date.addingTimeInterval(86_400)
+                if next < today { context.insert(MealLog(day: next, mealName: "Day", proteinG: profile.proteinTargetG, kcal: 2_200, asPlanned: true)) }
+            }
+        }
+
         // `-routineIcons`: one routine of every type, so a screenshot shows every icon.
         if ProcessInfo.processInfo.arguments.contains("-routineIcons") {
             let names = ["Push", "Pull", "Legs", "Upper", "Lower", "Core", "Cardio", "Mobility"]

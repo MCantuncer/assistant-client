@@ -82,6 +82,14 @@ enum LaunchOptions {
         false
         #endif
     }
+    /// `-progress` opens Progress from Today.
+    static var opensProgress: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.arguments.contains("-progress")
+        #else
+        false
+        #endif
+    }
     /// `-week` opens Today on Week (screenshots only; users always start on Day).
     static var startsOnWeek: Bool {
         #if DEBUG

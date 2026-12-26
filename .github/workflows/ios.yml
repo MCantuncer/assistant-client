@@ -87,6 +87,14 @@ jobs:
           xcrun simctl launch --terminate-running-process "$UDID" $BUNDLE -demo -tab today -week
           sleep 6
           xcrun simctl io "$UDID" screenshot "shots/week.png"
+          xcrun simctl uninstall "$UDID" $BUNDLE
+          xcrun simctl install "$UDID" "$APP"
+          xcrun simctl launch "$UDID" $BUNDLE -demo -planCheck -tab today -AppleLocale en_GB
+          sleep 6
+          xcrun simctl io "$UDID" screenshot shots/plan-check.png
+          xcrun simctl launch --terminate-running-process "$UDID" $BUNDLE -demo -tab today -progress -AppleLocale en_GB
+          sleep 6
+          xcrun simctl io "$UDID" screenshot shots/progress.png
           for STEP in start question; do
             xcrun simctl launch --terminate-running-process "$UDID" $BUNDLE -demo -tab train -workout $STEP
             sleep 6

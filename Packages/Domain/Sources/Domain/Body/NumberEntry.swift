@@ -9,7 +9,7 @@ public struct NumberEntry: Equatable, Sendable {
         public static let height: [Unit] = [.cm, .ft]
     }
 
-    static let poundsPerKg = 2.204_622_6
+    public static let poundsPerKg = 2.204_622_6
     static let cmPerInch = 2.54
 
     public private(set) var unit: Unit

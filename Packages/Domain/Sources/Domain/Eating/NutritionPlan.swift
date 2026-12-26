@@ -10,7 +10,7 @@ public struct NutritionPlan: Equatable, Sendable {
     public let stepGoal: Int
 
     public static func make(
-        body: BodyProfile, goal: TrainingGoal, pace: Pace, targetKcal: Double, movement: Movement, averageSteps: Int?
+        body: BodyProfile, goal: TrainingGoal, pace: Pace, targetKcal: Double, movement: Movement, averageSteps: Int?, extraSteps: Int = 0
     ) -> NutritionPlan {
         let protein = round5(proteinPerKg(goal: goal, pace: pace) * body.referenceWeightKg)
         let fat = round5(max(targetKcal * 0.25 / 9, 0.6 * body.referenceWeightKg))
@@ -19,7 +19,7 @@ public struct NutritionPlan: Equatable, Sendable {
         return NutritionPlan(
             proteinG: protein, fatG: fat, carbsG: carbs,
             waterRestDayMl: water, waterTrainingDayMl: water + 500,
-            stepGoal: stepGoal(goal: goal, average: averageSteps ?? movement.typicalSteps)
+            stepGoal: stepGoal(goal: goal, average: averageSteps ?? movement.typicalSteps) + extraSteps
         )
     }
 

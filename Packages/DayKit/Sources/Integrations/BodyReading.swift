@@ -73,3 +73,17 @@ extension HealthService {
         return SleepSchedule.typical(samples.filter { asleep.contains($0.value) }.map { DateInterval(start: $0.startDate, end: $0.endDate) })
     }
 }
+
+extension HealthService {
+    /// Body weights of the last weeks, for the weight trend.
+    public func weights(days: Int = 42) async -> [WeightPoint] {
+        guard isAvailable, requested else { return [] }
+        let start = Calendar.current.date(byAdding: .day, value: -days, to: .now) ?? .now
+        let descriptor = HKSampleQueryDescriptor(
+            predicates: [.quantitySample(type: HKQuantityType(.bodyMass), predicate: HKQuery.predicateForSamples(withStart: start, end: .now))],
+            sortDescriptors: [SortDescriptor(\.startDate)]
+        )
+        let samples = (try? await descriptor.result(for: store)) ?? []
+        return samples.map { WeightPoint(date: $0.startDate, kg: $0.quantity.doubleValue(for: .gramUnit(with: .kilo))) }
+    }
+}
