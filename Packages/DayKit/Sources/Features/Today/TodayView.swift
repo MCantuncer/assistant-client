@@ -400,6 +400,8 @@ struct StatStrip: View {
                 .labelStyle(.titleAndIcon)
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(Theme.ink2)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8) // "Antrenman" is wider than "Train"
                 HStack(alignment: .firstTextBaseline, spacing: 3) {
                     Text(value).font(.metric(17, weight: .semibold)).foregroundStyle(Theme.ink)
                     if !unit.isEmpty { Text(unit).font(.footnote).foregroundStyle(Theme.ink2) }
