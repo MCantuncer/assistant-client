@@ -104,6 +104,10 @@ public enum PlanKeeper {
             profile.checkedAt = now
             try PlanStore.refreshTargets(in: context)
         }
+        // Plans made when every meal carried the same share get the snack's smaller one.
+        let meals = try context.fetch(FetchDescriptor<PlannedMeal>(sortBy: [SortDescriptor(\.order)]))
+        let shares = MealIdeas.targets(for: meals.map(\.name), proteinG: profile.proteinTargetG, kcal: profile.calorieTarget)
+        if zip(meals, shares).contains(where: { $0.proteinG != $1.proteinG }) { try PlanStore.refreshTargets(in: context) }
         try context.save()
     }
 

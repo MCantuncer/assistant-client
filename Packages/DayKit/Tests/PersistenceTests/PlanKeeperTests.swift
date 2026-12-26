@@ -90,6 +90,17 @@ struct PlanKeeperTests {
         #expect(try profile().maintenanceUntil == nil)
     }
 
+    @Test func plansWithEvenMealsGetTheNewShares() throws {
+        let stored = FetchDescriptor<PlannedMeal>(sortBy: [SortDescriptor(\.order)])
+        let meals = try context.fetch(stored)
+        let target = try profile().proteinTargetG
+        for meal in meals { meal.proteinG = (target / Double(meals.count)).rounded() + 1 }
+        try PlanKeeper.settle(in: context)
+        let after = try context.fetch(stored).map(\.proteinG)
+        #expect(abs(after.reduce(0, +) - target) <= 1)
+        #expect(after == MealIdeas.targets(for: meals.map(\.name), proteinG: target, kcal: try profile().calorieTarget).map(\.proteinG))
+    }
+
     @Test func reachingTheGoalStartsTheNextOne() throws {
         try live(weekly: -0.5, endingAt: 95)
         let found = try #require(try proposal())

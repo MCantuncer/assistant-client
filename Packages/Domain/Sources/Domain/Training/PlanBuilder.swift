@@ -171,12 +171,11 @@ public enum PlanBuilder {
         let count = min(max(a.mealsPerDay ?? 3, 2), 5)
         let start = trainingMinutes(a)[0]
         let times = MealTimes.make(count: count, wake: a.wakeTime, sleep: a.sleepTime, training: start..<(start + a.sessionMinutes))
-        let protein = (nutrition.proteinG / Double(count)).rounded()
-        let kcal = (energy.targetKcal / Double(count) / 10).rounded() * 10
         let names = MealTimes.names(count: count)
-        let ideas = MealIdeas.make(for: names.map { .init(name: $0, proteinG: protein, kcal: kcal) }, pattern: a.eating ?? .everything, day: 0)
-        return zip(names, zip(times, ideas)).map { name, slot in
-            .init(name: name, detail: slot.1.title, time: slot.0, proteinG: protein, kcal: kcal)
+        let targets = MealIdeas.targets(for: names, proteinG: nutrition.proteinG, kcal: energy.targetKcal)
+        let ideas = MealIdeas.make(for: targets, pattern: a.eating ?? .everything, day: 0)
+        return zip(targets, zip(times, ideas)).map { target, slot in
+            .init(name: target.name, detail: slot.1.title, time: slot.0, proteinG: target.proteinG, kcal: target.kcal)
         }
     }
 }

@@ -1,26 +1,118 @@
 import Foundation
 
-/// One meal with portions that fit its protein and calorie share.
+/// One meal as a recipe: portions that fit its protein and calorie share, and how to cook it.
 public struct MealIdea: Equatable, Sendable {
     public struct Portion: Equatable, Sendable {
         public let food: Food
+        /// Grams as eaten, which is what the food values count.
         public let grams: Double
 
         /// "Chicken breast 150 g", "3 eggs".
         public var text: String {
-            if food.key == "eggs" {
-                let count = Int((grams / MealIdeas.eggGrams).rounded())
-                return count == 1 ? "1 egg" : "\(count) eggs"
-            }
+            if let eggs { return eggs == 1 ? "1 egg" : "\(eggs) eggs" }
             return "\(food.name) \(Int(grams)) g"
+        }
+
+        public func name(_ language: Language) -> String {
+            language == .tr ? Kitchen.byKey[food.key]?.name ?? food.name : food.name
+        }
+
+        /// Grams to weigh before cooking: raw meat and fish, dry grains.
+        public var buyGrams: Double {
+            let amount = grams * (Kitchen.byKey[food.key]?.buy ?? 1)
+            let step = amount < 50 ? 5.0 : 10
+            return max((amount / step).rounded() * step, step)
+        }
+
+        /// The number and its unit, apart: ("240", "g"), ("3", "").
+        public var amount: (number: String, unit: String) {
+            if let eggs { return ("\(eggs)", "") }
+            return ("\(Int(buyGrams))", "g")
+        }
+
+        /// "⅓ cup, dry", "1 medium", "raw". Nil when there is nothing useful to add.
+        public func measure(_ language: Language) -> String? {
+            let kitchen = Kitchen.byKey[food.key]
+            let parts = [kitchen?.measure?.text(buyGrams, language), kitchen?.note?(language)].compactMap(\.self)
+            return parts.isEmpty ? nil : parts.joined(separator: ", ")
+        }
+
+        /// The amount inside a step: "60 g rice", "3 eggs", "100 g lor peyniri".
+        public func inStep(_ language: Language, share: Double = 1) -> String {
+            let name = name(language).lowercased(with: language.locale)
+            if let eggs { return "\(max(Int((Double(eggs) * share).rounded()), 1)) \(language == .tr || eggs > 1 ? name : "egg")" }
+            let part = buyGrams * share
+            return "\(Int((part / 5).rounded() * 5)) g \(name)"
+        }
+
+        public var proteinG: Double { food.protein * grams / 100 }
+
+        private var eggs: Int? {
+            food.key == "eggs" ? Int((grams / MealIdeas.eggGrams).rounded()) : nil
         }
     }
 
-    public let title: String
+    /// One thing to do, short enough to read with a pan in the other hand.
+    public struct Step: Equatable, Sendable {
+        public let title: Words
+        /// The foods that go in at this step, with the share of each.
+        public let uses: [Use]
+        public let heat: Heat?
+        /// How long it takes, for the timer.
+        public let seconds: Int?
+        /// The time is for each side.
+        public let perSide: Bool
+        /// Short extras: "2 cm pieces", "salt, pepper".
+        public let tags: [Words]
+        /// The one sentence that prevents a mistake.
+        public let cue: Words?
+
+        public struct Use: Equatable, Sendable {
+            public let key: String
+            public let share: Double
+        }
+    }
+
+    public enum Heat: String, Sendable {
+        case low, mediumLow, medium, mediumHigh, veryHot, off, boiling, simmerCovered
+
+        public var words: Words {
+            switch self {
+            case .low: Words("Low heat", "Kısık ateş")
+            case .mediumLow: Words("Medium-low", "Orta-kısık ateş")
+            case .medium: Words("Medium heat", "Orta ateş")
+            case .mediumHigh: Words("Medium-high", "Orta-yüksek ateş")
+            case .veryHot: Words("Very hot pan", "Çok kızgın tava")
+            case .off: Words("Off the heat", "Ocaktan al")
+            case .boiling: Words("Boiling salted water", "Kaynar tuzlu su")
+            case .simmerCovered: Words("Low heat, lid on", "Kısık ateş, kapak kapalı")
+            }
+        }
+    }
+
+    /// Stays the same for a dish in every language and at every size.
+    public let key: String
+    public let titles: Words
     public let portions: [Portion]
+    public let minutes: Int
+    public let tools: Words
+    public let pantry: Words
+    public let steps: [Step]
+
+    /// The English title, which is also what a plan stores.
+    public var title: String { titles.en }
 
     public var proteinG: Double { total(\.protein) }
     public var kcal: Double { total(\.kcal) }
+    public var carbsG: Double { total(\.carbs) }
+    public var fatG: Double { total(\.fat) }
+
+    public func portion(_ key: String) -> Portion? { portions.first { $0.food.key == key } }
+
+    /// The amounts a step needs, in the order it names them.
+    public func amounts(in step: Step, _ language: Language) -> [String] {
+        step.uses.compactMap { use in portion(use.key)?.inStep(language, share: use.share) }
+    }
 
     private func total(_ value: KeyPath<Food, Double>) -> Double {
         portions.reduce(0) { $0 + $1.food[keyPath: value] * $1.grams / 100 }
@@ -43,17 +135,68 @@ public enum MealIdeas {
 
     public static let eggGrams = 50.0
 
-    /// The day's ideas, in the order of `targets`. `day` is any number that grows by one a day.
-    public static func make(for targets: [Target], pattern: EatingPattern, day: Int) -> [MealIdea] {
-        var used = Set<String>()
-        return targets.enumerated().map { index, target in
-            let options = Slot(mealName: target.name).recipes.filter { $0.fits(pattern) }
-            let start = (day + index) % options.count
-            let rotated = options[start...] + options[..<start]
-            let recipe = rotated.first { !used.contains($0.main) } ?? options[start]
-            used.insert(recipe.main)
-            return recipe.portioned(proteinG: target.proteinG, kcal: target.kcal)
+    /// The share of the day's protein and calories each meal carries: breakfast 25, lunch and
+    /// dinner 30 each and a snack 15 of every 100, scaled to the meals the day has.
+    public static func shares(for names: [String]) -> [Double] {
+        let weights = names.map { name -> Double in
+            switch Slot(mealName: name) {
+            case .breakfast: 25
+            case .snack: 15
+            case .lunch, .dinner: 30
+            }
         }
+        let total = weights.reduce(0, +)
+        return weights.map { $0 / total }
+    }
+
+    /// Protein and calories for each meal. The parts add up to the day's numbers.
+    public static func targets(for names: [String], proteinG: Double, kcal: Double) -> [Target] {
+        var targets = shares(for: names).enumerated().map { index, share in
+            Target(name: names[index], proteinG: (proteinG * share).rounded(), kcal: (kcal * share / 10).rounded() * 10)
+        }
+        if let last = targets.indices.last {
+            targets[last].proteinG += proteinG.rounded() - targets.reduce(0) { $0 + $1.proteinG }
+        }
+        return targets
+    }
+
+    /// The day's ideas, in the order of `targets`. `day` is any number that grows by one a day.
+    /// `swaps` moves a meal on to its next dish: meal name to the number of swaps.
+    public static func make(for targets: [Target], pattern: EatingPattern, day: Int, swaps: [String: Int] = [:]) -> [MealIdea] {
+        var used = Set<String>()
+        let plantEater = pattern == .vegetarian || pattern == .vegan
+        return targets.enumerated().map { index, target in
+            let slot = Slot(mealName: target.name)
+            var options = slot.recipes.filter { $0.fits(pattern) && (!$0.plant || plantEater) }
+            // Red meat is dinner on two days of the week, and never on the others.
+            let red = options.filter(\.isRedMeat)
+            if slot == .dinner, !red.isEmpty, red.count < options.count {
+                options = redMeatDays.contains(day % 7) ? red : options.filter { !$0.isRedMeat }
+            }
+            let sized = options.map { ($0, $0.portioned(proteinG: target.proteinG, kcal: target.kcal)) }
+            // A dish is served only when real food reaches the protein. When none can, the dish
+            // comes with a shake beside it, and says so.
+            let reaching = sized.filter { reaches($0.1, target) }
+            let turn = day + index + (swaps[target.name] ?? 0)
+            func rotated<T>(_ list: [T]) -> [T] {
+                guard !list.isEmpty else { return [] }
+                let start = turn % list.count
+                return Array(list[start...] + list[..<start])
+            }
+            let fresh: ((Recipe, MealIdea)) -> Bool = { !used.contains($0.0.main.key) }
+            let pool = rotated(reaching)
+            // No protein food twice in a day, even if that means a dish that needs the shake.
+            let pick = pool.first(where: fresh) ?? rotated(sized).first(where: fresh) ?? pool.first ?? rotated(sized)[0]
+            used.insert(pick.0.main.key)
+            guard !reaches(pick.1, target) else { return pick.1 }
+            return pick.0.portioned(proteinG: target.proteinG, kcal: target.kcal, shake: pattern.allows(.dairyOrEgg) ? "whey" : "soy-protein")
+        }
+    }
+
+    static let redMeatDays: Set<Int> = [1, 4]
+
+    static func reaches(_ idea: MealIdea, _ target: Target) -> Bool {
+        idea.proteinG >= target.proteinG * 0.9 && idea.kcal <= target.kcal * 1.15
     }
 }
 
@@ -82,125 +225,98 @@ enum Slot: CaseIterable {
     }
 }
 
-/// A protein food, carbohydrate, vegetable or fruit, and fat. Grams are worked out per meal.
+/// A dish: a protein food, sometimes a second one, a carbohydrate, a vegetable or fruit, and a fat.
+/// Every food of the dish is always on the plate; only the grams change with the meal.
 struct Recipe: Sendable {
-    let title: String
-    let main: String
-    /// The largest sensible portion of the protein food, in grams.
-    let mainMax: Double
-    /// Covers the protein the main food cannot reach.
-    var booster: String?
-    let carb: String
-    let produce: String
-    let fat: String
+    /// A food with the least and the most of it that still makes the dish, in grams as eaten.
+    struct Part: Sendable {
+        let key: String
+        let min: Double
+        let max: Double
 
-    var foodKeys: [String] { [main, carb, produce, fat] + (booster.map { [$0] } ?? []) }
+        init(_ key: String, _ min: Double, _ max: Double) {
+            self.key = key
+            self.min = min
+            self.max = max
+        }
+    }
+
+    let key: String
+    /// Made for people who eat no meat or fish; others get dishes with more protein.
+    var plant = false
+    let title: Words
+    let main: Part
+    /// A second protein food, named in the title.
+    var side: Part?
+    var carb: Part?
+    let produce: Part
+    let fat: Part
+    let minutes: Int
+    let tools: Words
+    let pantry: Words
+    let steps: [MealIdea.Step]
+
+    var isRedMeat: Bool { FoodTable.byKey(main.key)?.source == .redMeat }
+
+    var foodKeys: [String] { [main.key, side?.key, carb?.key, produce.key, fat.key].compactMap(\.self) }
 
     func fits(_ pattern: EatingPattern) -> Bool {
         foodKeys.compactMap(FoodTable.byKey).allSatisfy { pattern.allows($0.source) }
     }
 
-    func portioned(proteinG: Double, kcal: Double) -> MealIdea {
-        var grams = [produce: 100.0]
+    func portioned(proteinG: Double, kcal: Double, shake: String? = nil) -> MealIdea {
+        var grams = [produce.key: produce.min]
         func food(_ key: String) -> Food { FoodTable.byKey(key)! }
         /// What every other food in the meal already gives.
         func others(than key: String, _ value: KeyPath<Food, Double>) -> Double {
-            // The booster only tops up, so the main food is sized without it.
-            grams.reduce(0) { $1.key == key || (key == main && $1.key == booster) ? $0 : $0 + food($1.key)[keyPath: value] * $1.value / 100 }
+            grams.reduce(0) { $1.key == key ? $0 : $0 + food($1.key)[keyPath: value] * $1.value / 100 }
         }
-        func fill(_ key: String, _ value: KeyPath<Food, Double>, to target: Double, max limit: Double) {
-            let missing = target - others(than: key, value)
-            grams[key] = min(max(missing / food(key)[keyPath: value] * 100, 0), limit)
+        func fill(_ part: Part, _ value: KeyPath<Food, Double>, to target: Double) {
+            let missing = target - others(than: part.key, value)
+            grams[part.key] = Swift.min(Swift.max(missing / food(part.key)[keyPath: value] * 100, part.min), part.max)
         }
+        // The second protein food and the shake only top up, so they start at their least.
+        if let side { grams[side.key] = side.min }
+        let powder = shake.flatMap { foodKeys.contains($0) ? nil : Part($0, 0, 45) }
         // Each food changes what the others must cover, so settle in a few rounds.
         for _ in 0..<30 {
-            fill(main, \.protein, to: proteinG, max: mainMax)
-            if let booster { fill(booster, \.protein, to: proteinG, max: Self.boosterMax(booster)) }
-            fill(fat, \.fat, to: kcal * 0.28 / 9, max: Self.fatMax(food(fat)))
-            fill(carb, \.kcal, to: kcal, max: food(carb).kcal > 200 ? 200 : 600)
+            if let side { grams[side.key] = side.min }
+            if let powder { grams[powder.key] = 0 }
+            fill(main, \.protein, to: proteinG)
+            if let side { fill(side, \.protein, to: proteinG) }
+            if let powder { fill(powder, \.protein, to: proteinG) }
+            fill(fat, \.fat, to: kcal * 0.28 / 9)
+            if let carb { fill(carb, \.kcal, to: kcal) }
         }
         // A big meal can use up the carbohydrate portion; fat covers the rest.
-        if kcal > others(than: "", \.kcal) * 1.05 { fill(fat, \.kcal, to: kcal, max: Self.fatMax(food(fat))) }
+        if kcal > others(than: "", \.kcal) * 1.05 { fill(fat, \.kcal, to: kcal) }
 
-        let portions = [main, booster, carb, produce, fat].compactMap { key -> MealIdea.Portion? in
-            guard let key, let amount = grams[key] else { return nil }
+        let order = [main.key, side?.key, carb?.key, produce.key, fat.key, powder?.key].compactMap(\.self)
+        let portions = order.compactMap { key -> MealIdea.Portion? in
+            guard let amount = grams[key] else { return nil }
             let step = Self.step(food(key))
             let rounded = (amount / step).rounded() * step
             return rounded > 0 ? .init(food: food(key), grams: rounded) : nil
         }
-        return MealIdea(title: title, portions: portions)
+        let shaken = powder.flatMap { part in portions.contains { $0.food.key == part.key } ? part.key : nil }
+        return MealIdea(
+            key: key,
+            titles: shaken == nil ? title : Words("\(title.en), with a protein shake", "\(title.tr), yanında protein içeceği"),
+            portions: portions, minutes: minutes, tools: tools, pantry: pantry,
+            steps: steps + (shaken.map { [Self.shakeStep($0)] } ?? [])
+        )
     }
 
-    private static func fatMax(_ food: Food) -> Double {
-        switch food.fat {
-        case 90...: 25
-        case 40...: 50
-        default: 150
-        }
-    }
-
-    private static func boosterMax(_ key: String) -> Double {
-        key == "whey" || key == "soy-protein" ? 60 : 300
+    private static func shakeStep(_ key: String) -> MealIdea.Step {
+        .init(title: Words("Shake the protein", "Protein içeceğini hazırla"), uses: [.init(key: key, share: 1)], heat: nil, seconds: nil, perSide: false,
+              tags: [Words("300 ml cold water", "300 ml soğuk su")], cue: nil)
     }
 
     private static func step(_ food: Food) -> Double {
-        if food.key == "eggs" { return MealIdeas.eggGrams }
-        return food.kcal > 300 || food.key == "whey" ? 5 : 10
+        switch food.key {
+        case "eggs": MealIdeas.eggGrams
+        case "bread": 30
+        default: food.kcal > 300 || food.key == "whey" ? 5 : 10
+        }
     }
-
-    static let breakfasts: [Recipe] = [
-        .init(title: "Eggs, toast and avocado", main: "eggs", mainMax: 150, booster: "cottage-cheese",
-              carb: "bread", produce: "tomatoes", fat: "avocado"),
-        .init(title: "Yogurt, oats and blueberries", main: "greek-yogurt", mainMax: 300, booster: "whey",
-              carb: "oats", produce: "blueberries", fat: "almonds"),
-        .init(title: "Cottage cheese on toast", main: "cottage-cheese", mainMax: 300, booster: "whey",
-              carb: "bread", produce: "cucumber", fat: "walnuts"),
-        .init(title: "Tofu scramble on toast", main: "tofu", mainMax: 250, booster: "soy-protein",
-              carb: "bread", produce: "spinach", fat: "avocado"),
-        .init(title: "Protein oats with banana", main: "soy-protein", mainMax: 60, carb: "oats", produce: "banana", fat: "peanut-butter"),
-    ]
-
-    static let lunches: [Recipe] = [
-        .init(title: "Chicken, rice and broccoli", main: "chicken", mainMax: 300,
-              carb: "white-rice", produce: "broccoli", fat: "olive-oil"),
-        .init(title: "Tuna, pasta and tomatoes", main: "tuna", mainMax: 300, carb: "pasta", produce: "tomatoes", fat: "olive-oil"),
-        .init(title: "Turkey, bulgur and peppers", main: "turkey", mainMax: 300, carb: "bulgur", produce: "peppers", fat: "olive-oil"),
-        .init(title: "Lentils, bulgur and yogurt", main: "lentils", mainMax: 150, booster: "greek-yogurt",
-              carb: "bulgur", produce: "tomatoes", fat: "olive-oil"),
-        .init(title: "Chickpea and cottage cheese bowl", main: "chickpeas", mainMax: 120, booster: "cottage-cheese",
-              carb: "quinoa", produce: "cucumber", fat: "olive-oil"),
-        .init(title: "Tempeh, rice and broccoli", main: "tempeh", mainMax: 200, booster: "soy-protein",
-              carb: "brown-rice", produce: "broccoli", fat: "olive-oil"),
-        .init(title: "Lentil and quinoa bowl", main: "lentils", mainMax: 150, booster: "soy-protein",
-              carb: "quinoa", produce: "carrots", fat: "olive-oil"),
-    ]
-
-    // Red meat is two dinners in seven.
-    static let dinners: [Recipe] = [
-        .init(title: "Salmon, potatoes, asparagus", main: "salmon", mainMax: 250,
-              carb: "potatoes", produce: "asparagus", fat: "olive-oil"),
-        .init(title: "Beef, potatoes, green beans", main: "beef", mainMax: 250,
-              carb: "potatoes", produce: "green-beans", fat: "olive-oil"),
-        .init(title: "White fish, rice and spinach", main: "cod", mainMax: 300, carb: "white-rice", produce: "spinach", fat: "olive-oil"),
-        .init(title: "Tofu, rice and peppers", main: "tofu", mainMax: 300, booster: "soy-protein",
-              carb: "brown-rice", produce: "peppers", fat: "olive-oil"),
-        .init(title: "Beef pasta with tomatoes", main: "ground-beef", mainMax: 250, carb: "pasta", produce: "tomatoes", fat: "olive-oil"),
-        .init(title: "Shrimp, quinoa and peppers", main: "shrimp", mainMax: 300, carb: "quinoa", produce: "peppers", fat: "avocado"),
-        .init(title: "Black beans and sweet potato", main: "black-beans", mainMax: 150, booster: "soy-protein",
-              carb: "sweet-potato", produce: "spinach", fat: "avocado"),
-    ]
-
-    static let snacks: [Recipe] = [
-        .init(title: "Yogurt, strawberries and nuts", main: "greek-yogurt", mainMax: 300, booster: "whey",
-              carb: "oats", produce: "strawberries", fat: "walnuts"),
-        .init(title: "Protein shake, banana and nuts", main: "whey", mainMax: 60, carb: "oats", produce: "banana", fat: "almonds"),
-        .init(title: "Cottage cheese, apple and nuts", main: "cottage-cheese", mainMax: 300, booster: "whey",
-              carb: "bread", produce: "apple", fat: "walnuts"),
-        .init(title: "Edamame, toast and apple", main: "edamame", mainMax: 200, booster: "soy-protein",
-              carb: "bread", produce: "apple", fat: "pumpkin-seeds"),
-        .init(title: "Chickpeas, toast and peppers", main: "chickpeas", mainMax: 120, booster: "soy-protein",
-              carb: "bread", produce: "peppers", fat: "pumpkin-seeds"),
-        .init(title: "Soy shake, banana and peanut butter", main: "soy-protein", mainMax: 60,
-              carb: "oats", produce: "banana", fat: "peanut-butter"),
-    ]
 }

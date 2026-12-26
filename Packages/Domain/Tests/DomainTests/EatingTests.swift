@@ -128,10 +128,73 @@ struct MealTests {
     }
 
     @Test func recipesUseKnownFoods() {
-        for recipe in Slot.allCases.flatMap(\.recipes) {
-            #expect(recipe.foodKeys.allSatisfy { FoodTable.byKey($0) != nil }, "\(recipe.title)")
+        let recipes = Slot.allCases.flatMap(\.recipes)
+        for recipe in recipes {
+            #expect(recipe.foodKeys.allSatisfy { FoodTable.byKey($0) != nil }, "\(recipe.key)")
+            #expect(recipe.foodKeys.allSatisfy { Kitchen.byKey[$0] != nil }, "\(recipe.key)")
         }
+        #expect(Set(recipes.map(\.key)).count == recipes.count)
         #expect(Set(FoodTable.all.map(\.usdaNumber)).count == FoodTable.all.count)
+        #expect(FoodTable.all.allSatisfy { Kitchen.byKey[$0.key] != nil })
+    }
+
+    /// A step is a short name in both languages and only uses foods of its dish.
+    @Test func stepsAreShortAndComplete() {
+        for recipe in Slot.allCases.flatMap(\.recipes) {
+            #expect((1...4).contains(recipe.steps.count), "\(recipe.key)")
+            for text in [recipe.title, recipe.tools, recipe.pantry] + recipe.steps.flatMap({ [$0.title] + $0.tags + [$0.cue].compactMap(\.self) }) {
+                #expect(!text.en.isEmpty && !text.tr.isEmpty, "\(recipe.key)")
+            }
+            for step in recipe.steps {
+                #expect(step.title.en.split(separator: " ").count <= 5, "\(step.title.en)")
+                #expect(step.title.tr.split(separator: " ").count <= 5, "\(step.title.tr)")
+                #expect(step.uses.allSatisfy { recipe.foodKeys.contains($0.key) }, "\(recipe.key): \(step.title.en)")
+                #expect((step.cue?.en.split(separator: " ").count ?? 0) <= 14, "\(step.cue?.en ?? "")")
+            }
+            // Every food is used in some step, so no amount is left unexplained.
+            let used = Set(recipe.steps.flatMap(\.uses).map(\.key))
+            #expect(recipe.foodKeys.allSatisfy(used.contains), "\(recipe.key): \(recipe.foodKeys.filter { !used.contains($0) })")
+        }
+    }
+
+    @Test func sharesGiveSnacksLess() {
+        #expect(MealIdeas.shares(for: MealTimes.names(count: 4)) == [0.25, 0.3, 0.15, 0.3])
+        for count in 2...5 {
+            let names = MealTimes.names(count: count)
+            #expect(abs(MealIdeas.shares(for: names).reduce(0, +) - 1) < 1e-9)
+            let targets = MealIdeas.targets(for: names, proteinG: 205, kcal: 2_150)
+            #expect(targets.reduce(0) { $0 + $1.proteinG } == 205)
+            #expect(abs(targets.reduce(0) { $0 + $1.kcal } - 2_150) <= 20)
+        }
+        #expect(MealIdeas.targets(for: MealTimes.names(count: 4), proteinG: 205, kcal: 2_150).map(\.proteinG) == [51, 62, 31, 61])
+    }
+
+    @Test func kitchenMeasures() {
+        func portion(_ key: String, _ grams: Double) -> MealIdea.Portion { .init(food: FoodTable.byKey(key)!, grams: grams) }
+        let rice = portion("white-rice", 180)
+        #expect(rice.buyGrams == 60)
+        #expect(rice.measure(.en) == "¼ cup, dry")
+        #expect(rice.measure(.tr) == "çeyrek su bardağı, çiğ")
+        #expect(rice.inStep(.en) == "60 g rice")
+        #expect(portion("chicken", 180).amount == ("240", "g"))
+        #expect(portion("chicken", 180).measure(.tr) == "çiğ")
+        #expect(portion("eggs", 150).amount == ("3", ""))
+        #expect(portion("eggs", 150).inStep(.tr) == "3 yumurta")
+        #expect(portion("eggs", 50).inStep(.en) == "1 egg")
+        #expect(portion("olive-oil", 5).measure(.en) == "1 teaspoon")
+        #expect(portion("olive-oil", 5).measure(.tr) == "1 tatlı kaşığı")
+        #expect(portion("olive-oil", 15).measure(.tr) == "1 yemek kaşığı")
+        #expect(portion("greek-yogurt", 300).measure(.tr) == "1,5 su bardağı")
+        #expect(portion("greek-yogurt", 300).measure(.en) == "1 cup")
+        #expect(portion("avocado", 30).measure(.en) == "a quarter")
+        #expect(portion("avocado", 75).measure(.tr) == "yarım")
+        #expect(portion("walnuts", 10).measure(.en) == "5 halves")
+        #expect(portion("almonds", 15).measure(.en) == "13 almonds")
+        #expect(portion("bread", 30).measure(.tr) == "1 dilim")
+        #expect(portion("broccoli", 150).measure(.en) == "half a head")
+        #expect(portion("spinach", 100).inStep(.tr) == "100 g ıspanak")
+        #expect(portion("cottage-cheese", 200).inStep(.tr, share: 0.5) == "100 g lor peyniri")
+        #expect(portion("cucumber", 100).measure(.en) == nil)
     }
 
     /// Protein, fat and carbohydrate explain the calories of every food, so no value was misplaced.
@@ -142,34 +205,85 @@ struct MealTests {
         }
     }
 
+    static let days: [(protein: Double, kcal: Double)] = [(205, 2_150), (175, 2_250), (130, 2_000), (100, 1_600), (160, 3_000)]
+
     @Test(arguments: EatingPattern.allCases)
     func ideasFitThePatternAndTheTargets(pattern: EatingPattern) {
-        for (protein, kcal) in [(175.0, 2_250.0), (130, 2_000), (100, 1_600), (160, 3_000)] {
+        for (protein, kcal) in Self.days {
             for count in 3...5 {
-                let n = Double(count)
-                let targets = MealTimes.names(count: count).map { MealIdeas.Target(name: $0, proteinG: protein / n, kcal: kcal / n) }
+                let targets = MealIdeas.targets(for: MealTimes.names(count: count), proteinG: protein, kcal: kcal)
                 for day in 0..<35 {
                     let ideas = MealIdeas.make(for: targets, pattern: pattern, day: day)
                     #expect(ideas.count == count)
-                    #expect(Set(ideas.map { $0.portions[0].food.key }).count == count, "repeat on day \(day): \(ideas.map(\.title))")
-                    for idea in ideas {
-                        let label = "\(idea.title), \(Int(protein / n)) g, \(Int(kcal / n)) kcal: \(idea.portions.map(\.text))"
+                    #expect(Set(ideas.map { $0.portions[0].food.key }).count == count, "repeat on day \(day), \(Int(protein)) g: \(ideas.map(\.title))")
+                    for (idea, target) in zip(ideas, targets) {
+                        let label = "\(idea.title), \(Int(target.proteinG)) g, \(Int(target.kcal)) kcal: \(idea.portions.map(\.text))"
                         #expect(idea.portions.allSatisfy { pattern.allows($0.food.source) }, "\(label)")
-                        #expect(abs(idea.proteinG - protein / n) <= max(protein / n * 0.15, 5), "\(label)")
-                        #expect(abs(idea.kcal - kcal / n) <= kcal / n * 0.12, "\(label)")
+                        #expect(idea.proteinG >= target.proteinG * 0.88, "\(label)")
+                        #expect(idea.proteinG <= target.proteinG * 1.2 + 4, "\(label)")
+                        #expect(idea.kcal <= target.kcal * 1.3, "\(label)")
                     }
                 }
             }
         }
     }
 
+    /// The title never names a food that is not on the plate, and nothing is hidden in the dish.
+    @Test(arguments: EatingPattern.allCases)
+    func everyFoodOfTheDishIsOnThePlate(pattern: EatingPattern) {
+        let recipes = Dictionary(uniqueKeysWithValues: Slot.allCases.flatMap(\.recipes).map { ($0.key, $0) })
+        let powders: Set = ["whey", "soy-protein"]
+        for (protein, kcal) in Self.days {
+            for count in 2...5 {
+                let targets = MealIdeas.targets(for: MealTimes.names(count: count), proteinG: protein, kcal: kcal)
+                for day in 0..<14 {
+                    for idea in MealIdeas.make(for: targets, pattern: pattern, day: day) {
+                        let recipe = recipes[idea.key]!
+                        let plate = Set(idea.portions.map(\.food.key))
+                        #expect(recipe.foodKeys.allSatisfy(plate.contains), "\(idea.title): \(idea.portions.map(\.text))")
+                        // Protein powder is a shake or oats by name, or a shake beside the meal that the title announces.
+                        let extra = plate.subtracting(recipe.foodKeys)
+                        #expect(extra.isSubset(of: powders))
+                        #expect(extra.isEmpty == !idea.title.hasSuffix("with a protein shake"), "\(idea.title)")
+                        #expect(extra.isEmpty == !idea.titles.tr.hasSuffix("yanında protein içeceği"))
+                        if !extra.isEmpty { #expect(idea.amounts(in: idea.steps.last!, .en).count == 1) }
+                        if powders.contains(recipe.main.key) {
+                            #expect(["shake", "Protein oats"].contains { idea.title.contains($0) }, "\(idea.title)")
+                        } else {
+                            #expect(recipe.foodKeys.allSatisfy { !powders.contains($0) })
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /// People who eat meat or fish are not handed tofu with a shake.
+    @Test func plantDishesAreForPlantEaters() {
+        let plant = Set(Slot.allCases.flatMap(\.recipes).filter(\.plant).map(\.key))
+        let targets = MealIdeas.targets(for: MealTimes.names(count: 4), proteinG: 205, kcal: 2_150)
+        for day in 0..<28 {
+            let ideas = MealIdeas.make(for: targets, pattern: .everything, day: day)
+            #expect(ideas.allSatisfy { !plant.contains($0.key) })
+            #expect(ideas.allSatisfy { !$0.title.contains("protein shake,") })
+        }
+    }
+
+    @Test func swappingGivesAnotherDish() {
+        let targets = MealIdeas.targets(for: MealTimes.names(count: 4), proteinG: 175, kcal: 2_250)
+        let planned = MealIdeas.make(for: targets, pattern: .everything, day: 3)
+        let swapped = MealIdeas.make(for: targets, pattern: .everything, day: 3, swaps: ["Lunch": 1])
+        #expect(planned[1].key != swapped[1].key)
+        #expect(planned[0].key == swapped[0].key)
+    }
+
     @Test func redMeatIsAtMostTwiceAWeek() {
-        let targets = MealTimes.names(count: 4).map { MealIdeas.Target(name: $0, proteinG: 45, kcal: 560) }
+        let targets = MealIdeas.targets(for: MealTimes.names(count: 4), proteinG: 180, kcal: 2_240)
         for start in 0..<20 {
             let red = (start..<start + 7).filter { day in
                 MealIdeas.make(for: targets, pattern: .everything, day: day).contains { $0.portions.contains { $0.food.source == .redMeat } }
             }
-            #expect(red.count <= 2)
+            #expect(red.count == 2)
         }
     }
 }

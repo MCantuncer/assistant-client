@@ -78,7 +78,7 @@ struct PlanBuilderTests {
         #expect(plan.nutrition.proteinG == 175)
         #expect(plan.nutrition.stepGoal == 7_000)
         #expect(plan.goals[0].title.hasPrefix("Reach"))
-        #expect(plan.meals.map(\.proteinG) == [44, 44, 44, 44])
+        #expect(plan.meals.map(\.proteinG) == [44, 53, 26, 52])
         #expect(plan.splitName == "Upper / Lower")
         #expect(plan.routines.map(\.weekdays) == [[2, 5], [3, 6]])
     }
