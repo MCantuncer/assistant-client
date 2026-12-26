@@ -3,27 +3,11 @@ import Foundation
 public enum TrainingGoal: String, Codable, CaseIterable, Identifiable, Sendable {
     case buildMuscle, getStronger, loseFat, stayFit
     public var id: String { rawValue }
-    public var title: String {
-        switch self {
-        case .buildMuscle: "Build Muscle"
-        case .getStronger: "Get Stronger"
-        case .loseFat: "Lose Fat"
-        case .stayFit: "Stay Fit and Healthy"
-        }
-    }
 }
 
 public enum Equipment: String, Codable, CaseIterable, Identifiable, Sendable {
     case gym, dumbbells, pullUpBar, bodyweight
     public var id: String { rawValue }
-    public var title: String {
-        switch self {
-        case .gym: "Full Gym"
-        case .dumbbells: "Dumbbells and a Bench"
-        case .pullUpBar: "Pull-Up Bar"
-        case .bodyweight: "No Equipment"
-        }
-    }
 }
 
 /// The kind of movement; exercises of one pattern can replace each other.

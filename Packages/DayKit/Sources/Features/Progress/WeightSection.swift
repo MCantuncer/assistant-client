@@ -23,7 +23,7 @@ struct WeightSection: View {
         let averages = recent.compactMap { w in
             WeightTrend(points, now: w.date.addingTimeInterval(1)).current.map { Average(date: w.date, kg: $0) }
         }
-        SectionHeader("Weight")
+        SectionHeader(String(localized: "Weight"))
         Card {
             HStack(alignment: .firstTextBaseline) {
                 if let current = WeightTrend(points, now: .now).current {
@@ -68,7 +68,7 @@ struct WeighInSheet: View {
     @Environment(\.modelContext) private var context
 
     var body: some View {
-        NumberPadSheet(title: "Weight", value: last, units: NumberEntry.Unit.weight, range: 30...300) { weight in
+        NumberPadSheet(title: String(localized: "Weight"), value: last, units: NumberEntry.Unit.weight, range: 30...300) { weight in
             try? PlanKeeper.log(weight, in: context)
         }
     }

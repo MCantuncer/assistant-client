@@ -60,11 +60,11 @@ struct OnboardingFlow: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(closes ? "Close" : "Back")
+                .accessibilityLabel(closes ? String(localized: "Close") : String(localized: "Back"))
             }
             if let chapter = step.chapter {
                 ChapterBar(chapter: chapter, progress: chapterProgress)
-                Text(chapter.title.uppercased())
+                Text(chapter.title.localizedUppercase)
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(Theme.ink2)
             } else {
@@ -137,13 +137,13 @@ struct OnboardingFlow: View {
     }
 
     private var primaryTitle: String {
-        if editing { return "Done" }
+        if editing { return String(localized: "Done") }
         return switch step {
-        case .welcome: "Let's Begin"
-        case .connections: "Write My Plan"
-        case .plan: "Start My Plan"
-        case .answers: "See My Plan"
-        default: "Next"
+        case .welcome: String(localized: "Let's Begin")
+        case .connections: String(localized: "Write My Plan")
+        case .plan: String(localized: "Start My Plan")
+        case .answers: String(localized: "See My Plan")
+        default: String(localized: "Next")
         }
     }
 
@@ -241,8 +241,8 @@ private struct ChapterBar: View {
 }
 
 struct QuestionTitle: View {
-    let title: String
-    let helper: String
+    let title: LocalizedStringKey
+    let helper: LocalizedStringKey
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s2) {
@@ -259,15 +259,15 @@ struct WelcomePage: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s4) {
-            Text(isUpdate ? "A Better Plan for You" : "Let's Get to Know You").font(.largeTitle.bold()).foregroundStyle(Theme.ink)
+            Text(isUpdate ? String(localized: "A Better Plan for You") : String(localized: "Let's Get to Know You"))
+                .font(.largeTitle.bold()).foregroundStyle(Theme.ink)
             Text(
-                """
-                A few questions about you, your goal, training, eating and your day. Then you get a plan with the reason \
-                behind every number: calories, protein, training days and meals.
-                """
+                "A few questions about you, your goal, training, eating and your day. Then you get a plan with the reason behind every number: calories, protein, training days and meals."
             )
             .font(.body).foregroundStyle(Theme.ink2)
-            Text(isUpdate ? "Your history and working weights stay as they are." : "Everything can be changed later, and nothing leaves your phone.")
+            Text(isUpdate
+                ? String(localized: "Your history and working weights stay as they are.")
+                : String(localized: "Everything can be changed later, and nothing leaves your phone."))
                 .font(.subheadline).foregroundStyle(Theme.ink3)
         }
     }

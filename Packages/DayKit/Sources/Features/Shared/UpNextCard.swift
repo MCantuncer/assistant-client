@@ -1,7 +1,7 @@
 import DesignSystem
 import SwiftUI
 
-/// The card for what is next: signal dot and overline, a title and one line,
+/// The card for what is next (every text comes in already in the app's language): signal dot and overline, a title and one line,
 /// one filled action and at most one gray action.
 struct UpNextCard<Trailing: View>: View {
     let overline: String
@@ -17,7 +17,7 @@ struct UpNextCard<Trailing: View>: View {
         Card {
             HStack(spacing: 6) {
                 SignalDot()
-                Text(overline.uppercased()).font(.footnote.weight(.semibold)).foregroundStyle(Theme.ink2)
+                Text(overline.localizedUppercase).font(.footnote.weight(.semibold)).foregroundStyle(Theme.ink2)
                 Spacer()
                 trailing
             }

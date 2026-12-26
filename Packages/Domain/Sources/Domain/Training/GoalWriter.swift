@@ -1,47 +1,79 @@
 import Foundation
 
 /// The three goals for 12 weeks: an outcome, a training goal and a daily habit.
-enum GoalWriter {
+/// Titles and details are stored in English; titles with numbers come from `formats`.
+public enum GoalWriter {
     static let weeks = 12
+
+    /// Every format a goal title or detail can come from, the more specific ones first.
+    public static let formats = [
+        "Hit %@ g Protein",
+        "Reach %@",
+        "About %@ a week.",
+        "Gain %@ to %@",
+        "Add %@ to Your Main Lifts",
+        "Add %@ to %@",
+        "On the %@ days you chose.",
+        "Walk %@ Steps"
+    ]
+
+    /// Goal text without parts that change.
+    public static let fixedTexts = [
+        "On 6 of 7 days.", "Complete 85% of Your Sessions", "A missed day is part of the plan.", "Keep Your Strength",
+        "Every main lift at its week 3 weight or more.", "Slowly, so most of it is muscle.", "From your working weights in week 3.",
+        "Add Reps to Your Main Moves", "From where you are in week 3.", "Train for 12 Weeks", "On 5 of 7 days."
+    ]
+
+    /// Joins lift names in a title. The app splits on it to show the names in its language.
+    public static let liftSeparator = " and "
 
     static func goals(
         _ a: InterviewAnswers, body: BodyProfile, energy: EnergyPlan, nutrition: NutritionPlan, routines: [GeneratedPlan.RoutinePlan],
         weights: WeightText = WeightText()
     ) -> [GeneratedPlan.GoalPlan] {
         let gain = liftGain(a.trainingLevel)
-        let protein = GeneratedPlan.GoalPlan(title: "Hit \(Int(nutrition.proteinG)) g Protein", detail: "On 6 of 7 days.")
-        let attendance = GeneratedPlan.GoalPlan(title: "Complete 85% of Your Sessions", detail: "A missed day is part of the plan.")
+        let protein = goal(Phrase("Hit %@ g Protein", "\(Int(nutrition.proteinG))"), "On 6 of 7 days.")
+        let attendance = goal("Complete 85% of Your Sessions", "A missed day is part of the plan.")
 
         switch a.goal ?? .stayFit {
         case .loseFat where energy.weeklyChangeKg < 0:
             return [
-                .init(title: "Reach \(weights.whole(energy.weight(after: weeks, from: body.weightKg)))",
-                      detail: "About \(weights.weekly(energy.weeklyChangeKg)) a week."),
-                .init(title: "Keep Your Strength", detail: "Every main lift at its week 3 weight or more."),
-                protein,
+                goal(Phrase("Reach %@", weights.whole(energy.weight(after: weeks, from: body.weightKg))),
+                     Phrase("About %@ a week.", weights.weekly(energy.weeklyChangeKg))),
+                goal("Keep Your Strength", "Every main lift at its week 3 weight or more."),
+                protein
             ]
         case .buildMuscle:
+            let range = weights.rangeParts(energy.weeklyChangeKg * Double(weeks))
             return [
-                .init(title: "Gain \(weights.range(energy.weeklyChangeKg * Double(weeks)))", detail: "Slowly, so most of it is muscle."),
-                .init(title: "Add \(gain) to Your Main Lifts", detail: "From your working weights in week 3."),
-                protein,
+                goal(Phrase("Gain %@ to %@", range.low, range.high), "Slowly, so most of it is muscle."),
+                goal(Phrase("Add %@ to Your Main Lifts", gain), "From your working weights in week 3."),
+                protein
             ]
         case .getStronger:
             let lifts = mainLifts(routines)
             return [
-                .init(title: lifts.isEmpty ? "Add Reps to Your Main Moves" : "Add \(gain) to \(lifts.joined(separator: " and "))",
-                      detail: "From where you are in week 3."),
+                goal(lifts.isEmpty ? Phrase("Add Reps to Your Main Moves") : Phrase("Add %@ to %@", gain, lifts.joined(separator: liftSeparator)),
+                     "From where you are in week 3."),
                 attendance,
-                protein,
+                protein
             ]
         case .loseFat, .stayFit:
             return [
-                .init(title: "Train for 12 Weeks", detail: "On the \(a.trainingDays.count) days you chose."),
+                goal("Train for 12 Weeks", Phrase("On the %@ days you chose.", "\(a.trainingDays.count)")),
                 attendance,
-                .init(title: "Walk \(nutrition.stepGoal.formatted()) Steps", detail: "On 5 of 7 days."),
+                goal(Phrase("Walk %@ Steps", nutrition.stepGoal.formatted()), "On 5 of 7 days.")
             ]
         }
     }
+
+    private static func goal(_ title: Phrase, _ detail: Phrase) -> GeneratedPlan.GoalPlan {
+        GeneratedPlan.GoalPlan(title: title.english, detail: detail.english)
+    }
+
+    private static func goal(_ title: Phrase, _ detail: String) -> GeneratedPlan.GoalPlan { goal(title, Phrase(detail)) }
+    private static func goal(_ title: String, _ detail: Phrase) -> GeneratedPlan.GoalPlan { goal(Phrase(title), detail) }
+    private static func goal(_ title: String, _ detail: String) -> GeneratedPlan.GoalPlan { goal(Phrase(title), Phrase(detail)) }
 
     /// Newer lifters gain faster.
     private static func liftGain(_ level: Experience) -> String {

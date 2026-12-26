@@ -18,11 +18,11 @@ nonisolated enum OnboardingStep: String, Codable, CaseIterable {
 
         var title: String {
             switch self {
-            case .you: "You"
-            case .goal: "Goal"
-            case .train: "Train"
-            case .eat: "Eat"
-            case .day: "Day"
+            case .you: String(localized: "You", comment: "Onboarding chapter")
+            case .goal: String(localized: "Goal", comment: "Onboarding chapter")
+            case .train: String(localized: "Train")
+            case .eat: String(localized: "Eat")
+            case .day: String(localized: "Day", comment: "Onboarding chapter")
             }
         }
     }

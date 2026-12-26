@@ -23,7 +23,7 @@ struct BodyQuestion: View {
         QuestionTitle(title: "Let's Start With You", helper: "Your body numbers set calories, protein and water.")
 
         if health.isAvailable, draft.fromHealth.isEmpty {
-            Button(reading ? "Reading…" : "Fill From Apple Health", action: fill)
+            Button(reading ? String(localized: "Reading…") : String(localized: "Fill From Apple Health"), action: fill)
                 .buttonStyle(.gray)
                 .disabled(reading)
         }
@@ -35,18 +35,19 @@ struct BodyQuestion: View {
                     Button(sex.title) { set(.sex) { $0.sex = sex } }
                 }
             } label: {
-                row("Sex", value: answers.sex?.title, field: .sex)
+                row(String(localized: "Sex"), value: answers.sex?.title, field: .sex)
             }
             .buttonStyle(.plain)
             RowDivider()
-            button(.birthYear) { row("Birth Year", value: answers.birthYear.map { String($0) }, field: .birthYear) }
+            button(.birthYear) { row(String(localized: "Birth Year"), value: answers.birthYear.map { String($0) }, field: .birthYear) }
             RowDivider()
-            button(.height) { row("Height", value: answers.heightCm.map(Measure.height), field: .height) }
+            button(.height) { row(String(localized: "Height"), value: answers.heightCm.map(Measure.height), field: .height) }
             RowDivider()
-            button(.weight) { row("Weight", value: answers.weightKg.map(Measure.weight), field: .weight) }
+            button(.weight) { row(String(localized: "Weight"), value: answers.weightKg.map(Measure.weight), field: .weight) }
             RowDivider()
             button(.movement) {
-                row("Daily Movement", value: answers.averageSteps.map { "\($0.formatted()) steps" } ?? answers.movement?.title, field: .movement)
+                let steps = answers.averageSteps.map { String(localized: "\($0.formatted()) steps") }
+                row(String(localized: "Daily Movement"), value: steps ?? answers.movement?.title, field: .movement)
             }
         }
         .sheet(item: $sheet) { sheetContent($0) }
@@ -71,7 +72,7 @@ struct BodyQuestion: View {
             Text(title).font(.body).foregroundStyle(Theme.ink)
             if draft.fromHealth.contains(field) { Text("from Health").font(.caption).foregroundStyle(Theme.ink2) }
             Spacer()
-            Text(value ?? "Add").font(.body.weight(.semibold)).foregroundStyle(value == nil ? Theme.ink2 : Theme.ink)
+            Text(value ?? String(localized: "Add")).font(.body.weight(.semibold)).foregroundStyle(value == nil ? Theme.ink2 : Theme.ink)
         }
         .padding(.horizontal, Space.s4)
         .frame(minHeight: Space.row)
@@ -87,11 +88,11 @@ struct BodyQuestion: View {
         case .birthYear:
             BirthYearSheet(year: answers.birthYear) { year in set(.birthYear) { $0.birthYear = year } }
         case .height:
-            NumberPadSheet(title: "Height", value: answers.heightCm, units: NumberEntry.Unit.height, range: 120...230) { value in
+            NumberPadSheet(title: String(localized: "Height"), value: answers.heightCm, units: NumberEntry.Unit.height, range: 120...230) { value in
                 set(.height) { $0.heightCm = value }
             }
         case .weight:
-            NumberPadSheet(title: "Weight", value: answers.weightKg, units: NumberEntry.Unit.weight, range: 30...300) { value in
+            NumberPadSheet(title: String(localized: "Weight"), value: answers.weightKg, units: NumberEntry.Unit.weight, range: 30...300) { value in
                 set(.weight) { $0.weightKg = value }
             }
         case .movement:
@@ -116,7 +117,7 @@ struct BodyQuestion: View {
             let numbers = await health.readBody()
             apply(numbers)
             reading = false
-            note = draft.fromHealth.isEmpty ? "Apple Health has none of these yet. Add them below." : nil
+            note = draft.fromHealth.isEmpty ? String(localized: "Apple Health has none of these yet. Add them below.") : nil
         }
     }
 

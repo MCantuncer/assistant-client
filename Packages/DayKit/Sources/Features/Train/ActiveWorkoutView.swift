@@ -52,7 +52,7 @@ struct ActiveWorkoutView: View {
                         Button { dismiss() } label: { Image(systemName: "xmark") }.accessibilityLabel("Close")
                     }
                     ToolbarItem(placement: .principal) {
-                        Text(routine.name).font(.headline).foregroundStyle(Theme.ink)
+                        Text(Content.text(routine.name)).font(.headline).foregroundStyle(Theme.ink)
                     }
                     ToolbarItem(placement: .confirmationAction) {
                         Button("Finish") { finish() }.fontWeight(.semibold)
@@ -84,7 +84,7 @@ struct ActiveWorkoutView: View {
 
             VStack(alignment: .leading, spacing: 4) {
                 Text("Exercise \(index + 1) of \(items.count)").font(.footnote.weight(.semibold)).foregroundStyle(Theme.train)
-                Text(exercise.name).font(.title.bold()).foregroundStyle(Theme.ink)
+                Text(Content.text(exercise.name)).font(.title.bold()).foregroundStyle(Theme.ink)
                 Text(plannedText(item, exercise))
                     .font(.subheadline).foregroundStyle(Theme.ink2)
             }
@@ -112,11 +112,11 @@ struct ActiveWorkoutView: View {
             .animation(.spring(duration: 0.4), value: done.count)
 
             if asksFeel {
-                QuestionCard(question: "How Did That Feel?", answers: WeightFinder.Feel.allCases, text: { $0.text }, choose: { feel in
+                QuestionCard(question: String(localized: "How Did That Feel?"), answers: WeightFinder.Feel.allCases, text: { $0.text }, choose: { feel in
                     answer(feel, item: item, exercise: exercise)
                 })
             } else if asksRepsLeft {
-                QuestionCard(question: "How Many More Could You Have Done?", answers: RepsLeft.allCases, text: { $0.text }, choose: { left in
+                QuestionCard(question: String(localized: "How Many More Could You Have Done?"), answers: RepsLeft.allCases, text: { $0.text }, choose: { left in
                     answer(left, exercise: exercise)
                 })
             } else if done.isEmpty, index == 0, item.isMain, let weight = rules.weight(for: exercise) {
@@ -129,10 +129,10 @@ struct ActiveWorkoutView: View {
 
             // Bottom third: steppers and one big button
             HStack(spacing: Space.s3) {
-                ValueStepper(title: "Weight", value: weight.formatted(), unit: "kg",
+                ValueStepper(title: String(localized: "Weight"), value: weight.formatted(), unit: "kg",
                              minus: { weight = max(0, weight - max(exercise.incrementKg, 0.5)) },
                              plus: { weight += max(exercise.incrementKg, 0.5) })
-                ValueStepper(title: "Reps", value: "\(reps)", unit: "",
+                ValueStepper(title: String(localized: "Reps"), value: "\(reps)", unit: "",
                              minus: { reps = max(1, reps - 1) },
                              plus: { reps += 1 })
             }
@@ -145,7 +145,7 @@ struct ActiveWorkoutView: View {
                         .buttonStyle(.grayLarge).frame(width: 64)
                         .accessibilityLabel("Previous exercise")
                 }
-                Button(done.count >= planned ? "Log Extra Set" : "Log Set \(done.count + 1)") {
+                Button(done.count >= planned ? String(localized: "Log Extra Set") : String(localized: "Log Set \(done.count + 1)")) {
                     logSet(item: item, exercise: exercise)
                 }
                 .buttonStyle(.filled(large: true))
@@ -163,9 +163,10 @@ struct ActiveWorkoutView: View {
     }
 
     private func plannedText(_ item: RoutineExercise, _ exercise: Exercise) -> String {
-        if exercise.needsWeight { return "Find your weight: \(WeightFinder.reps) reps, starting light" }
+        if exercise.needsWeight { return String(localized: "Find your weight: \(WeightFinder.reps) reps, starting light") }
         let sets = rules.sets(for: item)
-        return "\(item.repText(sets: sets)) · Rest \(item.restSeconds / 60):\(String(format: "%02d", item.restSeconds % 60))"
+        let rest = "\(item.restSeconds / 60):\(String(format: "%02d", item.restSeconds % 60))"
+        return "\(item.repText(sets: sets)) · \(String(localized: "Rest \(rest)", comment: "Rest between sets, minutes:seconds"))"
     }
 
     private var isAsking: Bool { asksFeel || asksRepsLeft }
@@ -313,7 +314,7 @@ private struct WarmUpCard: View {
 
     var body: some View {
         Card {
-            Overline("Warm Up First")
+            Overline(String(localized: "Warm Up First"))
             HStack(spacing: Space.s4) {
                 ForEach(steps, id: \.weightKg) { step in
                     Text("\(step.weightKg.formatted()) kg × \(step.reps)").font(.subheadline.monospacedDigit()).foregroundStyle(Theme.ink)
@@ -327,9 +328,9 @@ private struct WarmUpCard: View {
 private extension WeightFinder.Feel {
     var text: (title: String, detail: String?) {
         switch self {
-        case .easy: ("Easy", "5+ reps left")
-        case .good: ("Good", "2 to 4 left")
-        case .hard: ("Hard", "1 or none left")
+        case .easy: (String(localized: "Easy"), String(localized: "5+ reps left"))
+        case .good: (String(localized: "Good"), String(localized: "2 to 4 left"))
+        case .hard: (String(localized: "Hard"), String(localized: "1 or none left"))
         }
     }
 }
@@ -337,9 +338,9 @@ private extension WeightFinder.Feel {
 private extension RepsLeft {
     var text: (title: String, detail: String?) {
         switch self {
-        case .none: ("None", nil)
-        case .oneOrTwo: ("1 to 2", nil)
-        case .threeOrMore: ("3 or More", nil)
+        case .none: (String(localized: "None", comment: "No more reps were possible"), nil)
+        case .oneOrTwo: (String(localized: "1 to 2"), nil)
+        case .threeOrMore: (String(localized: "3 or More"), nil)
         }
     }
 }
@@ -360,10 +361,10 @@ struct ValueStepper: View {
             }
             HStack(spacing: 0) {
                 Button(action: minus) { Image(systemName: "minus").frame(maxWidth: .infinity, minHeight: Space.tapMin) }
-                    .accessibilityLabel("Less \(title.lowercased())")
+                    .accessibilityLabel(String(localized: "\(title), less"))
                 Rectangle().fill(Theme.line).frame(width: 0.5, height: 20)
                 Button(action: plus) { Image(systemName: "plus").frame(maxWidth: .infinity, minHeight: Space.tapMin) }
-                    .accessibilityLabel("More \(title.lowercased())")
+                    .accessibilityLabel(String(localized: "\(title), more"))
             }
             .font(.body.weight(.semibold))
             .foregroundStyle(Theme.ink)
@@ -386,12 +387,12 @@ struct RestTimerCard: View {
             Card {
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
-                        Overline(left > 0 ? "Rest" : "Ready", color: Theme.train)
+                        Overline(left > 0 ? String(localized: "Rest") : String(localized: "Ready"), color: Theme.train)
                         Text("\(left / 60):\(String(format: "%02d", left % 60))")
                             .font(.metricLG).foregroundStyle(Theme.ink).contentTransition(.numericText(countsDown: true))
                     }
                     Spacer()
-                    Button(left > 0 ? "Skip" : "Dismiss", action: skip)
+                    Button(left > 0 ? String(localized: "Skip") : String(localized: "Dismiss"), action: skip)
                         .buttonStyle(.gray).frame(width: 100)
                 }
             }
@@ -413,7 +414,7 @@ struct FinishedView: View {
             Spacer()
             Image(systemName: "checkmark.seal.fill").font(.system(size: 56)).foregroundStyle(Theme.train)
                 .symbolEffect(.bounce, options: .nonRepeating)
-            Text("\(routine.name) Done").font(.largeTitle.bold()).foregroundStyle(Theme.ink)
+            Text("\(Content.text(routine.name)) Done").font(.largeTitle.bold()).foregroundStyle(Theme.ink)
             if changes.isEmpty {
                 Text(steadyText).font(.body).foregroundStyle(Theme.ink2)
             } else {
@@ -432,17 +433,19 @@ struct FinishedView: View {
     }
 
     private var steadyText: String {
-        if holdsWeights { return "Weights stay the same, as planned for today." }
-        if losesFat { return "Your weights held. While you lose fat, that is success." }
-        return "Weights stay the same next time. Hit the top of each rep range to move up."
+        if holdsWeights { return String(localized: "Weights stay the same, as planned for today.") }
+        if losesFat { return String(localized: "Your weights held. While you lose fat, that is success.") }
+        return String(localized: "Weights stay the same next time. Hit the top of each rep range to move up.")
     }
 
     private func line(_ change: WorkoutChange) -> (text: String, symbol: String) {
         switch change {
-        case let .found(name, kg): ("\(name): your weight is \(kg.formatted()) kg", "checkmark.circle.fill")
-        case let .up(name, kg): ("\(name): next time \(kg.formatted()) kg", "arrow.up.circle.fill")
-        case let .stalled(name, kg): ("\(name): back to \(kg.formatted()) kg to build up again", "arrow.counterclockwise.circle.fill")
-        case let .moreSets(muscles): ("More sets from now on: \(muscles.map(\.title).formatted(.list(type: .and)))", "plus.circle.fill")
+        case let .found(name, kg): (String(localized: "\(Content.text(name)): your weight is \(kg.formatted()) kg"), "checkmark.circle.fill")
+        case let .up(name, kg): (String(localized: "\(Content.text(name)): next time \(kg.formatted()) kg"), "arrow.up.circle.fill")
+        case let .stalled(name, kg):
+            (String(localized: "\(Content.text(name)): back to \(kg.formatted()) kg to build up again"), "arrow.counterclockwise.circle.fill")
+        case let .moreSets(muscles):
+            (String(localized: "More sets from now on: \(muscles.map(\.localizedTitle).formatted(.list(type: .and)))"), "plus.circle.fill")
         }
     }
 }

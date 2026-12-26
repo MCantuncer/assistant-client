@@ -67,7 +67,7 @@ public struct Screen<Content: View>: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 if let overline {
-                    Text(overline.uppercased())
+                    Text(overline.localizedUppercase)
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(Theme.ink2)
                 }

@@ -18,7 +18,7 @@ struct TrainView: View {
         let todays = training.routine(on: .now)
         let doneToday = sessions.contains { !$0.manual && $0.endedAt != nil && Clock.isSameDay($0.startedAt, .now) }
 
-        Screen(title: "Train") {
+        Screen(title: String(localized: "Train")) {
             WeekStrip(training: training, sessions: sessions)
                 .padding(.top, Space.s2)
 
@@ -32,19 +32,20 @@ struct TrainView: View {
             if let todays {
                 Card {
                     HStack {
-                        Overline(doneToday ? "Done Today" : "Today", color: Theme.train)
+                        Overline(doneToday ? String(localized: "Done Today") : String(localized: "Today"), color: Theme.train)
                         Spacer()
                         if let p = profiles.first {
                             Text("\(p.sessionMinutes) min · \(Clock.timeText(p.trainingTime))").font(.footnote).foregroundStyle(Theme.ink2)
                         }
                     }
-                    Text(todays.name).font(.title2.bold()).foregroundStyle(Theme.ink)
-                    Text(todays.focus).font(.subheadline).foregroundStyle(Theme.ink2)
+                    Text(Content.text(todays.name)).font(.title2.bold()).foregroundStyle(Theme.ink)
+                    Text(Content.text(todays.focus)).font(.subheadline).foregroundStyle(Theme.ink2)
                     if !doneToday, let note = training.rules(on: .now, profile: profiles.first, sleepMinutes: health.sleepLastNightMinutes).note {
                         Text(note).font(.subheadline).foregroundStyle(Theme.ink)
                     }
                     if !doneToday {
-                        Button(sessions.contains { $0.endedAt == nil && !$0.manual } ? "Continue Workout" : "Start Workout") {
+                        let inProgress = sessions.contains { $0.endedAt == nil && !$0.manual }
+                        Button(inProgress ? String(localized: "Continue Workout") : String(localized: "Start Workout")) {
                             workoutRoutine = todays
                         }
                         .buttonStyle(.filled())
@@ -53,22 +54,23 @@ struct TrainView: View {
                 .padding(.top, Space.s3)
             } else {
                 Card {
-                    Overline("Rest Day", color: Theme.train)
+                    Overline(String(localized: "Rest Day"), color: Theme.train)
                     Text("Recovery is part of the plan. Rest days count toward your streak.")
                         .font(.subheadline).foregroundStyle(Theme.ink2)
                 }
                 .padding(.top, Space.s3)
             }
 
-            SectionHeader("Routines")
+            SectionHeader(String(localized: "Routines"))
             InsetGroup {
                 ForEach(routines) { r in
                     NavigationLink { RoutineDetailView(routine: r) } label: {
                         HStack(spacing: Space.s3) {
                             IconTile(icon: RoutineIcon.icon(for: r.name, focus: r.focus), color: Theme.train)
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(r.name).font(.body).foregroundStyle(Theme.ink)
-                                Text(["\(r.items.count) exercises", training.nextDate(of: r).map(nextText)].compactMap { $0 }.joined(separator: " · "))
+                                Text(Content.text(r.name)).font(.body).foregroundStyle(Theme.ink)
+                                let count = String(localized: "\(r.items.count) exercises")
+                                Text([count, training.nextDate(of: r).map(nextText)].compactMap { $0 }.joined(separator: " · "))
                                     .font(.subheadline).foregroundStyle(Theme.ink2)
                             }
                             Spacer()
@@ -89,19 +91,19 @@ struct TrainView: View {
     }
 
     private func nextText(_ date: Date) -> String {
-        if Calendar.current.isDateInToday(date) { return "today" }
-        if Calendar.current.isDateInTomorrow(date) { return "tomorrow" }
-        return "next \(date.formatted(.dateTime.weekday(.wide)))"
+        if Calendar.current.isDateInToday(date) { return String(localized: "today", comment: "When a routine is next: today") }
+        if Calendar.current.isDateInTomorrow(date) { return String(localized: "tomorrow", comment: "When a routine is next: tomorrow") }
+        return String(localized: "next \(date.formatted(.dateTime.weekday(.wide)))", comment: "When a routine is next: next Friday")
     }
 }
 
 extension SessionRules {
     /// One line on why today differs from the plan.
     var note: String? {
-        if fewerSets { return "Welcome back. Weights are 20% lighter today, with one set fewer." }
-        if weightFactor < 1 { return "Welcome back. Weights are 10% lighter today." }
-        if isLighterWeek { return "Lighter week: the same weights, half the sets." }
-        if isShortNight { return "Short night: fewer light sets today, and the weights stay." }
+        if fewerSets { return String(localized: "Welcome back. Weights are \(0.2.formatted(.percent)) lighter today, with one set fewer.") }
+        if weightFactor < 1 { return String(localized: "Welcome back. Weights are \(0.1.formatted(.percent)) lighter today.") }
+        if isLighterWeek { return String(localized: "Lighter week: the same weights, half the sets.") }
+        if isShortNight { return String(localized: "Short night: fewer light sets today, and the weights stay.") }
         return nil
     }
 }
@@ -126,10 +128,12 @@ private struct OfferCard: View {
     private var title: (overline: String, headline: String, reason: String, accept: String) {
         switch offer {
         case .lighterWeek:
-            ("Two Lifts Are Stuck", "Take a Lighter Week?", "Seven days with the same weights and half the sets. It gives tired muscles room to recover.", "Start Today")
+            (String(localized: "Two Lifts Are Stuck"), String(localized: "Take a Lighter Week?"),
+             String(localized: "Seven days with the same weights and half the sets. It gives tired muscles room to recover."), String(localized: "Start Today"))
         case let .swap(item, option):
-            ("\(item.exercise?.name ?? "This Lift") Is Stuck", "Try \(option.name)?",
-             "It stalled twice in eight weeks. This one trains the same muscles with a similar movement.", "Swap")
+            (item.exercise.map { String(localized: "\(Content.text($0.name)) Is Stuck") } ?? String(localized: "This Lift Is Stuck"),
+             String(localized: "Try \(Content.text(option.name))?"),
+             String(localized: "It stalled twice in eight weeks. This one trains the same muscles with a similar movement."), String(localized: "Swap"))
         }
     }
 }

@@ -25,7 +25,7 @@ public struct ProgressRing: View {
         }
         .animation(.spring(duration: 0.6), value: p)
         .accessibilityElement()
-        .accessibilityValue(Text("\(Int(p * 100)) percent"))
+        .accessibilityValue(Text(p, format: .percent.precision(.fractionLength(0))))
     }
 }
 
@@ -54,7 +54,7 @@ public struct ProgressBar: View {
         .frame(height: height)
         .animation(.spring(duration: 0.5), value: p)
         .accessibilityElement()
-        .accessibilityValue(Text("\(Int(p * 100)) percent"))
+        .accessibilityValue(Text(p, format: .percent.precision(.fractionLength(0))))
     }
 }
 
@@ -81,7 +81,7 @@ public struct Meter: View {
             Text(title).font(.footnote.weight(.semibold)).foregroundStyle(color)
             HStack(alignment: .firstTextBaseline, spacing: 4) {
                 Text(value, format: .number.precision(.fractionLength(decimals))).font(.metric(28)).foregroundStyle(Theme.ink)
-                Text("/ \(goal.formatted(.number.precision(.fractionLength(decimals)))) \(unit)")
+                Text(verbatim: "/ \(goal.formatted(.number.precision(.fractionLength(decimals)))) \(unit)")
                     .font(.subheadline).foregroundStyle(Theme.ink2)
             }
             ProgressBar(progress: goal > 0 ? value / goal : 0, color: color)

@@ -24,7 +24,7 @@ struct MealsQuestion: View {
     var body: some View {
         QuestionTitle(title: "How Many Meals a Day?", helper: "Count snacks. Protein is split evenly, so three or four meals keep each one a normal size.")
         ForEach(2...5, id: \.self) { count in
-            ChoiceRow(title: "\(count) Meals", subtitle: subtitle(count), selected: answers.mealsPerDay == count) {
+            ChoiceRow(title: String(localized: "\(count) Meals"), subtitle: subtitle(count), selected: answers.mealsPerDay == count) {
                 answers.mealsPerDay = count
                 chosen()
             }
@@ -33,7 +33,7 @@ struct MealsQuestion: View {
 
     private func subtitle(_ count: Int) -> String {
         let nutrition = PlanBuilder.build(answers).nutrition
-        return "About \(Int((nutrition.proteinG / Double(count)).rounded())) g protein each"
+        return String(localized: "About \(Int((nutrition.proteinG / Double(count)).rounded())) g protein each")
     }
 }
 
@@ -44,9 +44,9 @@ struct WorkHoursQuestion: View {
         QuestionTitle(title: "When Do You Work?", helper: "Focus blocks go into the open time inside these hours.")
         WeekdayPicker(days: $answers.workDays)
         InsetGroup {
-            TimeRow(title: "Start", minutes: $answers.workStart)
+            TimeRow(title: String(localized: "Start", comment: "Work start time"), minutes: $answers.workStart)
             RowDivider()
-            TimeRow(title: "End", minutes: $answers.workEnd)
+            TimeRow(title: String(localized: "End", comment: "Work end time"), minutes: $answers.workEnd)
         }
         if answers.workDays.isEmpty {
             Text("Choose at least one day.").font(.footnote).foregroundStyle(Theme.ink2).padding(.horizontal, Space.s1)
@@ -64,7 +64,7 @@ struct FocusQuestion: View {
         InsetGroup {
             ForEach($answers.focusKinds) { $kind in
                 HStack(spacing: Space.s3) {
-                    TextField("Kind of Work", text: $kind.name)
+                    TextField("Kind of Work", text: Binding(get: { Content.text($kind.wrappedValue.name) }, set: { $kind.wrappedValue.name = $0 }))
                         .foregroundStyle(Theme.ink)
                     Picker("Hours a Week", selection: $kind.weeklyHours) {
                         ForEach(0...40, id: \.self) { Text("\($0) h").tag($0) }
@@ -97,15 +97,15 @@ struct SleepQuestion: View {
                 : "Meals and training are placed around your sleep."
         )
         InsetGroup {
-            TimeRow(title: "Wake Up", minutes: $draft.answers.wakeTime)
+            TimeRow(title: String(localized: "Wake Up"), minutes: $draft.answers.wakeTime)
             RowDivider()
-            TimeRow(title: "Go to Sleep", minutes: $draft.answers.sleepTime)
+            TimeRow(title: String(localized: "Go to Sleep"), minutes: $draft.answers.sleepTime)
         }
         if draft.answers.sleepWindowMinutes < 7 * 60 {
             Card {
                 HStack(spacing: Space.s2) {
                     SignalDot()
-                    Overline("Only \(draft.answers.sleepWindowMinutes.minutesText) in Bed")
+                    Overline(String(localized: "Only \(draft.answers.sleepWindowMinutes.minutesText) in Bed"))
                 }
                 Text("Under seven hours makes it harder to recover and to lose fat. If you can, move one of these times.")
                     .font(.subheadline).foregroundStyle(Theme.ink2)

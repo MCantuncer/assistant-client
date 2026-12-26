@@ -42,7 +42,7 @@ struct EatView: View {
         let ideas = meals.ideas(on: now, for: profile)
         let trainingDay = routines.contains { $0.weekdays.contains(Clock.weekday(now)) }
 
-        return TabScreen(title: "Eat", overline: Clock.headerDate(now)) {
+        return TabScreen(title: String(localized: "Eat"), overline: Clock.headerDate(now)) {
             Menu {
                 Button("Settings", systemImage: "gearshape") { showSettings = true }
             } label: {
@@ -61,11 +61,11 @@ struct EatView: View {
             if let next {
                 let start = DayPlanner.at(next.time + (postponed ?? 0), on: now, calendar: .current)
                 UpNextCard(
-                    overline: "Up Next",
-                    title: next.name,
-                    subtitle: "\(Clock.time(start)) · \(ideas[next.name]?.title ?? next.detail) · \(Int(next.proteinG)) g",
-                    primary: ("Log Meal", { log(next) }),
-                    secondary: ("Something Else", { editing = next })
+                    overline: String(localized: "Up Next"),
+                    title: Content.text(next.name),
+                    subtitle: "\(Clock.time(start)) · \(Content.text(ideas[next.name]?.title ?? next.detail)) · \(Int(next.proteinG)) g",
+                    primary: (String(localized: "Log Meal"), { log(next) }),
+                    secondary: (String(localized: "Something Else"), { editing = next })
                 ) {
                     if let postponed {
                         Text("Postponed \(Clock.duration(postponed))").font(.footnote.weight(.semibold)).foregroundStyle(Theme.ink2)
@@ -92,7 +92,7 @@ struct EatView: View {
                 ForEach(meals) { meal in
                     let entry = logsToday.first { $0.mealName == meal.name }
                     MealRow(
-                        meal: meal, title: ideas[meal.name]?.title ?? meal.detail, log: entry,
+                        meal: meal, title: Content.text(ideas[meal.name]?.title ?? meal.detail), log: entry,
                         logAsPlanned: { log(meal) },
                         open: { editing = meal },
                         undo: { if let entry { context.delete(entry) } }
@@ -103,10 +103,7 @@ struct EatView: View {
 
             if let profile, profile.hasBodyNumbers {
                 Text(
-                    """
-                    \(Int(profile.calorieTarget).formatted()) kcal a day, with \(Int(profile.carbsTargetG)) g carbohydrate and \
-                    \(Int(profile.fatTargetG)) g fat. Tap a meal for its portions.
-                    """
+                    "\(Int(profile.calorieTarget).formatted()) kcal a day, with \(Int(profile.carbsTargetG)) g carbohydrate and \(Int(profile.fatTargetG)) g fat. Tap a meal for its portions."
                 )
                 .font(.footnote).foregroundStyle(Theme.ink2)
                 .padding(.horizontal, 4)
@@ -132,16 +129,17 @@ struct MetersCard: View {
         Card {
             HStack(alignment: .top, spacing: 0) {
                 if let protein {
-                    meter("Protein", symbol: "bolt", value: "\(Int(protein.value))", goal: "/ \(Int(protein.goal)) g",
+                    meter(String(localized: "Protein"), symbol: "bolt", value: "\(Int(protein.value))", goal: "/ \(Int(protein.goal)) g",
                           progress: protein.goal > 0 ? protein.value / protein.goal : 0)
                     Rectangle().fill(Theme.line).frame(width: 0.5).padding(.horizontal, Space.s4)
                 }
-                meter("Water", symbol: "drop", value: String(format: "%.1f", water.value / 1000), goal: String(format: "/ %.1f L", water.goal / 1000),
+                meter(String(localized: "Water"), symbol: "drop", value: (water.value / 1000).formatted(.number.precision(.fractionLength(1))),
+                      goal: "/ \((water.goal / 1000).formatted(.number.precision(.fractionLength(1)))) L",
                       progress: water.goal > 0 ? water.value / water.goal : 0)
             }
             .fixedSize(horizontal: false, vertical: true)
             if let calories {
-                meter("Calories", symbol: "flame", value: Int(calories.value).formatted(), goal: "/ \(Int(calories.goal).formatted()) kcal",
+                meter(String(localized: "Calories"), symbol: "flame", value: Int(calories.value).formatted(), goal: "/ \(Int(calories.goal).formatted()) kcal",
                       progress: calories.goal > 0 ? calories.value / calories.goal : 0)
             }
             HStack(spacing: Space.s2) {
@@ -199,7 +197,7 @@ struct MealRow: View {
                         .minimumScaleFactor(0.6)
                         .frame(width: 42, alignment: .leading)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(meal.name).font(.body).foregroundStyle(log == nil ? Theme.ink : Theme.ink2)
+                        Text(Content.text(meal.name)).font(.body).foregroundStyle(log == nil ? Theme.ink : Theme.ink2)
                         Text(detail).font(.footnote).foregroundStyle(Theme.ink2).lineLimit(1)
                     }
                     Spacer(minLength: 0)
@@ -216,7 +214,9 @@ struct MealRow: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(log == nil ? "Log \(meal.name) as planned" : "\(meal.name) logged. Undo")
+            .accessibilityLabel(log == nil
+                ? String(localized: "Log \(Content.text(meal.name)) as planned")
+                : String(localized: "\(Content.text(meal.name)) logged. Undo"))
             .padding(.trailing, -6)
         }
         .padding(.horizontal, Space.s4)
@@ -234,7 +234,7 @@ struct MealRow: View {
 
     private var detail: String {
         guard let log else { return "\(title) · \(Int(meal.proteinG)) g" }
-        return log.asPlanned ? "\(title) · \(Int(log.proteinG)) g" : "Something else · \(Int(log.proteinG)) g"
+        return log.asPlanned ? "\(title) · \(Int(log.proteinG)) g" : String(localized: "Something else · \(Int(log.proteinG)) g")
     }
 }
 
@@ -252,9 +252,9 @@ struct QuickEditMealSheet: View {
             Form {
                 if let idea {
                     Section {
-                        ForEach(idea.portions, id: \.food.key) { Text($0.text) }
+                        ForEach(idea.portions, id: \.food.key) { Text($0.localizedText) }
                     } header: {
-                        Text(idea.title)
+                        Text(Content.text(idea.title))
                     } footer: {
                         let kcal = Int((idea.kcal / 10).rounded()) * 10
                         Text("About \(Int(idea.proteinG)) g protein and \(kcal) kcal. Meat, fish, rice and pasta are weighed cooked.")
@@ -275,7 +275,7 @@ struct QuickEditMealSheet: View {
             }
             .scrollContentBackground(.hidden)
             .background(Theme.bg)
-            .navigationTitle(meal.name)
+            .navigationTitle(Content.text(meal.name))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
@@ -289,5 +289,16 @@ struct QuickEditMealSheet: View {
             }
             .onAppear { protein = meal.proteinG }
         }
+    }
+}
+
+extension MealIdea.Portion {
+    /// "Chicken breast 150 g", "3 eggs", in the app's language.
+    var localizedText: String {
+        if food.key == "eggs" {
+            let count = Int((grams / MealIdeas.eggGrams).rounded())
+            return String(localized: "\(count) eggs")
+        }
+        return "\(Content.text(food.name)) \(Int(grams)) g"
     }
 }

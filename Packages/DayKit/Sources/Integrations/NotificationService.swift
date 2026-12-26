@@ -17,10 +17,12 @@ public enum NotificationService {
         try? await center.add(request(id: "evening", minute: evening, title: "Close Your Day", body: "Thirty seconds to wrap up today and see tomorrow."))
     }
 
+    /// Title and body are keys in the app's string catalog. iOS looks them up when the notification
+    /// shows, so a repeating reminder follows a later change of language.
     private static func request(id: String, minute: Int, title: String, body: String) -> UNNotificationRequest {
         let content = UNMutableNotificationContent()
-        content.title = title
-        content.body = body
+        content.title = NSString.localizedUserNotificationString(forKey: title, arguments: nil)
+        content.body = NSString.localizedUserNotificationString(forKey: body, arguments: nil)
         content.sound = .default
         var components = DateComponents()
         components.hour = minute / 60

@@ -1,0 +1,6210 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "30° bench" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30° sehpa"
+          }
+        }
+      }
+    },
+    "A missed day is part of the plan." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir günü kaçırmak da planın parçası."
+          }
+        }
+      }
+    },
+    "About %@ a week." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haftada yaklaşık %@."
+          }
+        }
+      }
+    },
+    "Add %@ to %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ için %1$@ Artış"
+          }
+        }
+      }
+    },
+    "Add %@ to Your Main Lifts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ana Hareketlerine %@ Ekle"
+          }
+        }
+      }
+    },
+    "Add Reps to Your Main Moves" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ana Hareketlerinde Tekrarı Artır"
+          }
+        }
+      }
+    },
+    "Afternoon Snack" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İkindi Ara Öğünü"
+          }
+        }
+      }
+    },
+    "Almonds" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Badem"
+          }
+        }
+      }
+    },
+    "Apple" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elma"
+          }
+        }
+      }
+    },
+    "Arms almost straight" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kollar neredeyse düz"
+          }
+        }
+      }
+    },
+    "Arms stay long" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kolların uzun kalsın"
+          }
+        }
+      }
+    },
+    "Arms straight" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kollar düz"
+          }
+        }
+      }
+    },
+    "Asparagus" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kuşkonmaz"
+          }
+        }
+      }
+    },
+    "Avocado" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avokado"
+          }
+        }
+      }
+    },
+    "Back" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sırt"
+          }
+        }
+      }
+    },
+    "Back against a wall" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sırtını duvara yasla"
+          }
+        }
+      }
+    },
+    "Back Extension" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back Extension"
+          }
+        }
+      }
+    },
+    "Back flat on the pad" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sırtın pede düz yaslı"
+          }
+        }
+      }
+    },
+    "Back flat on the wall" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sırtın duvara düz yaslı"
+          }
+        }
+      }
+    },
+    "Back foot on a bench" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arkadaki ayağın sehpada"
+          }
+        }
+      }
+    },
+    "Back knee kisses the floor" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arkadaki diz yere hafifçe değsin"
+          }
+        }
+      }
+    },
+    "Back on the pad" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sırtın pede yaslı"
+          }
+        }
+      }
+    },
+    "Back Squat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Barbell Squat"
+          }
+        }
+      }
+    },
+    "Back, rear shoulders, biceps" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sırt, arka omuz, biseps"
+          }
+        }
+      }
+    },
+    "Balls of feet on a step" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayak tabanlarının ön kısmı basamakta"
+          }
+        }
+      }
+    },
+    "Balls of feet on the edge of the platform" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayak tabanlarının ön kısmı platformun kenarında"
+          }
+        }
+      }
+    },
+    "Banana" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muz"
+          }
+        }
+      }
+    },
+    "Bar close to the legs" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bar bacaklarına yakın"
+          }
+        }
+      }
+    },
+    "Bar on front shoulders" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bar omuzlarının önünde"
+          }
+        }
+      }
+    },
+    "Bar on upper back, feet shoulder width" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bar sırtının üstünde, ayaklar omuz genişliğinde"
+          }
+        }
+      }
+    },
+    "Bar over mid foot" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bar ayağının ortasının üzerinde"
+          }
+        }
+      }
+    },
+    "Bar to lower chest" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bar göğsün altına"
+          }
+        }
+      }
+    },
+    "Bar to the upper chest" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bar göğsün üstüne"
+          }
+        }
+      }
+    },
+    "Bar toward the forehead" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bar alnına doğru"
+          }
+        }
+      }
+    },
+    "Barbell Hip Thrust" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Barbell Hip Thrust"
+          }
+        }
+      }
+    },
+    "Barbell Row" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Barbell Row"
+          }
+        }
+      }
+    },
+    "Beef pasta with tomatoes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Domatesli kıymalı makarna"
+          }
+        }
+      }
+    },
+    "Beef, potatoes, green beans" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dana eti, patates, taze fasulye"
+          }
+        }
+      }
+    },
+    "Bench Press" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bench Press"
+          }
+        }
+      }
+    },
+    "Bend only the elbows" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sadece dirseklerini bük"
+          }
+        }
+      }
+    },
+    "Biceps" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biseps"
+          }
+        }
+      }
+    },
+    "Black beans" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siyah fasulye"
+          }
+        }
+      }
+    },
+    "Black beans and sweet potato" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siyah fasulye ve tatlı patates"
+          }
+        }
+      }
+    },
+    "Blueberries" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yaban mersini"
+          }
+        }
+      }
+    },
+    "Body in one line" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vücut tek çizgide"
+          }
+        }
+      }
+    },
+    "Body still" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vücut sabit"
+          }
+        }
+      }
+    },
+    "Body straight" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vücut düz"
+          }
+        }
+      }
+    },
+    "Brace before you descend" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İnmeden önce karnını sık"
+          }
+        }
+      }
+    },
+    "Brace with a flat back" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sırtını düz tutup karnını sık"
+          }
+        }
+      }
+    },
+    "Breakfast" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kahvaltı"
+          }
+        }
+      }
+    },
+    "Breathe out as you press" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İterken nefes ver"
+          }
+        }
+      }
+    },
+    "Breathe slowly" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yavaş nefes al"
+          }
+        }
+      }
+    },
+    "Bring it back" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geri getir"
+          }
+        }
+      }
+    },
+    "Bring the hands together" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ellerini birleştir"
+          }
+        }
+      }
+    },
+    "Bring them together" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutamakları birleştir"
+          }
+        }
+      }
+    },
+    "Broccoli" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brokoli"
+          }
+        }
+      }
+    },
+    "Brown rice" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esmer pirinç"
+          }
+        }
+      }
+    },
+    "Bulgarian Split Squat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bulgarian Split Squat"
+          }
+        }
+      }
+    },
+    "Bulgur" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bulgur"
+          }
+        }
+      }
+    },
+    "Cable Crunch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kablo Crunch"
+          }
+        }
+      }
+    },
+    "Cable Curl" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kablo Curl"
+          }
+        }
+      }
+    },
+    "Cable Fly" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kablo Fly"
+          }
+        }
+      }
+    },
+    "Cable Lateral Raise" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kablo Yana Açış"
+          }
+        }
+      }
+    },
+    "Cable Pull-Through" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kablo Pull-Through"
+          }
+        }
+      }
+    },
+    "Cables at chest height" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kablolar göğüs hizasında"
+          }
+        }
+      }
+    },
+    "Cables at the lowest setting" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kablolar en alçak ayarda"
+          }
+        }
+      }
+    },
+    "Calves" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baldır"
+          }
+        }
+      }
+    },
+    "Canned tuna" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konserve ton balığı"
+          }
+        }
+      }
+    },
+    "Cardio" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kardiyo"
+          }
+        }
+      }
+    },
+    "Carrots" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Havuç"
+          }
+        }
+      }
+    },
+    "Chair Dip" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sandalyede Dips"
+          }
+        }
+      }
+    },
+    "Chair Squat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sandalyeye Squat"
+          }
+        }
+      }
+    },
+    "Chest" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Göğüs"
+          }
+        }
+      }
+    },
+    "Chest on the pad" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Göğsün pedde"
+          }
+        }
+      }
+    },
+    "Chest slightly up" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Göğüs hafif yukarıda"
+          }
+        }
+      }
+    },
+    "Chest stays on the bench" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Göğsün sehpada kalsın"
+          }
+        }
+      }
+    },
+    "Chest tall" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Göğüs dik"
+          }
+        }
+      }
+    },
+    "Chest to the bar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Göğüs bara"
+          }
+        }
+      }
+    },
+    "Chest to the edge" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Göğüs kenara"
+          }
+        }
+      }
+    },
+    "Chest to the floor" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Göğüs yere"
+          }
+        }
+      }
+    },
+    "Chest up" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Göğüs yukarıda"
+          }
+        }
+      }
+    },
+    "Chest, back, shoulders, arms" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Göğüs, sırt, omuz, kollar"
+          }
+        }
+      }
+    },
+    "Chest, shoulders, triceps" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Göğüs, omuz, triseps"
+          }
+        }
+      }
+    },
+    "Chest-Supported Row" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Göğüs Destekli Row"
+          }
+        }
+      }
+    },
+    "Chicken breast" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tavuk göğsü"
+          }
+        }
+      }
+    },
+    "Chicken, rice and broccoli" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tavuk, pirinç ve brokoli"
+          }
+        }
+      }
+    },
+    "Chickpea and cottage cheese bowl" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nohutlu ve lorlu kase"
+          }
+        }
+      }
+    },
+    "Chickpeas" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nohut"
+          }
+        }
+      }
+    },
+    "Chickpeas, toast and peppers" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nohut, kızarmış ekmek ve biber"
+          }
+        }
+      }
+    },
+    "Chin over the bar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çene barın üstünde"
+          }
+        }
+      }
+    },
+    "Chin tucked" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çene içeride"
+          }
+        }
+      }
+    },
+    "Chin-Up" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ters Tutuş Barfiks"
+          }
+        }
+      }
+    },
+    "Close-Grip Push-Up" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dar Şınav"
+          }
+        }
+      }
+    },
+    "Code Review" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kod İnceleme"
+          }
+        }
+      }
+    },
+    "Complete 85% of Your Sessions" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antrenmanlarının %85'ini Tamamla"
+          }
+        }
+      }
+    },
+    "Control the descent" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İnişi kontrol et"
+          }
+        }
+      }
+    },
+    "Core" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Karın"
+          }
+        }
+      }
+    },
+    "Cottage cheese" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lor peyniri"
+          }
+        }
+      }
+    },
+    "Cottage cheese on toast" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kızarmış ekmek üstünde lor"
+          }
+        }
+      }
+    },
+    "Cottage cheese, apple and nuts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lor, elma ve kuruyemiş"
+          }
+        }
+      }
+    },
+    "Cucumber" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salatalık"
+          }
+        }
+      }
+    },
+    "Curl all the way" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonuna kadar bük"
+          }
+        }
+      }
+    },
+    "Curl down" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aşağı kıvrıl"
+          }
+        }
+      }
+    },
+    "Curl the dumbbell toward the hips" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dambılı kalçana doğru bük"
+          }
+        }
+      }
+    },
+    "Curl the hips up" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalçanı yukarı kıvır"
+          }
+        }
+      }
+    },
+    "Curl the ribs to the hips" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaburgalarını kalçana doğru kıvır"
+          }
+        }
+      }
+    },
+    "Curl to the chest" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Göğsüne doğru bük"
+          }
+        }
+      }
+    },
+    "Curl to the shoulders" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omuzlarına doğru bük"
+          }
+        }
+      }
+    },
+    "Curl toward the hips" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalçana doğru bük"
+          }
+        }
+      }
+    },
+    "Curl under the seat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koltuğun altına doğru bük"
+          }
+        }
+      }
+    },
+    "Curl up" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yukarı bük"
+          }
+        }
+      }
+    },
+    "Dead Bug" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dead Bug"
+          }
+        }
+      }
+    },
+    "Deadlift" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deadlift"
+          }
+        }
+      }
+    },
+    "Deep stretch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Derin esneme"
+          }
+        }
+      }
+    },
+    "Deep Work" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Derin Çalışma"
+          }
+        }
+      }
+    },
+    "Dinner" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Akşam Yemeği"
+          }
+        }
+      }
+    },
+    "Do not let the cable turn you" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kablonun seni döndürmesine izin verme"
+          }
+        }
+      }
+    },
+    "Do not push off the back leg" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arkadaki bacaktan güç alma"
+          }
+        }
+      }
+    },
+    "Do not slam the stack" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ağırlıkları çarptırma"
+          }
+        }
+      }
+    },
+    "Don't twist" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gövdeni döndürme"
+          }
+        }
+      }
+    },
+    "Drive hips forward to stand" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalçanı öne iterek doğrul"
+          }
+        }
+      }
+    },
+    "Drive into the next step" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir sonraki adıma geç"
+          }
+        }
+      }
+    },
+    "Drive the floor away" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeri itiyormuş gibi kalk"
+          }
+        }
+      }
+    },
+    "Drive the hips up" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalçanı yukarı it"
+          }
+        }
+      }
+    },
+    "Drive up fast" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hızlı kalk"
+          }
+        }
+      }
+    },
+    "Drive up until legs are almost straight" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bacakların neredeyse düzleşene kadar it"
+          }
+        }
+      }
+    },
+    "Drive up until the body is flat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vücudun düzleşene kadar yukarı it"
+          }
+        }
+      }
+    },
+    "Drop straight down" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dümdüz aşağı in"
+          }
+        }
+      }
+    },
+    "Dumbbell Curl" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dambıl Curl"
+          }
+        }
+      }
+    },
+    "Dumbbell Floor Press" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yerde Dambıl Press"
+          }
+        }
+      }
+    },
+    "Dumbbell Fly" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dambıl Fly"
+          }
+        }
+      }
+    },
+    "Dumbbell Hip Thrust" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dambıl Hip Thrust"
+          }
+        }
+      }
+    },
+    "Dumbbell Leg Curl" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dambıl Leg Curl"
+          }
+        }
+      }
+    },
+    "Dumbbell Press" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dambıl Press"
+          }
+        }
+      }
+    },
+    "Dumbbell Pullover" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dambıl Pullover"
+          }
+        }
+      }
+    },
+    "Dumbbell Romanian Deadlift" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dambıl Romanian Deadlift"
+          }
+        }
+      }
+    },
+    "Dumbbell Shoulder Press" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dambıl Shoulder Press"
+          }
+        }
+      }
+    },
+    "Dumbbells at the shoulders" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dambıllar omuzlarında"
+          }
+        }
+      }
+    },
+    "Dumbbells at the thighs" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dambıllar uyluklarının önünde"
+          }
+        }
+      }
+    },
+    "Dumbbells at your sides" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dambıllar yanlarında"
+          }
+        }
+      }
+    },
+    "Edamame" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edamame"
+          }
+        }
+      }
+    },
+    "Edamame, toast and apple" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edamame, kızarmış ekmek ve elma"
+          }
+        }
+      }
+    },
+    "Eggs" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yumurta"
+          }
+        }
+      }
+    },
+    "Eggs, toast and avocado" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yumurta, kızarmış ekmek ve avokado"
+          }
+        }
+      }
+    },
+    "Elbow to the hip" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dirsek kalçaya doğru"
+          }
+        }
+      }
+    },
+    "Elbows at 45°" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dirsekler 45° açıda"
+          }
+        }
+      }
+    },
+    "Elbows at your sides" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dirsekler yanlarında"
+          }
+        }
+      }
+    },
+    "Elbows back" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dirsekler geride"
+          }
+        }
+      }
+    },
+    "Elbows brush the ribs" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dirsekler kaburgalara sürtsün"
+          }
+        }
+      }
+    },
+    "Elbows forward" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dirsekler önde"
+          }
+        }
+      }
+    },
+    "Elbows inside the knees" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dirsekler dizlerin içinde"
+          }
+        }
+      }
+    },
+    "Elbows past the ribs" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dirsekler kaburgaları geçsin"
+          }
+        }
+      }
+    },
+    "Elbows pinned" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dirsekler sabit"
+          }
+        }
+      }
+    },
+    "Elbows slightly forward" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dirsekler hafif önde"
+          }
+        }
+      }
+    },
+    "Elbows stay forward" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dirsekler önde kalsın"
+          }
+        }
+      }
+    },
+    "Elbows still" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dirsekler sabit"
+          }
+        }
+      }
+    },
+    "Elbows to the hips" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dirsekler kalçaya doğru"
+          }
+        }
+      }
+    },
+    "Elbows to the pockets" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dirsekler ceplere doğru"
+          }
+        }
+      }
+    },
+    "Elbows touch softly" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dirsekler yere yumuşak değsin"
+          }
+        }
+      }
+    },
+    "Every main lift at its week 3 weight or more." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Her ana hareket 3. haftadaki ağırlığında ya da üstünde."
+          }
+        }
+      }
+    },
+    "Extend up" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yukarı uzat"
+          }
+        }
+      }
+    },
+    "EZ-Bar Curl" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EZ Bar Curl"
+          }
+        }
+      }
+    },
+    "Face away from a low cable, rope between the legs" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alçak kabloya sırtını dön, halat bacaklarının arasında"
+          }
+        }
+      }
+    },
+    "Face away from the cable, rope behind the head" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kabloya sırtını dön, halat başının arkasında"
+          }
+        }
+      }
+    },
+    "Face Pull" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Face Pull"
+          }
+        }
+      }
+    },
+    "Face the machine, handles at shoulder height" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Makineye dön, tutamaklar omuz hizasında"
+          }
+        }
+      }
+    },
+    "Feet braced, knees soft" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayaklar sabit, dizler hafif bükük"
+          }
+        }
+      }
+    },
+    "Feet drive into floor" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayaklar yere basıyor"
+          }
+        }
+      }
+    },
+    "Feet on a chair, hands on the floor" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayakların sandalyede, ellerin yerde"
+          }
+        }
+      }
+    },
+    "Feet shoulder width" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayaklar omuz genişliğinde"
+          }
+        }
+      }
+    },
+    "Feet shoulder width on the platform" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayaklar platformda omuz genişliğinde"
+          }
+        }
+      }
+    },
+    "Feet-Up Push-Up" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayaklar Yüksekte Şınav"
+          }
+        }
+      }
+    },
+    "Feta" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beyaz peynir"
+          }
+        }
+      }
+    },
+    "Finish tall, not leaning back" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dik bitir, geriye yaslanma"
+          }
+        }
+      }
+    },
+    "Five seconds down" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beş saniyede in"
+          }
+        }
+      }
+    },
+    "Flat back" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sırt düz"
+          }
+        }
+      }
+    },
+    "Floor Lat Pull" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yerde Lat Çekişi"
+          }
+        }
+      }
+    },
+    "Floor Y Raise" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yerde Y Kaldırma"
+          }
+        }
+      }
+    },
+    "Focus" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odak"
+          }
+        }
+      }
+    },
+    "Fold forward at the hips" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalçadan öne katlan"
+          }
+        }
+      }
+    },
+    "Forearms under shoulders" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ön kolların omuzlarının altında"
+          }
+        }
+      }
+    },
+    "Form an upside-down V" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ters V şekli al"
+          }
+        }
+      }
+    },
+    "From where you are in week 3." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3. haftadaki seviyenden itibaren."
+          }
+        }
+      }
+    },
+    "From your working weights in week 3." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3. haftadaki çalışma ağırlıklarından itibaren."
+          }
+        }
+      }
+    },
+    "Front heel stays planted" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öndeki topuk yerde kalsın"
+          }
+        }
+      }
+    },
+    "Full Body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tüm Vücut"
+          }
+        }
+      }
+    },
+    "Full Body A" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tüm Vücut A"
+          }
+        }
+      }
+    },
+    "Full Body B" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tüm Vücut B"
+          }
+        }
+      }
+    },
+    "Full Body C" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tüm Vücut C"
+          }
+        }
+      }
+    },
+    "Full depth" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tam derinlik"
+          }
+        }
+      }
+    },
+    "Full stretch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tam esneme"
+          }
+        }
+      }
+    },
+    "Full stretch at the bottom" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altta tam esneme"
+          }
+        }
+      }
+    },
+    "Full stretch each rep" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Her tekrarda tam esneme"
+          }
+        }
+      }
+    },
+    "Gain %@ to %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@–%2$@ Kazan"
+          }
+        }
+      }
+    },
+    "Glutes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalça"
+          }
+        }
+      }
+    },
+    "Go as deep as you control" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontrol edebildiğin kadar in"
+          }
+        }
+      }
+    },
+    "Goblet Box Squat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sehpaya Goblet Squat"
+          }
+        }
+      }
+    },
+    "Goblet Squat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Goblet Squat"
+          }
+        }
+      }
+    },
+    "Greek yogurt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Süzme yoğurt"
+          }
+        }
+      }
+    },
+    "Green beans" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taze fasulye"
+          }
+        }
+      }
+    },
+    "Grip just outside shoulders" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omuzlarının hemen dışından tut"
+          }
+        }
+      }
+    },
+    "Hack Squat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hack Squat"
+          }
+        }
+      }
+    },
+    "Hammer Curl" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hammer Curl"
+          }
+        }
+      }
+    },
+    "Hamstrings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arka Bacak"
+          }
+        }
+      }
+    },
+    "Hand and knee on a bench" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir elin ve dizin sehpada"
+          }
+        }
+      }
+    },
+    "Handles at chest height" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutamaklar göğüs hizasında"
+          }
+        }
+      }
+    },
+    "Handles at ear height" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutamaklar kulak hizasında"
+          }
+        }
+      }
+    },
+    "Handles at mid chest" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutamaklar göğüs ortasında"
+          }
+        }
+      }
+    },
+    "Hands meet at eye level" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eller göz hizasında buluşsun"
+          }
+        }
+      }
+    },
+    "Hands on a chair behind you" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ellerin arkandaki sandalyede"
+          }
+        }
+      }
+    },
+    "Hands on a sturdy table or bench" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ellerin sağlam bir masada ya da sehpada"
+          }
+        }
+      }
+    },
+    "Hands under shoulders" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ellerin omuzlarının altında"
+          }
+        }
+      }
+    },
+    "Hands under the chest, close together" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ellerin göğsünün altında, birbirine yakın"
+          }
+        }
+      }
+    },
+    "Hang from the bar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bara asıl"
+          }
+        }
+      }
+    },
+    "Hang with straight arms" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kolların düz şekilde asıl"
+          }
+        }
+      }
+    },
+    "Hanging Knee Raise" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asılı Diz Çekme"
+          }
+        }
+      }
+    },
+    "Head forward of hands" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baş ellerin önünde"
+          }
+        }
+      }
+    },
+    "Head stays neutral" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baş nötr kalsın"
+          }
+        }
+      }
+    },
+    "Head through at the top" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Üstte başını kolların arasından öne al"
+          }
+        }
+      }
+    },
+    "Hinge and grip the bar outside the legs" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eğil ve barı bacaklarının dışından kavra"
+          }
+        }
+      }
+    },
+    "Hinge forward, dumbbells hanging" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öne eğil, dambıllar aşağı sarkıyor"
+          }
+        }
+      }
+    },
+    "Hinge to 45° holding the bar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Barı tutarak 45°'ye kadar eğil"
+          }
+        }
+      }
+    },
+    "Hinge to mid shin" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaval kemiğinin ortasına kadar eğil"
+          }
+        }
+      }
+    },
+    "Hinge until hamstrings stretch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arka bacakların gerilene kadar kalçadan eğil"
+          }
+        }
+      }
+    },
+    "Hinge, overhead, pull" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalçadan eğilme, baş üstü itiş, çekiş"
+          }
+        }
+      }
+    },
+    "Hips back" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalça geride"
+          }
+        }
+      }
+    },
+    "Hips do the work" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İşi kalça yapsın"
+          }
+        }
+      }
+    },
+    "Hips high" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalça yukarıda"
+          }
+        }
+      }
+    },
+    "Hips stay down" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalçan aşağıda kalsın"
+          }
+        }
+      }
+    },
+    "Hips stay high" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalçan yukarıda kalsın"
+          }
+        }
+      }
+    },
+    "Hips stay level" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalçan düz kalsın"
+          }
+        }
+      }
+    },
+    "Hips stay on the bench" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalçan sehpada kalsın"
+          }
+        }
+      }
+    },
+    "Hips stay square" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalçan düz kalsın"
+          }
+        }
+      }
+    },
+    "Hips stay still" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalçan sabit kalsın"
+          }
+        }
+      }
+    },
+    "Hit %@ g Protein" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ g Proteine Ulaş"
+          }
+        }
+      }
+    },
+    "Hold a low bar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alçak barı tut"
+          }
+        }
+      }
+    },
+    "Hold a straight line" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Düz bir çizgide kal"
+          }
+        }
+      }
+    },
+    "Hold a wall for balance" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Denge için duvara tutun"
+          }
+        }
+      }
+    },
+    "Hold and breathe" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bekle ve nefes al"
+          }
+        }
+      }
+    },
+    "Hold one dumbbell at the chest" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tek dambılı göğsünde tut"
+          }
+        }
+      }
+    },
+    "Hold one dumbbell in front of a bench" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir sehpanın önünde tek dambıl tut"
+          }
+        }
+      }
+    },
+    "Hold one dumbbell overhead" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tek dambılı başının üstünde tut"
+          }
+        }
+      }
+    },
+    "Hold the bar on the angled grips" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Barı açılı tutuş yerlerinden kavra"
+          }
+        }
+      }
+    },
+    "Hold the end of the bar at one shoulder" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Barın ucunu bir omzunda tut"
+          }
+        }
+      }
+    },
+    "Hold the rope at chest height" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halatı göğüs hizasında tut"
+          }
+        }
+      }
+    },
+    "Hug a barrel" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir fıçıya sarılır gibi"
+          }
+        }
+      }
+    },
+    "Incline Bench Press" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incline Bench Press"
+          }
+        }
+      }
+    },
+    "Incline Dumbbell Press" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eğimli Dambıl Press"
+          }
+        }
+      }
+    },
+    "Incline Push-Up" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eğimli Şınav"
+          }
+        }
+      }
+    },
+    "Keep Your Strength" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gücünü Koru"
+          }
+        }
+      }
+    },
+    "Kneel facing a high cable, rope by the head" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yüksek kabloya dönük diz çök, halat başının yanında"
+          }
+        }
+      }
+    },
+    "Knees almost straight" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dizler neredeyse düz"
+          }
+        }
+      }
+    },
+    "Knees follow the toes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dizler ayak parmaklarını takip etsin"
+          }
+        }
+      }
+    },
+    "Knees track over toes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dizler ayak parmaklarının üzerinden gitsin"
+          }
+        }
+      }
+    },
+    "Landmine Press" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Landmine Press"
+          }
+        }
+      }
+    },
+    "Lat Pulldown" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lat Pulldown"
+          }
+        }
+      }
+    },
+    "Lateral Raise" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yana Açış"
+          }
+        }
+      }
+    },
+    "Lead with the elbows" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hareketi dirseklerle başlat"
+          }
+        }
+      }
+    },
+    "Lean beef steak" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yağsız dana biftek"
+          }
+        }
+      }
+    },
+    "Lean ground beef" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yağsız dana kıyma"
+          }
+        }
+      }
+    },
+    "Lean slightly forward" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hafifçe öne eğil"
+          }
+        }
+      }
+    },
+    "Lean slightly into it" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hafifçe öne yaslan"
+          }
+        }
+      }
+    },
+    "Leg Extension" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leg Extension"
+          }
+        }
+      }
+    },
+    "Leg Press" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leg Press"
+          }
+        }
+      }
+    },
+    "Leg Press Calf Raise" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leg Press'te Kalf Raise"
+          }
+        }
+      }
+    },
+    "Legs" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bacak"
+          }
+        }
+      }
+    },
+    "Legs and core" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bacak ve karın"
+          }
+        }
+      }
+    },
+    "Legs, row, incline press" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bacak, row, eğimli press"
+          }
+        }
+      }
+    },
+    "Lentil and quinoa bowl" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mercimekli kinoa kasesi"
+          }
+        }
+      }
+    },
+    "Lentils" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mercimek"
+          }
+        }
+      }
+    },
+    "Lentils, bulgur and yogurt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mercimek, bulgur ve yoğurt"
+          }
+        }
+      }
+    },
+    "Let it rise with control" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontrollü şekilde yukarı bırak"
+          }
+        }
+      }
+    },
+    "Let the heels come back" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Topuklarını geri bırak"
+          }
+        }
+      }
+    },
+    "Let the shoulders reach forward" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omuzlarının öne uzanmasına izin ver"
+          }
+        }
+      }
+    },
+    "Lie back with dumbbells at the chest" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dambıllar göğsünde, sırtüstü uzan"
+          }
+        }
+      }
+    },
+    "Lie back, dumbbells above the chest" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sırtüstü uzan, dambıllar göğsünün üstünde"
+          }
+        }
+      }
+    },
+    "Lie face down on a 30° bench" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30° sehpaya yüzüstü uzan"
+          }
+        }
+      }
+    },
+    "Lie face down on a bench" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sehpaya yüzüstü uzan"
+          }
+        }
+      }
+    },
+    "Lie face down, arms in a Y" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yüzüstü uzan, kolların Y şeklinde"
+          }
+        }
+      }
+    },
+    "Lie face down, arms overhead" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yüzüstü uzan, kolların başının üstünde"
+          }
+        }
+      }
+    },
+    "Lie on a bench, bar above the shoulders" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sehpaya uzan, bar omuzlarının üstünde"
+          }
+        }
+      }
+    },
+    "Lie on a bench, dumbbell above the chest" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sehpaya uzan, dambıl göğsünün üstünde"
+          }
+        }
+      }
+    },
+    "Lie on the floor, dumbbells above the chest" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yere uzan, dambıllar göğsünün üstünde"
+          }
+        }
+      }
+    },
+    "Lie on your back, arms and knees up" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sırtüstü uzan, kolların ve dizlerin yukarıda"
+          }
+        }
+      }
+    },
+    "Lie on your back, heels on a towel" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sırtüstü uzan, topukların bir havlunun üstünde"
+          }
+        }
+      }
+    },
+    "Lie on your back, one foot planted" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sırtüstü uzan, bir ayağın yerde"
+          }
+        }
+      }
+    },
+    "Lie under a sturdy table" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sağlam bir masanın altına uzan"
+          }
+        }
+      }
+    },
+    "Lie with eyes under the bar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gözlerin barın altında olacak şekilde uzan"
+          }
+        }
+      }
+    },
+    "Lift from the shoulder blades" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kürek kemiklerinden kaldır"
+          }
+        }
+      }
+    },
+    "Lift hips until straight" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vücudun düzleşene kadar kalçanı kaldır"
+          }
+        }
+      }
+    },
+    "Lift the arms" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kollarını kaldır"
+          }
+        }
+      }
+    },
+    "Lift the hips" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalçanı kaldır"
+          }
+        }
+      }
+    },
+    "Lift the knees to the chest" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dizlerini göğsüne çek"
+          }
+        }
+      }
+    },
+    "Lock out" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kolları tam aç"
+          }
+        }
+      }
+    },
+    "Long step" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uzun adım"
+          }
+        }
+      }
+    },
+    "Low-to-High Cable Fly" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aşağıdan Yukarı Kablo Fly"
+          }
+        }
+      }
+    },
+    "Lower" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alt Vücut"
+          }
+        }
+      }
+    },
+    "Lower as slowly as you can" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Olabildiğince yavaş in"
+          }
+        }
+      }
+    },
+    "Lower back pressed down" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belin yere bastırılı"
+          }
+        }
+      }
+    },
+    "Lower back stays on the pad" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belin pede yaslı kalsın"
+          }
+        }
+      }
+    },
+    "Lower behind the head" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başının arkasına indir"
+          }
+        }
+      }
+    },
+    "Lower below the step" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Basamağın altına in"
+          }
+        }
+      }
+    },
+    "Lower edge is harder" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kenar ne kadar alçaksa o kadar zor"
+          }
+        }
+      }
+    },
+    "Lower fully" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamamen indir"
+          }
+        }
+      }
+    },
+    "Lower into a full stretch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tam esneyene kadar in"
+          }
+        }
+      }
+    },
+    "Lower it behind the head" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dambılı başının arkasına indir"
+          }
+        }
+      }
+    },
+    "Lower slowly" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yavaşça indir"
+          }
+        }
+      }
+    },
+    "Lower slowly to full depth" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yavaşça tam derinliğe in"
+          }
+        }
+      }
+    },
+    "Lower the back knee" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arkadaki dizi indir"
+          }
+        }
+      }
+    },
+    "Lower the chest" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Göğsünü indir"
+          }
+        }
+      }
+    },
+    "Lower the chest to the edge" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Göğsünü kenara indir"
+          }
+        }
+      }
+    },
+    "Lower the head to the floor" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başını yere doğru indir"
+          }
+        }
+      }
+    },
+    "Lower the hips" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalçanı indir"
+          }
+        }
+      }
+    },
+    "Lower the opposite arm and leg" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Karşı kol ve bacağı indir"
+          }
+        }
+      }
+    },
+    "Lower to a deep stretch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Derin esneyene kadar indir"
+          }
+        }
+      }
+    },
+    "Lower to just below the collarbone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Köprücük kemiğinin hemen altına indir"
+          }
+        }
+      }
+    },
+    "Lower to the chest" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Göğsüne indir"
+          }
+        }
+      }
+    },
+    "Lower to the chin" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çene hizasına indir"
+          }
+        }
+      }
+    },
+    "Lower to the ears" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kulak hizasına indir"
+          }
+        }
+      }
+    },
+    "Lower to the shoulder" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omzuna indir"
+          }
+        }
+      }
+    },
+    "Lower until almost straight" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neredeyse düzleşene kadar indir"
+          }
+        }
+      }
+    },
+    "Lower until chest nearly touches" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Göğsün neredeyse yere değene kadar in"
+          }
+        }
+      }
+    },
+    "Lower until elbows reach 90°" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dirseklerin 90° olana kadar in"
+          }
+        }
+      }
+    },
+    "Lower until elbows touch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dirseklerin yere değene kadar indir"
+          }
+        }
+      }
+    },
+    "Lower until knees reach about 90°" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dizler yaklaşık 90° olana kadar indir"
+          }
+        }
+      }
+    },
+    "Lower until the back knee is near the floor" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arkadaki diz yere yaklaşana kadar in"
+          }
+        }
+      }
+    },
+    "Lower with control" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontrollü indir"
+          }
+        }
+      }
+    },
+    "Lower with elbows tight" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dirseklerini vücuduna yakın tutarak in"
+          }
+        }
+      }
+    },
+    "Lunch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öğle Yemeği"
+          }
+        }
+      }
+    },
+    "Lying Leg Curl" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yatarak Leg Curl"
+          }
+        }
+      }
+    },
+    "Lying Triceps Extension" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yatarak Triceps Extension"
+          }
+        }
+      }
+    },
+    "Machine Chest Press" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Makine Chest Press"
+          }
+        }
+      }
+    },
+    "Machine Row" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Makine Row"
+          }
+        }
+      }
+    },
+    "Machine Shoulder Press" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Makine Shoulder Press"
+          }
+        }
+      }
+    },
+    "Milk" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Süt"
+          }
+        }
+      }
+    },
+    "Mobility" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mobilite"
+          }
+        }
+      }
+    },
+    "Morning Snack" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sabah Ara Öğünü"
+          }
+        }
+      }
+    },
+    "Most weight on the front leg" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ağırlığın çoğu öndeki bacakta"
+          }
+        }
+      }
+    },
+    "Move at the hips" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalçadan hareket et"
+          }
+        }
+      }
+    },
+    "Move slowly" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yavaş hareket et"
+          }
+        }
+      }
+    },
+    "Neck relaxed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boyun gevşek"
+          }
+        }
+      }
+    },
+    "No bouncing" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sektirme yok"
+          }
+        }
+      }
+    },
+    "No swinging" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sallanma yok"
+          }
+        }
+      }
+    },
+    "Oats" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yulaf"
+          }
+        }
+      }
+    },
+    "Olive oil" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeytinyağı"
+          }
+        }
+      }
+    },
+    "On 5 of 7 days." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haftada 7 günün 5'inde."
+          }
+        }
+      }
+    },
+    "On 6 of 7 days." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haftada 7 günün 6'sında."
+          }
+        }
+      }
+    },
+    "On the %@ days you chose." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seçtiğin %@ günde."
+          }
+        }
+      }
+    },
+    "One foot planted" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir ayağın yerde"
+          }
+        }
+      }
+    },
+    "One rep is one slow breath" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir tekrar, bir yavaş nefes"
+          }
+        }
+      }
+    },
+    "One-Arm Dumbbell Row" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tek Kol Dambıl Row"
+          }
+        }
+      }
+    },
+    "Open the arms" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kollarını aç"
+          }
+        }
+      }
+    },
+    "Open the arms wide" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kollarını iki yana aç"
+          }
+        }
+      }
+    },
+    "Open to a stretch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esneyene kadar aç"
+          }
+        }
+      }
+    },
+    "Overhead Cable Extension" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baş Üstü Kablo Extension"
+          }
+        }
+      }
+    },
+    "Overhead Press" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overhead Press"
+          }
+        }
+      }
+    },
+    "Overhead Triceps Extension" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baş Üstü Triceps Extension"
+          }
+        }
+      }
+    },
+    "Pad below the hip bones" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ped kalça kemiklerinin altında"
+          }
+        }
+      }
+    },
+    "Pad just above the heels" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ped topuklarının hemen üstünde"
+          }
+        }
+      }
+    },
+    "Pad on the lower shin" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ped kaval kemiğinin alt kısmında"
+          }
+        }
+      }
+    },
+    "Pads on the knees" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pedler dizlerinin üstünde"
+          }
+        }
+      }
+    },
+    "Pallof Press" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pallof Press"
+          }
+        }
+      }
+    },
+    "Palms face each other" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avuç içlerin birbirine bakıyor"
+          }
+        }
+      }
+    },
+    "Palms face you" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avuç içlerin sana bakıyor"
+          }
+        }
+      }
+    },
+    "Pause at the bottom" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altta bekle"
+          }
+        }
+      }
+    },
+    "Pause at the top" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Üstte bekle"
+          }
+        }
+      }
+    },
+    "Peanut butter" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fıstık ezmesi"
+          }
+        }
+      }
+    },
+    "Pec Deck" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pec Deck"
+          }
+        }
+      }
+    },
+    "Pike Push-Up" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pike Şınav"
+          }
+        }
+      }
+    },
+    "Place one foot on a knee-high step" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir ayağını diz yüksekliğinde bir basamağa koy"
+          }
+        }
+      }
+    },
+    "Plank" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plank"
+          }
+        }
+      }
+    },
+    "Potatoes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Patates"
+          }
+        }
+      }
+    },
+    "Press back up" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tekrar yukarı it"
+          }
+        }
+      }
+    },
+    "Press overhead" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başının üstüne it"
+          }
+        }
+      }
+    },
+    "Press straight up" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dümdüz yukarı it"
+          }
+        }
+      }
+    },
+    "Press the handle straight out" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutamağı dümdüz öne it"
+          }
+        }
+      }
+    },
+    "Press together" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Birlikte it"
+          }
+        }
+      }
+    },
+    "Press until arms are almost straight" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kolların neredeyse düzleşene kadar it"
+          }
+        }
+      }
+    },
+    "Press up" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yukarı it"
+          }
+        }
+      }
+    },
+    "Press up and forward" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yukarı ve öne it"
+          }
+        }
+      }
+    },
+    "Press up and slightly back" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yukarı ve hafifçe geriye it"
+          }
+        }
+      }
+    },
+    "Press up over the chest" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Göğsünün üstüne doğru it"
+          }
+        }
+      }
+    },
+    "Press without locking hard" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dizleri sert kilitlemeden it"
+          }
+        }
+      }
+    },
+    "Protein oats with banana" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muzlu proteinli yulaf"
+          }
+        }
+      }
+    },
+    "Protein shake, banana and nuts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Protein shake, muz ve kuruyemiş"
+          }
+        }
+      }
+    },
+    "Pull" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çekiş"
+          }
+        }
+      }
+    },
+    "Pull back" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geriye çek"
+          }
+        }
+      }
+    },
+    "Pull elbows to the ribs" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dirsekleri kaburgalara çek"
+          }
+        }
+      }
+    },
+    "Pull it back over the chest" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Göğsünün üstüne geri çek"
+          }
+        }
+      }
+    },
+    "Pull the bar to the upper chest" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Barı göğsünün üstüne çek"
+          }
+        }
+      }
+    },
+    "Pull the chest up" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Göğsünü yukarı çek"
+          }
+        }
+      }
+    },
+    "Pull the elbows to your sides" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dirseklerini yanlarına çek"
+          }
+        }
+      }
+    },
+    "Pull the handle to the belly" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutamağı karnına çek"
+          }
+        }
+      }
+    },
+    "Pull the slack out first" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Önce barı gergin hale getir"
+          }
+        }
+      }
+    },
+    "Pull to the belly" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Karnına doğru çek"
+          }
+        }
+      }
+    },
+    "Pull to the forehead" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alnına doğru çek"
+          }
+        }
+      }
+    },
+    "Pull toward the eyes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gözlerine doğru çek"
+          }
+        }
+      }
+    },
+    "Pull until chin clears" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çenen barı geçene kadar çek"
+          }
+        }
+      }
+    },
+    "Pull-Up" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Barfiks"
+          }
+        }
+      }
+    },
+    "Pumpkin seeds" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kabak çekirdeği"
+          }
+        }
+      }
+    },
+    "Push" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İtiş"
+          }
+        }
+      }
+    },
+    "Push / Pull / Legs" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İtiş / Çekiş / Bacak"
+          }
+        }
+      }
+    },
+    "Push away" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yerden it"
+          }
+        }
+      }
+    },
+    "Push down to straight arms" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kolların düzleşene kadar aşağı it"
+          }
+        }
+      }
+    },
+    "Push hips back" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalçanı geriye it"
+          }
+        }
+      }
+    },
+    "Push the floor away" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeri it"
+          }
+        }
+      }
+    },
+    "Push through the front foot" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öndeki ayağınla it"
+          }
+        }
+      }
+    },
+    "Push through the front foot to return" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öndeki ayağınla iterek geri dön"
+          }
+        }
+      }
+    },
+    "Push through the heel" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Topuğundan it"
+          }
+        }
+      }
+    },
+    "Push through the whole foot" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tüm ayağınla it"
+          }
+        }
+      }
+    },
+    "Push with the toes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parmak uçlarınla it"
+          }
+        }
+      }
+    },
+    "Push-Up" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şınav"
+          }
+        }
+      }
+    },
+    "Quads" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ön Bacak"
+          }
+        }
+      }
+    },
+    "Quads, hamstrings, glutes, calves" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ön bacak, arka bacak, kalça, baldır"
+          }
+        }
+      }
+    },
+    "Quinoa" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kinoa"
+          }
+        }
+      }
+    },
+    "Raise out to the sides" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yanlara doğru kaldır"
+          }
+        }
+      }
+    },
+    "Raise to shoulder height" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omuz hizasına kaldır"
+          }
+        }
+      }
+    },
+    "Reach %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Hedefine Ulaş"
+          }
+        }
+      }
+    },
+    "Reach at the top" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Üstte uzan"
+          }
+        }
+      }
+    },
+    "Reach back for the box" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sehpaya doğru geriye otur"
+          }
+        }
+      }
+    },
+    "Reach back for the seat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sandalyeye doğru geriye otur"
+          }
+        }
+      }
+    },
+    "Reach forward again" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tekrar öne uzan"
+          }
+        }
+      }
+    },
+    "Red peppers" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kırmızı biber"
+          }
+        }
+      }
+    },
+    "Return and switch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geri dön ve taraf değiştir"
+          }
+        }
+      }
+    },
+    "Return slowly" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yavaşça geri dön"
+          }
+        }
+      }
+    },
+    "Return to a stretch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esneyerek geri dön"
+          }
+        }
+      }
+    },
+    "Reverse Fly" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reverse Fly"
+          }
+        }
+      }
+    },
+    "Reverse Lunge" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geri Lunge"
+          }
+        }
+      }
+    },
+    "Reverse Pec Deck" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reverse Pec Deck"
+          }
+        }
+      }
+    },
+    "Ribs down" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaburgalar aşağıda"
+          }
+        }
+      }
+    },
+    "Rice" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pirinç"
+          }
+        }
+      }
+    },
+    "Rise as high as you can" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çıkabildiğin kadar yüksel"
+          }
+        }
+      }
+    },
+    "Rise onto the toes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parmak uçlarına yüksel"
+          }
+        }
+      }
+    },
+    "Rise until in line" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vücudun düz bir çizgi olana kadar doğrul"
+          }
+        }
+      }
+    },
+    "Romanian Deadlift" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Romanian Deadlift"
+          }
+        }
+      }
+    },
+    "Rope at face height" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halat yüz hizasında"
+          }
+        }
+      }
+    },
+    "Row both dumbbells" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İki dambılı birlikte çek"
+          }
+        }
+      }
+    },
+    "Row the dumbbell to the hip" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dambılı kalçana doğru çek"
+          }
+        }
+      }
+    },
+    "Row to the lower ribs" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alt kaburgalarına doğru çek"
+          }
+        }
+      }
+    },
+    "Salmon" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Somon"
+          }
+        }
+      }
+    },
+    "Salmon, potatoes, asparagus" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Somon, patates, kuşkonmaz"
+          }
+        }
+      }
+    },
+    "Seated Cable Row" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oturarak Kablo Row"
+          }
+        }
+      }
+    },
+    "Seated Calf Raise" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oturarak Kalf Raise"
+          }
+        }
+      }
+    },
+    "Seated Leg Curl" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oturarak Leg Curl"
+          }
+        }
+      }
+    },
+    "Set the bench to 30°" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sehpayı 30°'ye ayarla"
+          }
+        }
+      }
+    },
+    "Set the pad behind the ankles" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pedi ayak bileklerinin arkasına ayarla"
+          }
+        }
+      }
+    },
+    "Set the seat so handles meet the chest" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koltuğu tutamaklar göğsüne gelecek şekilde ayarla"
+          }
+        }
+      }
+    },
+    "Set the seat so hands meet mid chest" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koltuğu ellerin göğüs ortasına gelecek şekilde ayarla"
+          }
+        }
+      }
+    },
+    "Shins close to upright" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaval kemiklerin dike yakın"
+          }
+        }
+      }
+    },
+    "Shins upright at the top" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Üstte kaval kemiklerin dik"
+          }
+        }
+      }
+    },
+    "Shoulder blades back" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kürek kemikleri geride"
+          }
+        }
+      }
+    },
+    "Shoulder blades pinned" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kürek kemikleri sabit"
+          }
+        }
+      }
+    },
+    "Shoulders" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omuz"
+          }
+        }
+      }
+    },
+    "Shoulders down" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omuzlar aşağıda"
+          }
+        }
+      }
+    },
+    "Shoulders under the pads" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omuzların pedlerin altında"
+          }
+        }
+      }
+    },
+    "Shrimp" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Karides"
+          }
+        }
+      }
+    },
+    "Shrimp, quinoa and peppers" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Karides, kinoa ve biber"
+          }
+        }
+      }
+    },
+    "Single-Leg Calf Raise" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tek Bacak Kalf Raise"
+          }
+        }
+      }
+    },
+    "Single-Leg Glute Bridge" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tek Bacak Kalça Köprüsü"
+          }
+        }
+      }
+    },
+    "Single-Leg Hip Thrust" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tek Bacak Hip Thrust"
+          }
+        }
+      }
+    },
+    "Sit back slowly until you touch it" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sandalyeye değene kadar yavaşça geriye otur"
+          }
+        }
+      }
+    },
+    "Sit back until you touch it" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sehpaya değene kadar geriye otur"
+          }
+        }
+      }
+    },
+    "Sit down and back to below parallel" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paralelin altına inene kadar geriye ve aşağı otur"
+          }
+        }
+      }
+    },
+    "Slide down until thighs are level" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uylukların yere paralel olana kadar kay"
+          }
+        }
+      }
+    },
+    "Slide the heels out and pull them back" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Topuklarını ileri kaydır ve geri çek"
+          }
+        }
+      }
+    },
+    "Sliding Leg Curl" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaydırmalı Leg Curl"
+          }
+        }
+      }
+    },
+    "Slight bend in the elbows" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dirsekler hafif bükük"
+          }
+        }
+      }
+    },
+    "Slow at the bottom" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altta yavaş"
+          }
+        }
+      }
+    },
+    "Slow on the way back" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dönüşte yavaş"
+          }
+        }
+      }
+    },
+    "Slow on the way down" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İnerken yavaş"
+          }
+        }
+      }
+    },
+    "Slow on the way out" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Açılırken yavaş"
+          }
+        }
+      }
+    },
+    "Slow Pull-Up Lowering" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yavaş İnişli Barfiks"
+          }
+        }
+      }
+    },
+    "Slowly, so most of it is muscle." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yavaş yavaş, böylece çoğu kas olur."
+          }
+        }
+      }
+    },
+    "Snack" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ara Öğün"
+          }
+        }
+      }
+    },
+    "Soft elbows" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dirsekler hafif bükük"
+          }
+        }
+      }
+    },
+    "Soft knees" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dizler hafif bükük"
+          }
+        }
+      }
+    },
+    "Soy milk" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soya sütü"
+          }
+        }
+      }
+    },
+    "Soy protein" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soya proteini"
+          }
+        }
+      }
+    },
+    "Soy shake, banana and peanut butter" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soya shake, muz ve fıstık ezmesi"
+          }
+        }
+      }
+    },
+    "Spinach" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ispanak"
+          }
+        }
+      }
+    },
+    "Squat between your heels" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Topuklarının arasına çömel"
+          }
+        }
+      }
+    },
+    "Squat, press, row" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Squat, press, row"
+          }
+        }
+      }
+    },
+    "Squeeze at the top" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Üstte sık"
+          }
+        }
+      }
+    },
+    "Squeeze for a second" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir saniye sık"
+          }
+        }
+      }
+    },
+    "Squeeze glutes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalçanı sık"
+          }
+        }
+      }
+    },
+    "Squeeze glutes to stand" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalçanı sıkarak doğrul"
+          }
+        }
+      }
+    },
+    "Squeeze in the middle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ortada sık"
+          }
+        }
+      }
+    },
+    "Squeeze the dumbbell between the feet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dambılı ayaklarının arasında sık"
+          }
+        }
+      }
+    },
+    "Squeeze the shoulder blades" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kürek kemiklerini sık"
+          }
+        }
+      }
+    },
+    "Stand holding the bar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Barı tutarak dik dur"
+          }
+        }
+      }
+    },
+    "Stand in front of a sturdy chair" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sağlam bir sandalyenin önünde dur"
+          }
+        }
+      }
+    },
+    "Stand on one foot on a step" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir basamakta tek ayak üstünde dur"
+          }
+        }
+      }
+    },
+    "Stand side-on to a cable at chest height" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Göğüs hizasındaki kabloya yan dur"
+          }
+        }
+      }
+    },
+    "Stand side-on to a low cable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alçak kabloya yan dur"
+          }
+        }
+      }
+    },
+    "Stand tall" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dik dur"
+          }
+        }
+      }
+    },
+    "Stand up" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalk"
+          }
+        }
+      }
+    },
+    "Stand up keeping the chest tall" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Göğsünü dik tutarak kalk"
+          }
+        }
+      }
+    },
+    "Stand up on it" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Basamağın üstüne çık"
+          }
+        }
+      }
+    },
+    "Stand up tall" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dimdik kalk"
+          }
+        }
+      }
+    },
+    "Stand up with the bar close" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Barı vücuduna yakın tutarak kalk"
+          }
+        }
+      }
+    },
+    "Stand up without rocking" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sallanmadan kalk"
+          }
+        }
+      }
+    },
+    "Stand without using your hands" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ellerini kullanmadan kalk"
+          }
+        }
+      }
+    },
+    "Standing Calf Raise" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayakta Kalf Raise"
+          }
+        }
+      }
+    },
+    "Start from a dead hang" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tam asılı pozisyondan başla"
+          }
+        }
+      }
+    },
+    "Step back and lower the back knee" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geri adım at ve arkadaki dizi indir"
+          }
+        }
+      }
+    },
+    "Step back, not down" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aşağıya değil geriye adım at"
+          }
+        }
+      }
+    },
+    "Step forward" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öne adım at"
+          }
+        }
+      }
+    },
+    "Step up again" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tekrar basamakla yüksel"
+          }
+        }
+      }
+    },
+    "Step up until the chin is over the bar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çenen barın üstüne gelene kadar basamakla yüksel"
+          }
+        }
+      }
+    },
+    "Step-Up" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Step-Up"
+          }
+        }
+      }
+    },
+    "Stop at shoulder height" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omuz hizasında dur"
+          }
+        }
+      }
+    },
+    "Stop before the hips curl" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalçan kıvrılmadan dur"
+          }
+        }
+      }
+    },
+    "Stop when the body is straight" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vücudun düz olunca dur"
+          }
+        }
+      }
+    },
+    "Stop when you drop fast" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hızla düşmeye başlayınca dur"
+          }
+        }
+      }
+    },
+    "Straighten the arms" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kollarını düzleştir"
+          }
+        }
+      }
+    },
+    "Straighten the legs" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bacaklarını düzleştir"
+          }
+        }
+      }
+    },
+    "Strawberries" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çilek"
+          }
+        }
+      }
+    },
+    "Stretch at the bottom" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altta esne"
+          }
+        }
+      }
+    },
+    "Sweep up and together" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yukarı ve içe doğru getir"
+          }
+        }
+      }
+    },
+    "Sweet potato" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tatlı patates"
+          }
+        }
+      }
+    },
+    "Table Row" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masa Altında Row"
+          }
+        }
+      }
+    },
+    "Tempeh" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempeh"
+          }
+        }
+      }
+    },
+    "Tempeh, rice and broccoli" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempeh, pirinç ve brokoli"
+          }
+        }
+      }
+    },
+    "Tempo Squat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempolu Squat"
+          }
+        }
+      }
+    },
+    "Thighs locked under the pad" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uylukların pedin altında sabit"
+          }
+        }
+      }
+    },
+    "Three seconds down" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Üç saniyede in"
+          }
+        }
+      }
+    },
+    "Thumbs point back" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başparmaklar geriyi gösteriyor"
+          }
+        }
+      }
+    },
+    "Thumbs up" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başparmaklar yukarı"
+          }
+        }
+      }
+    },
+    "Tofu" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tofu"
+          }
+        }
+      }
+    },
+    "Tofu scramble on toast" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kızarmış ekmek üstünde tofu çırpma"
+          }
+        }
+      }
+    },
+    "Tofu, rice and peppers" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tofu, pirinç ve biber"
+          }
+        }
+      }
+    },
+    "Tomatoes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Domates"
+          }
+        }
+      }
+    },
+    "Touch, do not drop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Değ, kendini bırakma"
+          }
+        }
+      }
+    },
+    "Train for 12 Weeks" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "12 Hafta Antrenman Yap"
+          }
+        }
+      }
+    },
+    "Triceps" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Triseps"
+          }
+        }
+      }
+    },
+    "Triceps Pushdown" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Triceps Pushdown"
+          }
+        }
+      }
+    },
+    "Tuna, pasta and tomatoes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ton balığı, makarna ve domates"
+          }
+        }
+      }
+    },
+    "Turkey breast" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hindi göğsü"
+          }
+        }
+      }
+    },
+    "Turkey, bulgur and peppers" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hindi, bulgur ve biber"
+          }
+        }
+      }
+    },
+    "Two seconds up, two down" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İki saniye yukarı, iki saniye aşağı"
+          }
+        }
+      }
+    },
+    "Upper" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Üst Vücut"
+          }
+        }
+      }
+    },
+    "Upper / Lower" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Üst / Alt Vücut"
+          }
+        }
+      }
+    },
+    "Upper / Lower + Full Body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Üst / Alt + Tüm Vücut"
+          }
+        }
+      }
+    },
+    "Upper / Lower + Push / Pull / Legs" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Üst / Alt + İtiş / Çekiş / Bacak"
+          }
+        }
+      }
+    },
+    "Upper arms still" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Üst kollar sabit"
+          }
+        }
+      }
+    },
+    "Upper back on a bench, bar on the hips" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sırtının üstü sehpada, bar kalçanda"
+          }
+        }
+      }
+    },
+    "Upper back on a bench, dumbbell on the hips" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sırtının üstü sehpada, dambıl kalçanda"
+          }
+        }
+      }
+    },
+    "Upper back on a sofa or bench" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sırtının üstü bir kanepede ya da sehpada"
+          }
+        }
+      }
+    },
+    "Walk %@ Steps" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Adım Yürü"
+          }
+        }
+      }
+    },
+    "Walking Lunge" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yürüyerek Lunge"
+          }
+        }
+      }
+    },
+    "Wall Sit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duvarda Oturma"
+          }
+        }
+      }
+    },
+    "Walnuts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ceviz"
+          }
+        }
+      }
+    },
+    "Weight on the whole foot" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ağırlık tüm ayakta"
+          }
+        }
+      }
+    },
+    "Weights close" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ağırlıklar vücuduna yakın"
+          }
+        }
+      }
+    },
+    "Whey protein" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whey protein"
+          }
+        }
+      }
+    },
+    "White fish" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beyaz balık"
+          }
+        }
+      }
+    },
+    "White fish, rice and spinach" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beyaz balık, pirinç ve ıspanak"
+          }
+        }
+      }
+    },
+    "Whole foot on the step" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tüm ayağın basamakta"
+          }
+        }
+      }
+    },
+    "Whole-wheat bread" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tam buğday ekmeği"
+          }
+        }
+      }
+    },
+    "Whole-wheat pasta" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tam buğday makarna"
+          }
+        }
+      }
+    },
+    "Wrists over elbows" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bilekler dirseklerin üstünde"
+          }
+        }
+      }
+    },
+    "Wrists stacked" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bilekler dirseklerin üstünde"
+          }
+        }
+      }
+    },
+    "Yogurt, oats and blueberries" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yoğurt, yulaf ve yaban mersini"
+          }
+        }
+      }
+    },
+    "Yogurt, strawberries and nuts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yoğurt, çilek ve kuruyemiş"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

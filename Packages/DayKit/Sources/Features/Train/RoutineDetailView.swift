@@ -9,9 +9,9 @@ struct RoutineDetailView: View {
     @Query private var sets: [SetLog]
 
     var body: some View {
-        Screen(title: routine.name) {
-            Text(routine.focus).font(.subheadline).foregroundStyle(Theme.ink2)
-            SectionHeader("Exercises", trailing: "\(routine.items.count)")
+        Screen(title: Content.text(routine.name)) {
+            Text(Content.text(routine.focus)).font(.subheadline).foregroundStyle(Theme.ink2)
+            SectionHeader(String(localized: "Exercises"), trailing: "\(routine.items.count)")
             InsetGroup {
                 let items = routine.orderedItems
                 ForEach(items) { item in
@@ -49,11 +49,11 @@ struct ExerciseRow: View {
             }
             .frame(width: 42, height: 42)
             VStack(alignment: .leading, spacing: 2) {
-                Text(exercise.name).font(.body).foregroundStyle(Theme.ink)
+                Text(Content.text(exercise.name)).font(.body).foregroundStyle(Theme.ink)
                 HStack(spacing: 6) {
                     Text(item.repText).font(.subheadline).foregroundStyle(Theme.ink2)
                     if !previous.isEmpty && change != 0 {
-                        Text("\(change > 0 ? "+" : "")\(change, specifier: "%g") kg")
+                        Text(verbatim: "\(change > 0 ? "+" : "")\(change.formatted()) kg")
                             .font(.footnote.weight(.semibold))
                             .foregroundStyle(change > 0 ? Theme.ink : Theme.ink3)
                     }
@@ -62,7 +62,7 @@ struct ExerciseRow: View {
             Spacer()
             if let w = exercise.workingWeightKg {
                 HStack(alignment: .firstTextBaseline, spacing: 2) {
-                    Text("\(w, specifier: "%g")").font(.metricMD).foregroundStyle(Theme.ink)
+                    Text(w.formatted()).font(.metricMD).foregroundStyle(Theme.ink)
                     Text("kg").font(.footnote).foregroundStyle(Theme.ink2)
                 }
             } else if exercise.needsWeight {

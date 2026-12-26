@@ -41,7 +41,7 @@ public enum MealIdeas {
         }
     }
 
-    static let eggGrams = 50.0
+    public static let eggGrams = 50.0
 
     /// The day's ideas, in the order of `targets`. `day` is any number that grows by one a day.
     public static func make(for targets: [Target], pattern: EatingPattern, day: Int) -> [MealIdea] {

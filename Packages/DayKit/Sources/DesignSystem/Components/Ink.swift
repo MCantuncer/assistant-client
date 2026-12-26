@@ -84,7 +84,7 @@ public struct TabScreen<Trailing: View, Content: View>: View {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(alignment: .bottom) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(overline.uppercased())
+                        Text(overline.localizedUppercase)
                             .font(.footnote.weight(.semibold))
                             .foregroundStyle(Theme.ink2)
                         Text(title)

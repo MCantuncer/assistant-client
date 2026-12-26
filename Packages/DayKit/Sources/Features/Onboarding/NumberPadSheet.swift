@@ -44,7 +44,8 @@ struct NumberPadSheet: View {
             .frame(minHeight: Space.tapMin)
 
             HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Text(entry.text).font(.metric(56)).foregroundStyle(entry.isUntouched ? Theme.ink2 : Theme.ink)
+                Text(entry.text.replacingOccurrences(of: ".", with: decimalSeparator))
+                    .font(.metric(56)).foregroundStyle(entry.isUntouched ? Theme.ink2 : Theme.ink)
                 if entry.unit != .ft { Text(entry.unit.rawValue).font(.title3.weight(.semibold)).foregroundStyle(Theme.ink2) }
             }
             .lineLimit(1)
@@ -63,11 +64,11 @@ struct NumberPadSheet: View {
                     }
                 }
                 GridRow {
-                    key(label: Text("."), name: "Decimal point") { entry.typePoint() }
+                    key(label: Text(verbatim: decimalSeparator), name: String(localized: "Decimal point")) { entry.typePoint() }
                         .opacity(entry.allowsPoint ? 1 : 0)
                         .disabled(!entry.allowsPoint)
                     digit(0)
-                    key(label: Image(systemName: "delete.left"), name: "Delete") { entry.delete() }
+                    key(label: Image(systemName: "delete.left"), name: String(localized: "Delete")) { entry.delete() }
                 }
             }
         }
@@ -78,6 +79,9 @@ struct NumberPadSheet: View {
         .presentationDetents([.height(520)])
         .presentationDragIndicator(.visible)
     }
+
+    /// "," in Turkish and most of Europe. Typed values keep "." inside.
+    private var decimalSeparator: String { Locale.current.decimalSeparator ?? "." }
 
     private func digit(_ value: Int) -> some View {
         key(label: Text("\(value)"), name: "\(value)") { entry.type(digit: value) }

@@ -21,7 +21,13 @@ public struct WeightText: Sendable {
 
     /// "2 to 3 kg"
     public func range(_ kg: Double) -> String {
+        let parts = rangeParts(kg)
+        return "\(parts.low) to \(parts.high)"
+    }
+
+    /// "2" and "3 kg": the ends of `range`, for sentences in other languages.
+    public func rangeParts(_ kg: Double) -> (low: String, high: String) {
         let low = max(Int(converted(kg).rounded(.down)), 1)
-        return "\(low) to \(low + 1) \(unit)"
+        return ("\(low)", "\(low + 1) \(unit)")
     }
 }

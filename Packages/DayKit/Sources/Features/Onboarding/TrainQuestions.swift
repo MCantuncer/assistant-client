@@ -9,7 +9,10 @@ struct HealthLimitQuestion: View {
     var body: some View {
         QuestionTitle(title: "Before You Train", helper: "Does any of these apply to you?")
         InsetGroup {
-            let items = ["A heart condition", "Chest pain when you exert yourself", "Pregnancy", "A limit set by your doctor"]
+            let items = [
+                String(localized: "A heart condition"), String(localized: "Chest pain when you exert yourself"),
+                String(localized: "Pregnancy"), String(localized: "A limit set by your doctor")
+            ]
             ForEach(items, id: \.self) { item in
                 HStack(spacing: Space.s3) {
                     Circle().fill(Theme.glyph).frame(width: 5, height: 5)
@@ -20,11 +23,15 @@ struct HealthLimitQuestion: View {
             }
         }
         .padding(.bottom, Space.s1)
-        ChoiceRow(title: "None of These", selected: answers.hasHealthLimit == false) {
+        ChoiceRow(title: String(localized: "None of These"), selected: answers.hasHealthLimit == false) {
             answers.hasHealthLimit = false
             chosen()
         }
-        ChoiceRow(title: "One or More Apply", subtitle: "You start easy. Clear the plan with your doctor first.", selected: answers.hasHealthLimit == true) {
+        ChoiceRow(
+            title: String(localized: "One or More Apply"),
+            subtitle: String(localized: "You start easy. Clear the plan with your doctor first."),
+            selected: answers.hasHealthLimit == true
+        ) {
             answers.hasHealthLimit = true
             chosen()
         }
@@ -58,7 +65,9 @@ struct DaysQuestion: View {
             if answers.trainingLevel == .new, answers.trainingDays.count > 4 { newLifterCard }
             YourWeekCard(answers: answers)
         } else {
-            Text(answers.trainingDays.count < 2 ? "Choose at least two days." : "Keep one day free, so your body can recover.")
+            Text(answers.trainingDays.count < 2
+                ? String(localized: "Choose at least two days.")
+                : String(localized: "Keep one day free, so your body can recover."))
                 .font(.footnote).foregroundStyle(Theme.ink2).padding(.horizontal, Space.s1)
         }
     }
@@ -67,7 +76,7 @@ struct DaysQuestion: View {
         Card {
             HStack(spacing: Space.s2) {
                 SignalDot()
-                Overline("Four Is Enough to Start")
+                Overline(String(localized: "Four Is Enough to Start"))
             }
             Text("In the first months you grow as much on four days as on \(answers.trainingDays.count), and joints get time to adapt. Walk on the other days.")
                 .font(.subheadline).foregroundStyle(Theme.ink2)
@@ -118,14 +127,14 @@ struct YourWeekCard: View {
     var body: some View {
         let plan = PlanBuilder.build(answers)
         Card {
-            Overline("Your Week")
-            Text(plan.splitName).font(.title3.bold()).foregroundStyle(Theme.ink)
+            Overline(String(localized: "Your Week"))
+            Text(Content.text(plan.splitName)).font(.title3.bold()).foregroundStyle(Theme.ink)
             Text(Split.reason(plan.routines.map(\.name))).font(.subheadline).foregroundStyle(Theme.ink2)
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: min(answers.trainingDays.count, 4)), spacing: 6) {
                 ForEach(PlanBuilder.ordered(answers.trainingDays), id: \.self) { day in
                     VStack(spacing: 2) {
                         Text(Weekday.short(day)).font(.caption2).foregroundStyle(Theme.ink2)
-                        Text(plan.routines.first { $0.weekdays.contains(day) }?.name ?? "")
+                        Text(Content.text(plan.routines.first { $0.weekdays.contains(day) }?.name ?? ""))
                             .font(.caption.weight(.semibold)).foregroundStyle(Theme.ink)
                             .lineLimit(1).minimumScaleFactor(0.7)
                     }
@@ -161,7 +170,7 @@ struct SessionQuestion: View {
             }
         }
         .sensoryFeedback(.selection, trigger: answers.sessionMinutes)
-        ListLabel("When Can You Train? Choose All That Work.")
+        ListLabel(String(localized: "When Can You Train? Choose All That Work."))
         ForEach(InterviewAnswers.TrainingTime.allCases) { time in
             ChoiceRow(title: time.title, selected: answers.trainingTimes.contains(time)) { answers.trainingTimes.toggle(time) }
         }
@@ -189,7 +198,9 @@ struct JointsQuestion: View {
                 if answers.carefulJoints.remove(joint) == nil { answers.carefulJoints.insert(joint) }
             }
         }
-        ChoiceRow(title: "Nothing", selected: answers.carefulJoints.isEmpty) { answers.carefulJoints = [] }
+        ChoiceRow(title: String(localized: "Nothing", comment: "No joint to go easy on"), selected: answers.carefulJoints.isEmpty) {
+            answers.carefulJoints = []
+        }
     }
 }
 
@@ -211,7 +222,9 @@ struct KnownLiftsQuestion: View {
             }
         }
         .sheet(item: $editing) { lift in
-            NumberPadSheet(title: lift.name, value: answers.knownLifts[lift.key]?.weightKg, units: NumberEntry.Unit.weight, range: 5...400) { weight in
+            NumberPadSheet(
+                title: Content.text(lift.name), value: answers.knownLifts[lift.key]?.weightKg, units: NumberEntry.Unit.weight, range: 5...400
+            ) { weight in
                 answers.knownLifts[lift.key] = .init(weightKg: weight, reps: answers.knownLifts[lift.key]?.reps ?? 5)
             }
         }
@@ -219,7 +232,7 @@ struct KnownLiftsQuestion: View {
 
     private func row(_ lift: ExerciseTemplate) -> some View {
         HStack(spacing: Space.s2) {
-            Text(lift.name).font(.body).foregroundStyle(Theme.ink)
+            Text(Content.text(lift.name)).font(.body).foregroundStyle(Theme.ink)
             Spacer()
             if let known = answers.knownLifts[lift.key] {
                 Button(Measure.weight(known.weightKg)) { editing = lift }
@@ -231,7 +244,7 @@ struct KnownLiftsQuestion: View {
                 Button { answers.knownLifts[lift.key] = nil } label: {
                     Image(systemName: "xmark.circle.fill").foregroundStyle(Theme.glyph).frame(width: 32, height: Space.tapMin)
                 }
-                .accessibilityLabel("Clear \(lift.name)")
+                .accessibilityLabel("Clear \(Content.text(lift.name))")
             } else {
                 Button("Add") { editing = lift }
                     .font(.body.weight(.semibold)).foregroundStyle(Theme.ink2)

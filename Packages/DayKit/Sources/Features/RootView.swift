@@ -90,6 +90,14 @@ enum LaunchOptions {
         false
         #endif
     }
+    /// `-settings` opens Settings from Today.
+    static var opensSettings: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.arguments.contains("-settings")
+        #else
+        false
+        #endif
+    }
     /// `-week` opens Today on Week (screenshots only; users always start on Day).
     static var startsOnWeek: Bool {
         #if DEBUG
