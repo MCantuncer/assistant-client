@@ -87,6 +87,11 @@ jobs:
           xcrun simctl launch --terminate-running-process "$UDID" $BUNDLE -demo -tab today -week
           sleep 6
           xcrun simctl io "$UDID" screenshot "shots/week.png"
+          for STEP in start question; do
+            xcrun simctl launch --terminate-running-process "$UDID" $BUNDLE -demo -tab train -workout $STEP
+            sleep 6
+            xcrun simctl io "$UDID" screenshot "shots/workout-$STEP.png"
+          done
           for STEP in body goal pace days session joints lifts meals plan answers; do
             xcrun simctl launch --terminate-running-process "$UDID" $BUNDLE -onboarding $STEP -AppleLocale en_GB
             sleep 4

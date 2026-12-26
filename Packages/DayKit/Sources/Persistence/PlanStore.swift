@@ -12,7 +12,15 @@ public enum PlanStore {
             return p
         }()
         let guessedWeights = profile.planVersion < 2
+        let before = (goal: profile.goal, level: profile.trainingLevel, isTrained: profile.planVersion >= 2)
         write(plan, answers, to: profile)
+        // Extra sets belong to a goal and a level: another one starts from its own first week.
+        if !before.isTrained || before.goal != profile.goal || before.level != profile.trainingLevel {
+            profile.setGrowthRounds = 0
+            profile.setsGrownAt = .now
+        }
+        let sets = grownSets(plan, rounds: profile.setGrowthRounds, sessionMinutes: profile.sessionMinutes)
+        let swaps = Swap.all(profile)
 
         try context.delete(model: Routine.self)
         try context.delete(model: RoutineExercise.self)
@@ -28,10 +36,16 @@ public enum PlanStore {
             let routine = Routine(name: r.name, focus: r.focus, weekdays: r.weekdays, order: index)
             context.insert(routine)
             for (i, item) in r.items.enumerated() {
-                guard let t = ExerciseLibrary.byKey(item.exerciseKey) else { continue }
+                let key = swaps.first { $0.routine == r.name && $0.planned == item.exerciseKey }.map(\.chosen).flatMap { chosen in
+                    let others = Set(r.items.map(\.exerciseKey))
+                    return ExerciseLibrary.alternatives(to: item.exerciseKey, in: others, equipment: profile.equipmentSet,
+                                                        level: profile.trainingLevel, avoiding: profile.carefulJoints)
+                        .contains { $0.key == chosen } ? chosen : nil
+                } ?? item.exerciseKey
+                guard let t = ExerciseLibrary.byKey(key) else { continue }
+                let start = key == item.exerciseKey ? item.startWeightKg : nil
                 let exercise = exercises[t.key] ?? {
-                    let e = Exercise(key: t.key, name: t.name, muscles: t.muscles, cues: t.cues, steps: t.steps,
-                                     workingWeightKg: item.startWeightKg, incrementKg: t.increment)
+                    let e = Exercise(t, workingWeightKg: start)
                     context.insert(e)
                     exercises[t.key] = e
                     return e
@@ -41,9 +55,9 @@ public enum PlanStore {
                 exercise.cues = t.cues
                 exercise.steps = t.steps
                 exercise.incrementKg = t.increment
-                if !trained.contains(t.key), guessedWeights || item.startWeightKg != nil { exercise.workingWeightKg = item.startWeightKg }
-                let re = RoutineExercise(order: i, exercise: exercise, sets: item.sets, repLow: item.repLow, repHigh: item.repHigh,
-                                         restSeconds: item.restSeconds, isMain: item.isMain)
+                if !trained.contains(t.key), guessedWeights || start != nil { exercise.workingWeightKg = start }
+                let re = RoutineExercise(order: i, exercise: exercise, sets: sets[r.name + item.exerciseKey] ?? item.sets, repLow: item.repLow,
+                                         repHigh: item.repHigh, restSeconds: item.restSeconds, isMain: item.isMain)
                 context.insert(re)
                 re.routine = routine
             }
@@ -62,6 +76,14 @@ public enum PlanStore {
 
         profile.onboardingDone = true
         try context.save()
+    }
+
+    /// The plan's sets after the rounds of growth the user already earned.
+    private static func grownSets(_ plan: GeneratedPlan, rounds: Int, sessionMinutes: Int) -> [String: Int] {
+        let times = Dictionary(uniqueKeysWithValues: plan.routines.map { ($0.name, $0.weekdays.count) })
+        var slots = plan.growthSlots
+        for _ in 0..<rounds { slots = SetGrowth.grow(slots, timesPerWeek: times, scheme: plan.scheme, sessionMinutes: sessionMinutes) }
+        return Dictionary(slots.map { ($0.routine + $0.exerciseKey, $0.sets) }, uniquingKeysWith: { first, _ in first })
     }
 
     private static func write(_ plan: GeneratedPlan, _ answers: InterviewAnswers, to profile: Profile) {

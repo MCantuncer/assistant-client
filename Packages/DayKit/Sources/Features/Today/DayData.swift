@@ -65,12 +65,14 @@ struct DayData {
         let postponements = r.postponements, closes = r.closes
         let cal = Calendar.current
         let weekday = cal.component(.weekday, from: now)
-        let routine = routines.first { $0.weekdays.contains(weekday) }
+        let training = TrainingLog(routines: routines, sessions: sessions)
+        let routine = training.routine(on: now)
         let todaysSessions = sessions.filter { !$0.manual && cal.isDate($0.startedAt, inSameDayAs: now) }
         let active = todaysSessions.first { $0.endedAt == nil }
         let done = todaysSessions.contains { $0.endedAt != nil }
         let setsLogged = todaysSessions.reduce(0) { $0 + $1.sets.count }
-        let setsPlanned = routine?.items.reduce(0) { $0 + $1.sets } ?? 0
+        let rules = training.rules(on: now, profile: profile)
+        let setsPlanned = routine?.items.reduce(0) { $0 + rules.sets(for: $1) } ?? 0
 
         let logsToday = mealLogs.filter { cal.isDate($0.day, inSameDayAs: now) }
         let mealNames = Set(logsToday.map(\.mealName))
