@@ -99,14 +99,24 @@ private func hoursText(_ minutes: Int) -> String {
 }
 
 /// Words that follow a number shown in its own style ("3" then "meals").
-/// The count picks the form; the number itself is not part of the word.
-private enum Words {
+/// String catalogs only allow plural forms when the number is part of the text, so each form is its own key.
+enum Words {
     static func meals(_ count: Int) -> String {
-        String(localized: "meals after \(count)", comment: "Only the word for meals after a number shown separately. Do not show the number.")
+        count == 1
+            ? String(localized: "meal", comment: "After the number 1, shown separately")
+            : String(localized: "meals", comment: "After a number other than 1")
     }
 
     static func meetings(_ count: Int) -> String {
-        String(localized: "meetings after \(count)", comment: "Only the word for meetings after a number shown separately. Do not show the number.")
+        count == 1
+            ? String(localized: "meeting", comment: "After the number 1, shown separately")
+            : String(localized: "meetings", comment: "After a number other than 1")
+    }
+
+    static func days(_ count: Int) -> String {
+        count == 1
+            ? String(localized: "day", comment: "After the number 1, shown separately")
+            : String(localized: "days", comment: "After a number other than 1")
     }
 
     static var focus: String { String(localized: "focus", comment: "After hours of focus: 4 h focus") }

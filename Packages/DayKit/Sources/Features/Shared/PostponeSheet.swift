@@ -101,7 +101,7 @@ struct CloseDaySheet: View {
                             let days = closed ? data.streak.current + (data.closedToday ? 0 : 1) : data.streak.current
                             Text("\(days)")
                                 .font(.metricLG).foregroundStyle(Theme.ink).contentTransition(.numericText())
-                            Text("days after \(days)", comment: "Only the word for days after a number shown separately. Do not show the number.")
+                            Text(Words.days(days))
                                 .font(.subheadline).foregroundStyle(Theme.ink2)
                         }
                         Text("Moved or missed blocks still count. Closing the day is what keeps the streak.")

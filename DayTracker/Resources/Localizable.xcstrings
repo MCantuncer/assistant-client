@@ -1623,6 +1623,17 @@
         }
       }
     },
+    "day" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gün"
+          }
+        }
+      }
+    },
     "Day Closed" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1656,27 +1667,9 @@
         }
       }
     },
-    "days after %lld" : {
+    "days" : {
       "extractionState" : "manual",
       "localizations" : {
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "day"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "days"
-                }
-              }
-            }
-          }
-        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3089,6 +3082,17 @@
         }
       }
     },
+    "meal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "öğün"
+          }
+        }
+      }
+    },
     "Meal ideas follow this, with portions that fit your calories and protein." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3111,27 +3115,9 @@
         }
       }
     },
-    "meals after %lld" : {
+    "meals" : {
       "extractionState" : "manual",
       "localizations" : {
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "meal"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "meals"
-                }
-              }
-            }
-          }
-        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3173,27 +3159,20 @@
         }
       }
     },
-    "meetings after %lld" : {
+    "meeting" : {
       "extractionState" : "manual",
       "localizations" : {
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "meeting"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "meetings"
-                }
-              }
-            }
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "toplantı"
           }
-        },
+        }
+      }
+    },
+    "meetings" : {
+      "extractionState" : "manual",
+      "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
