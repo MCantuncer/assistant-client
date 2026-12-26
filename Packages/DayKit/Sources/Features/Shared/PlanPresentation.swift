@@ -160,12 +160,14 @@ enum Measure {
 
 extension Collection where Element == PlannedMeal {
     /// The day's meal ideas by meal name. Empty for plans written before calories were always set.
-    func ideas(on date: Date, for profile: Profile?) -> [String: MealIdea] {
+    /// `swaps` are the dishes the user moved on from that day, by meal name.
+    func ideas(on date: Date, for profile: Profile?, swaps: [String: Int] = [:]) -> [String: MealIdea] {
         guard let profile, profile.hasBodyNumbers else { return [:] }
         let meals = sorted { $0.time < $1.time }
         let day = Calendar.current.dateComponents([.day], from: Date(timeIntervalSinceReferenceDate: 0), to: date).day ?? 0
         let ideas = MealIdeas.make(
-            for: meals.map { .init(name: $0.name, proteinG: $0.proteinG, kcal: $0.kcal) }, pattern: profile.eating, day: Swift.max(day, 0)
+            for: meals.map { .init(name: $0.name, proteinG: $0.proteinG, kcal: $0.kcal) }, pattern: profile.eating, day: Swift.max(day, 0),
+            swaps: swaps
         )
         return Dictionary(zip(meals.map(\.name), ideas)) { first, _ in first }
     }

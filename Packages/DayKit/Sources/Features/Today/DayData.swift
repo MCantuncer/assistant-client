@@ -93,8 +93,8 @@ struct DayData {
         input.workout = routine.map { DayPlanInput.Workout(name: $0.name, focus: $0.focus, minutes: profile.sessionMinutes, done: done) }
         input.trainingTime = profile.trainingTime
         input.trainingTimes = profile.trainingCandidates
-        let ideas = meals.ideas(on: now, for: profile)
-        input.meals = meals.map { MealInput(name: $0.name, detail: ideas[$0.name]?.title ?? $0.detail, time: $0.time, logged: mealNames.contains($0.name)) }
+        let ideas = meals.ideas(on: now, for: profile, swaps: Cooking.shared.swaps(on: now))
+        input.meals = meals.map { MealInput(name: $0.name, detail: ideas[$0.name]?.shownTitle ?? $0.detail, time: $0.time, logged: mealNames.contains($0.name)) }
         input.meetings = meetings
         input.focus = focusInputs
         input.workStart = profile.workStart

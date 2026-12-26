@@ -397,28 +397,6 @@
         }
       }
     },
-    "Beef pasta with tomatoes" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Domatesli kıymalı makarna"
-          }
-        }
-      }
-    },
-    "Beef, potatoes, green beans" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dana eti, patates, taze fasulye"
-          }
-        }
-      }
-    },
     "Bench Press" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -459,17 +437,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Siyah fasulye"
-          }
-        }
-      }
-    },
-    "Black beans and sweet potato" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Siyah fasulye ve tatlı patates"
           }
         }
       }
@@ -936,28 +903,6 @@
         }
       }
     },
-    "Chicken, rice and broccoli" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tavuk, pirinç ve brokoli"
-          }
-        }
-      }
-    },
-    "Chickpea and cottage cheese bowl" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nohutlu ve lorlu kase"
-          }
-        }
-      }
-    },
     "Chickpeas" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -965,17 +910,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nohut"
-          }
-        }
-      }
-    },
-    "Chickpeas, toast and peppers" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nohut, kızarmış ekmek ve biber"
           }
         }
       }
@@ -1075,28 +1009,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lor peyniri"
-          }
-        }
-      }
-    },
-    "Cottage cheese on toast" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kızarmış ekmek üstünde lor"
-          }
-        }
-      }
-    },
-    "Cottage cheese, apple and nuts" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lor, elma ve kuruyemiş"
           }
         }
       }
@@ -1552,17 +1464,6 @@
         }
       }
     },
-    "Edamame, toast and apple" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Edamame, kızarmış ekmek ve elma"
-          }
-        }
-      }
-    },
     "Eggs" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1570,17 +1471,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yumurta"
-          }
-        }
-      }
-    },
-    "Eggs, toast and avocado" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yumurta, kızarmış ekmek ve avokado"
           }
         }
       }
@@ -2949,17 +2839,6 @@
         }
       }
     },
-    "Lentil and quinoa bowl" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mercimekli kinoa kasesi"
-          }
-        }
-      }
-    },
     "Lentils" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2967,17 +2846,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mercimek"
-          }
-        }
-      }
-    },
-    "Lentils, bulgur and yogurt" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mercimek, bulgur ve yoğurt"
           }
         }
       }
@@ -4214,28 +4082,6 @@
         }
       }
     },
-    "Protein oats with banana" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Muzlu proteinli yulaf"
-          }
-        }
-      }
-    },
-    "Protein shake, banana and nuts" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Protein shake, muz ve kuruyemiş"
-          }
-        }
-      }
-    },
     "Pull" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4841,17 +4687,6 @@
         }
       }
     },
-    "Salmon, potatoes, asparagus" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Somon, patates, kuşkonmaz"
-          }
-        }
-      }
-    },
     "Seated Cable Row" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5013,17 +4848,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Karides"
-          }
-        }
-      }
-    },
-    "Shrimp, quinoa and peppers" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Karides, kinoa ve biber"
           }
         }
       }
@@ -5255,17 +5079,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Soya proteini"
-          }
-        }
-      }
-    },
-    "Soy shake, banana and peanut butter" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Soya shake, muz ve fıstık ezmesi"
           }
         }
       }
@@ -5743,17 +5556,6 @@
         }
       }
     },
-    "Tempeh, rice and broccoli" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tempeh, pirinç ve brokoli"
-          }
-        }
-      }
-    },
     "Tempo Squat" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5820,28 +5622,6 @@
         }
       }
     },
-    "Tofu scramble on toast" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kızarmış ekmek üstünde tofu çırpma"
-          }
-        }
-      }
-    },
-    "Tofu, rice and peppers" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tofu, pirinç ve biber"
-          }
-        }
-      }
-    },
     "Tomatoes" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5897,17 +5677,6 @@
         }
       }
     },
-    "Tuna, pasta and tomatoes" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ton balığı, makarna ve domates"
-          }
-        }
-      }
-    },
     "Turkey breast" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5915,17 +5684,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hindi göğsü"
-          }
-        }
-      }
-    },
-    "Turkey, bulgur and peppers" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hindi, bulgur ve biber"
           }
         }
       }
@@ -6117,17 +5875,6 @@
         }
       }
     },
-    "White fish, rice and spinach" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Beyaz balık, pirinç ve ıspanak"
-          }
-        }
-      }
-    },
     "Whole foot on the step" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6183,24 +5930,574 @@
         }
       }
     },
-    "Yogurt, oats and blueberries" : {
+    "Scrambled eggs and cottage cheese on toast" : {
       "extractionState" : "manual",
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yoğurt, yulaf ve yaban mersini"
+            "value" : "Kızarmış ekmek üstünde lorlu çırpılmış yumurta"
           }
         }
       }
     },
-    "Yogurt, strawberries and nuts" : {
+    "Scrambled eggs and cottage cheese on toast, with a protein shake" : {
       "extractionState" : "manual",
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yoğurt, çilek ve kuruyemiş"
+            "value" : "Kızarmış ekmek üstünde lorlu çırpılmış yumurta, yanında protein içeceği"
+          }
+        }
+      }
+    },
+    "Yogurt bowl with oats, blueberries and almonds" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yulaflı, yaban mersinli ve bademli yoğurt"
+          }
+        }
+      }
+    },
+    "Yogurt bowl with oats, blueberries and almonds, with a protein shake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yulaflı, yaban mersinli ve bademli yoğurt, yanında protein içeceği"
+          }
+        }
+      }
+    },
+    "Cottage cheese toast with boiled eggs" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lor peynirli kızarmış ekmek ve haşlanmış yumurta"
+          }
+        }
+      }
+    },
+    "Cottage cheese toast with boiled eggs, with a protein shake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lor peynirli kızarmış ekmek ve haşlanmış yumurta, yanında protein içeceği"
+          }
+        }
+      }
+    },
+    "Tofu scramble on toast with spinach and avocado" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kızarmış ekmek üstünde ıspanaklı tofu ve avokado"
+          }
+        }
+      }
+    },
+    "Tofu scramble on toast with spinach and avocado, with a protein shake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kızarmış ekmek üstünde ıspanaklı tofu ve avokado, yanında protein içeceği"
+          }
+        }
+      }
+    },
+    "Protein oats with banana and peanut butter" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muzlu ve fıstık ezmeli proteinli yulaf"
+          }
+        }
+      }
+    },
+    "Protein oats with banana and peanut butter, with a protein shake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muzlu ve fıstık ezmeli proteinli yulaf, yanında protein içeceği"
+          }
+        }
+      }
+    },
+    "Chicken, rice and broccoli" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tavuk, pilav ve brokoli"
+          }
+        }
+      }
+    },
+    "Chicken, rice and broccoli, with a protein shake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tavuk, pilav ve brokoli, yanında protein içeceği"
+          }
+        }
+      }
+    },
+    "Tuna pasta with tomatoes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ton balıklı ve domatesli makarna"
+          }
+        }
+      }
+    },
+    "Tuna pasta with tomatoes, with a protein shake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ton balıklı ve domatesli makarna, yanında protein içeceği"
+          }
+        }
+      }
+    },
+    "Turkey with bulgur and peppers" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hindi, bulgur pilavı ve biber"
+          }
+        }
+      }
+    },
+    "Turkey with bulgur and peppers, with a protein shake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hindi, bulgur pilavı ve biber, yanında protein içeceği"
+          }
+        }
+      }
+    },
+    "Lentils and bulgur with yogurt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yoğurtlu mercimek ve bulgur pilavı"
+          }
+        }
+      }
+    },
+    "Lentils and bulgur with yogurt, with a protein shake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yoğurtlu mercimek ve bulgur pilavı, yanında protein içeceği"
+          }
+        }
+      }
+    },
+    "Chickpea and cottage cheese bowl with quinoa" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nohutlu ve lorlu kinoa kâsesi"
+          }
+        }
+      }
+    },
+    "Chickpea and cottage cheese bowl with quinoa, with a protein shake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nohutlu ve lorlu kinoa kâsesi, yanında protein içeceği"
+          }
+        }
+      }
+    },
+    "Tempeh with brown rice and broccoli" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempeh, esmer pirinç pilavı ve brokoli"
+          }
+        }
+      }
+    },
+    "Tempeh with brown rice and broccoli, with a protein shake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempeh, esmer pirinç pilavı ve brokoli, yanında protein içeceği"
+          }
+        }
+      }
+    },
+    "Lentil and quinoa bowl with edamame" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mercimekli ve edamameli kinoa kâsesi"
+          }
+        }
+      }
+    },
+    "Lentil and quinoa bowl with edamame, with a protein shake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mercimekli ve edamameli kinoa kâsesi, yanında protein içeceği"
+          }
+        }
+      }
+    },
+    "Salmon with potatoes and asparagus" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Somon, patates ve kuşkonmaz"
+          }
+        }
+      }
+    },
+    "Salmon with potatoes and asparagus, with a protein shake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Somon, patates ve kuşkonmaz, yanında protein içeceği"
+          }
+        }
+      }
+    },
+    "Steak, potatoes and green beans" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biftek, patates ve taze fasulye"
+          }
+        }
+      }
+    },
+    "Steak, potatoes and green beans, with a protein shake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biftek, patates ve taze fasulye, yanında protein içeceği"
+          }
+        }
+      }
+    },
+    "White fish with rice and spinach" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beyaz balık, pilav ve ıspanak"
+          }
+        }
+      }
+    },
+    "White fish with rice and spinach, with a protein shake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beyaz balık, pilav ve ıspanak, yanında protein içeceği"
+          }
+        }
+      }
+    },
+    "Tofu with brown rice, peppers and edamame" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tofu, esmer pirinç pilavı, biber ve edamame"
+          }
+        }
+      }
+    },
+    "Tofu with brown rice, peppers and edamame, with a protein shake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tofu, esmer pirinç pilavı, biber ve edamame, yanında protein içeceği"
+          }
+        }
+      }
+    },
+    "Beef and tomato pasta" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kıymalı ve domatesli makarna"
+          }
+        }
+      }
+    },
+    "Beef and tomato pasta, with a protein shake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kıymalı ve domatesli makarna, yanında protein içeceği"
+          }
+        }
+      }
+    },
+    "Shrimp with quinoa, peppers and avocado" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Karides, kinoa, biber ve avokado"
+          }
+        }
+      }
+    },
+    "Shrimp with quinoa, peppers and avocado, with a protein shake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Karides, kinoa, biber ve avokado, yanında protein içeceği"
+          }
+        }
+      }
+    },
+    "Chicken with sweet potato and green beans" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tavuk, tatlı patates ve taze fasulye"
+          }
+        }
+      }
+    },
+    "Chicken with sweet potato and green beans, with a protein shake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tavuk, tatlı patates ve taze fasulye, yanında protein içeceği"
+          }
+        }
+      }
+    },
+    "Black beans and sweet potato with tofu" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siyah fasulye, tatlı patates ve tofu"
+          }
+        }
+      }
+    },
+    "Black beans and sweet potato with tofu, with a protein shake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siyah fasulye, tatlı patates ve tofu, yanında protein içeceği"
+          }
+        }
+      }
+    },
+    "Yogurt, strawberries and walnuts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çilekli ve cevizli süzme yoğurt"
+          }
+        }
+      }
+    },
+    "Yogurt, strawberries and walnuts, with a protein shake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çilekli ve cevizli süzme yoğurt, yanında protein içeceği"
+          }
+        }
+      }
+    },
+    "Banana and oat protein shake with almonds" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muzlu ve yulaflı protein içeceği, yanında badem"
+          }
+        }
+      }
+    },
+    "Banana and oat protein shake with almonds, with a protein shake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muzlu ve yulaflı protein içeceği, yanında badem, yanında protein içeceği"
+          }
+        }
+      }
+    },
+    "Cottage cheese with apple and walnuts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elmalı ve cevizli lor"
+          }
+        }
+      }
+    },
+    "Cottage cheese with apple and walnuts, with a protein shake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elmalı ve cevizli lor, yanında protein içeceği"
+          }
+        }
+      }
+    },
+    "Edamame with apple and pumpkin seeds" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edamame, elma ve kabak çekirdeği"
+          }
+        }
+      }
+    },
+    "Edamame with apple and pumpkin seeds, with a protein shake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edamame, elma ve kabak çekirdeği, yanında protein içeceği"
+          }
+        }
+      }
+    },
+    "Spiced chickpeas with carrots and pumpkin seeds" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baharatlı nohut, havuç ve kabak çekirdeği"
+          }
+        }
+      }
+    },
+    "Spiced chickpeas with carrots and pumpkin seeds, with a protein shake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baharatlı nohut, havuç ve kabak çekirdeği, yanında protein içeceği"
+          }
+        }
+      }
+    },
+    "Banana and peanut butter soy shake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muzlu ve fıstık ezmeli soya proteini içeceği"
+          }
+        }
+      }
+    },
+    "Banana and peanut butter soy shake, with a protein shake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muzlu ve fıstık ezmeli soya proteini içeceği, yanında protein içeceği"
           }
         }
       }

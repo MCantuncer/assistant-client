@@ -111,17 +111,6 @@
         }
       }
     },
-    "%@ kcal a day, with %lld g carbohydrate and %lld g fat. Tap a meal for its portions." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Günde %1$@ kcal; %2$lld g karbonhidrat ve %3$lld g yağ. Porsiyonlar için bir öğüne dokun."
-          }
-        }
-      }
-    },
     "%@ less loses about %@ a week." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5768,6 +5757,182 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ağırlıklarını korudun. Yağ verirken bu bir başarı."
+          }
+        }
+      }
+    },
+    "%@ kcal a day, with %lld g carbohydrate and %lld g fat. Tap a meal for its recipe." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Günde %1$@ kcal; %2$lld g karbonhidrat ve %3$lld g yağ. Tarifi için bir öğüne dokun."
+          }
+        }
+      }
+    },
+    "Cooking · Step %lld of %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pişiyor · Adım %1$lld/%2$lld"
+          }
+        }
+      }
+    },
+    "g protein" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "g protein"
+          }
+        }
+      }
+    },
+    "%lld kcal · %lld min" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld kcal · %2$lld dk"
+          }
+        }
+      }
+    },
+    "%lld of %lld g so far today" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bugün şimdiye kadar %1$lld/%2$lld g"
+          }
+        }
+      }
+    },
+    "Starts your day at %lld of %lld g" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güne %1$lld/%2$lld g ile başlarsın"
+          }
+        }
+      }
+    },
+    "Closes your protein for today" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bugünkü proteinini tamamlar"
+          }
+        }
+      }
+    },
+    "Takes you to %lld of %lld g today" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu öğünle bugün %1$lld/%2$lld g olur"
+          }
+        }
+      }
+    },
+    "Logged" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaydedildi"
+          }
+        }
+      }
+    },
+    "Swap Dish" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yemeği Değiştir"
+          }
+        }
+      }
+    },
+    "Step %lld, done" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adım %lld, tamamlandı"
+          }
+        }
+      }
+    },
+    "Step %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adım %lld"
+          }
+        }
+      }
+    },
+    "Timer, %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zamanlayıcı, %@"
+          }
+        }
+      }
+    },
+    "Other side · %@ min" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diğer yüzü · %@ dk"
+          }
+        }
+      }
+    },
+    "%@ min a side" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Her yüzü %@ dk"
+          }
+        }
+      }
+    },
+    "%@ min" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ dk"
           }
         }
       }

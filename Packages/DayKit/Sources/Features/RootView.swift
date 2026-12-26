@@ -74,6 +74,16 @@ enum LaunchOptions {
         return nil
         #endif
     }
+    /// `-recipe <meal>` opens that meal's recipe on Eat, and `-cooking` shows it two steps in.
+    static var recipe: (meal: String, cooking: Bool)? {
+        #if DEBUG
+        let args = ProcessInfo.processInfo.arguments
+        guard let i = args.firstIndex(of: "-recipe"), args.indices.contains(i + 1) else { return nil }
+        return (args[i + 1], args.contains("-cooking"))
+        #else
+        return nil
+        #endif
+    }
     /// `-numberPad` opens the weight pad with it.
     static var opensNumberPad: Bool {
         #if DEBUG

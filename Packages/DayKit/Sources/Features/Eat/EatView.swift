@@ -14,6 +14,8 @@ struct EatView: View {
     @Query private var postponements: [Postponement]
     @Query private var routines: [Routine]
     @State private var editing: PlannedMeal?
+    @State private var opened: PlannedMeal?
+    private var cooking = Cooking.shared
     @State private var postponing = false
     @State private var showSettings = false
 
@@ -22,10 +24,22 @@ struct EatView: View {
             content(now: timeline.date)
         }
         .sheet(item: $editing) { meal in
-            QuickEditMealSheet(meal: meal, idea: meals.ideas(on: .now, for: profiles.first)[meal.name])
+            QuickEditMealSheet(meal: meal, planned: planned(meal, on: .now))
                 .presentationDetents([.medium, .large])
         }
+        .sheet(item: $opened) { meal in
+            recipe(for: meal)
+        }
         .navigationDestination(isPresented: $showSettings) { SettingsView() }
+        .onAppear {
+            guard let demo = LaunchOptions.recipe, let meal = meals.first(where: { $0.name == demo.meal }) else { return }
+            if demo.cooking, let idea = planned(meal, on: .now).idea {
+                for index in idea.steps.indices.prefix(2) where !cooking.isDone(RecipeSheet.stepID(index, of: idea, meal: meal.name)) {
+                    cooking.toggleDone(RecipeSheet.stepID(index, of: idea, meal: meal.name))
+                }
+            }
+            opened = meal
+        }
         .sheet(isPresented: $postponing) {
             PostponeSheet(area: .eat).presentationDetents([.height(360)])
         }
@@ -39,7 +53,7 @@ struct EatView: View {
         let postponed = postponements.first { $0.area == .eat && Clock.isSameDay($0.day, now) }?.minutes
         let profile = profiles.first
         let next = meals.first { !logged.contains($0.name) }
-        let ideas = meals.ideas(on: now, for: profile)
+        let ideas = meals.ideas(on: now, for: profile, swaps: cooking.swaps(on: now))
         let trainingDay = routines.contains { $0.weekdays.contains(Clock.weekday(now)) }
 
         return TabScreen(title: String(localized: "Eat"), overline: Clock.headerDate(now)) {
@@ -60,10 +74,11 @@ struct EatView: View {
 
             if let next {
                 let start = DayPlanner.at(next.time + (postponed ?? 0), on: now, calendar: .current)
+                let dish = ideas[next.name]?.shownTitle ?? Content.text(next.detail)
                 UpNextCard(
                     overline: String(localized: "Up Next"),
                     title: Content.text(next.name),
-                    subtitle: "\(Clock.time(start)) · \(Content.text(ideas[next.name]?.title ?? next.detail)) · \(Int(next.proteinG)) g",
+                    subtitle: "\(Clock.time(start)) · \(dish) · \(Int(planned(next, on: now).proteinG)) g",
                     primary: (String(localized: "Log Meal"), { log(next) }),
                     secondary: (String(localized: "Something Else"), { editing = next })
                 ) {
@@ -92,9 +107,11 @@ struct EatView: View {
                 ForEach(meals) { meal in
                     let entry = logsToday.first { $0.mealName == meal.name }
                     MealRow(
-                        meal: meal, title: Content.text(ideas[meal.name]?.title ?? meal.detail), log: entry,
+                        meal: meal, title: ideas[meal.name]?.shownTitle ?? Content.text(meal.detail), proteinG: planned(meal, on: now).proteinG,
+                        log: entry,
                         logAsPlanned: { log(meal) },
-                        open: { editing = meal },
+                        open: { if ideas[meal.name] == nil { editing = meal } else { opened = meal } },
+                        somethingElse: { editing = meal },
                         undo: { if let entry { context.delete(entry) } }
                     )
                     if meal.id != meals.last?.id { RowDivider(inset: 16 + 42 + 12) }
@@ -103,7 +120,7 @@ struct EatView: View {
 
             if let profile, profile.hasBodyNumbers {
                 Text(
-                    "\(Int(profile.calorieTarget).formatted()) kcal a day, with \(Int(profile.carbsTargetG)) g carbohydrate and \(Int(profile.fatTargetG)) g fat. Tap a meal for its portions."
+                    "\(Int(profile.calorieTarget).formatted()) kcal a day, with \(Int(profile.carbsTargetG)) g carbohydrate and \(Int(profile.fatTargetG)) g fat. Tap a meal for its recipe."
                 )
                 .font(.footnote).foregroundStyle(Theme.ink2)
                 .padding(.horizontal, 4)
@@ -113,7 +130,30 @@ struct EatView: View {
     }
 
     private func log(_ meal: PlannedMeal) {
-        context.insert(MealLog(day: .now, mealName: meal.name, proteinG: meal.proteinG, kcal: meal.kcal, asPlanned: true))
+        let planned = planned(meal, on: .now)
+        context.insert(MealLog(day: .now, mealName: meal.name, proteinG: planned.proteinG, kcal: planned.kcal, asPlanned: true))
+    }
+
+    /// What the meal gives when eaten as planned: the day's recipe, or the plan's share without one.
+    private func planned(_ meal: PlannedMeal, on date: Date) -> (proteinG: Double, kcal: Double, idea: MealIdea?) {
+        guard let idea = meals.ideas(on: date, for: profiles.first, swaps: cooking.swaps(on: date))[meal.name] else {
+            return (meal.proteinG, meal.kcal, nil)
+        }
+        return (idea.proteinG.rounded(), (idea.kcal / 10).rounded() * 10, idea)
+    }
+
+    @ViewBuilder
+    private func recipe(for meal: PlannedMeal) -> some View {
+        let logsToday = mealLogs.filter { Clock.isSameDay($0.day, .now) }
+        let entry = logsToday.first { $0.mealName == meal.name }
+        if let idea = planned(meal, on: .now).idea {
+            RecipeSheet(
+                meal: meal, idea: idea, isLogged: entry != nil,
+                proteinBefore: logsToday.filter { $0.mealName != meal.name }.reduce(0) { $0 + $1.proteinG },
+                proteinGoal: profiles.first?.proteinTargetG ?? 0,
+                logMeal: { log(meal) }
+            )
+        }
     }
 }
 
@@ -180,9 +220,12 @@ struct MealRow: View {
     let meal: PlannedMeal
     /// Today's idea for the meal.
     let title: String
+    /// Protein when eaten as planned.
+    let proteinG: Double
     let log: MealLog?
     let logAsPlanned: () -> Void
     let open: () -> Void
+    let somethingElse: () -> Void
     let undo: () -> Void
 
     var body: some View {
@@ -224,7 +267,7 @@ struct MealRow: View {
         .contextMenu {
             if log == nil {
                 Button("Log as Planned", systemImage: "checkmark", action: logAsPlanned)
-                Button("Something Else", systemImage: "pencil", action: open)
+                Button("Something Else", systemImage: "pencil", action: somethingElse)
             } else {
                 Button("Undo", systemImage: "arrow.uturn.backward", action: undo)
             }
@@ -233,7 +276,7 @@ struct MealRow: View {
     }
 
     private var detail: String {
-        guard let log else { return "\(title) · \(Int(meal.proteinG)) g" }
+        guard let log else { return "\(title) · \(Int(proteinG)) g" }
         return log.asPlanned ? "\(title) · \(Int(log.proteinG)) g" : String(localized: "Something else · \(Int(log.proteinG)) g")
     }
 }
@@ -241,7 +284,8 @@ struct MealRow: View {
 /// "Something Else": log a different meal with a protein amount, no typing required.
 struct QuickEditMealSheet: View {
     let meal: PlannedMeal
-    let idea: MealIdea?
+    /// The meal as planned today.
+    let planned: (proteinG: Double, kcal: Double, idea: MealIdea?)
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
     @State private var protein: Double = 0
@@ -250,16 +294,6 @@ struct QuickEditMealSheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                if let idea {
-                    Section {
-                        ForEach(idea.portions, id: \.food.key) { Text($0.localizedText) }
-                    } header: {
-                        Text(Content.text(idea.title))
-                    } footer: {
-                        let kcal = Int((idea.kcal / 10).rounded()) * 10
-                        Text("About \(Int(idea.proteinG)) g protein and \(kcal) kcal. Meat, fish, rice and pasta are weighed cooked.")
-                    }
-                }
                 Section {
                     Picker("Portion", selection: $portion) {
                         Text("Half").tag(0.5)
@@ -267,10 +301,10 @@ struct QuickEditMealSheet: View {
                         Text("Bigger").tag(1.5)
                     }
                     .pickerStyle(.segmented)
-                    .onChange(of: portion) { _, p in protein = (meal.proteinG * p).rounded() }
+                    .onChange(of: portion) { _, p in protein = (planned.proteinG * p).rounded() }
                     Stepper("Protein \(Int(protein)) g", value: $protein, in: 0...200, step: 5)
                 } footer: {
-                    Text("Planned: \(Int(meal.proteinG)) g protein.")
+                    Text("Planned: \(Int(planned.proteinG)) g protein.")
                 }
             }
             .scrollContentBackground(.hidden)
@@ -281,24 +315,20 @@ struct QuickEditMealSheet: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Log") {
-                        context.insert(MealLog(day: .now, mealName: meal.name, proteinG: protein, kcal: meal.kcal * portion, asPlanned: false))
+                        context.insert(MealLog(day: .now, mealName: meal.name, proteinG: protein, kcal: planned.kcal * portion, asPlanned: false))
                         dismiss()
                     }
                     .fontWeight(.semibold)
                 }
             }
-            .onAppear { protein = meal.proteinG }
+            .onAppear { protein = planned.proteinG }
         }
     }
 }
 
-extension MealIdea.Portion {
-    /// "Chicken breast 150 g", "3 eggs", in the app's language.
-    var localizedText: String {
-        if food.key == "eggs" {
-            let count = Int((grams / MealIdeas.eggGrams).rounded())
-            return String(localized: "\(count) eggs")
-        }
-        return "\(Content.text(food.name)) \(Int(grams)) g"
-    }
+extension MealIdea {
+    static var language: Language { AppLanguage.isTurkish ? .tr : .en }
+
+    /// The dish name in the app's language.
+    var shownTitle: String { titles(Self.language) }
 }
