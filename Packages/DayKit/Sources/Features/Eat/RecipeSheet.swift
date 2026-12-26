@@ -34,13 +34,14 @@ struct RecipeSheet: View {
         TimelineView(.periodic(from: .now, by: 1)) { timeline in
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
-                    header
+                    DishPicture(key: idea.key, foods: idea.portions.map(\.food.key))
+                    header.padding(.top, Space.s4)
                     hero.padding(.top, Space.s4)
                     ingredients.padding(.top, Space.s5)
                     steps(now: timeline.date).padding(.top, Space.s6)
                 }
                 .padding(.horizontal, Space.s4)
-                .padding(.top, Space.s6)
+                .padding(.top, Space.s5)
                 .padding(.bottom, Space.s4)
             }
             .onChange(of: timeline.date) { _, now in cooking.finishTimers(now: now) }
