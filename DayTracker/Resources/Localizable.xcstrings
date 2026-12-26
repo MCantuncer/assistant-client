@@ -1,6 +1,17 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    " " : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " "
+          }
+        }
+      }
+    },
     "%@ a week · about %@ kcal" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -111,6 +122,17 @@
         }
       }
     },
+    "%@ kg × %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ kg × %2$lld"
+          }
+        }
+      }
+    },
     "%@ less loses about %@ a week." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -210,6 +232,17 @@
         }
       }
     },
+    "%@ · %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      }
+    },
     "%@ · %lld days" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -217,6 +250,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ · %2$lld gün"
+          }
+        }
+      }
+    },
+    "%@ × %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ × %2$lld"
           }
         }
       }
@@ -283,6 +327,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@: ağırlığın %2$@ kg"
+          }
+        }
+      }
+    },
+    "%lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld"
           }
         }
       }
@@ -684,6 +739,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld günlük seri"
+          }
+        }
+      }
+    },
+    "%lld:%@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld:%2$@"
           }
         }
       }
@@ -1091,6 +1157,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Boyun ve kilon için en büyük değişimi biraz daha fazla yemek ve ağırlık çalışmak sağlar."
+          }
+        }
+      }
+    },
+    "Average" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ortalama"
           }
         }
       }
@@ -2759,6 +2836,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zaten attığın adımları koru."
+          }
+        }
+      }
+    },
+    "kg" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kg"
           }
         }
       }
@@ -5757,6 +5845,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ağırlıklarını korudun. Yağ verirken bu bir başarı."
+          }
+        }
+      }
+    },
+    "× %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "× %lld"
           }
         }
       }
