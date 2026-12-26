@@ -90,9 +90,12 @@ jobs:
           xcrun simctl launch --terminate-running-process "$UDID" $BUNDLE -demo -tab today -week
           sleep 6
           xcrun simctl io "$UDID" screenshot "shots/week.png"
-          xcrun simctl launch --terminate-running-process "$UDID" $BUNDLE -demo -tab eat -recipe Breakfast
+          xcrun simctl launch --terminate-running-process "$UDID" $BUNDLE -demo -tab eat -recipe Dinner
           sleep 6
           xcrun simctl io "$UDID" screenshot "shots/recipe.png"
+          xcrun simctl launch --terminate-running-process "$UDID" $BUNDLE -demo -tab eat -recipe Breakfast
+          sleep 10
+          xcrun simctl io "$UDID" screenshot "shots/recipe-logged.png"
           xcrun simctl launch --terminate-running-process "$UDID" $BUNDLE -demo -tab eat -recipe Lunch -cooking
           sleep 6
           xcrun simctl io "$UDID" screenshot "shots/recipe-cooking.png"
