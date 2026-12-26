@@ -19,6 +19,10 @@ struct ActiveWorkoutView: View {
     @State private var recordHit = 0
     @State private var logged = 0
     @State private var summary: [String]?
+    /// The last set of an exercise whose weight is being found waits for one answer.
+    @State private var asksFeel = false
+    /// Exercises whose weight was found today; it is already set for next time.
+    @State private var found: Set<String> = []
 
     private var items: [RoutineExercise] { routine.orderedItems }
     private var item: RoutineExercise? { items.indices.contains(index) ? items[index] : nil }
@@ -73,7 +77,7 @@ struct ActiveWorkoutView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Exercise \(index + 1) of \(items.count)").font(.footnote.weight(.semibold)).foregroundStyle(Theme.train)
                 Text(exercise.name).font(.title.bold()).foregroundStyle(Theme.ink)
-                Text("\(item.repText) · Rest \(item.restSeconds / 60):\(String(format: "%02d", item.restSeconds % 60))")
+                Text(plannedText(item, exercise))
                     .font(.subheadline).foregroundStyle(Theme.ink2)
             }
 
@@ -99,7 +103,9 @@ struct ActiveWorkoutView: View {
             }
             .animation(.spring(duration: 0.4), value: done.count)
 
-            if let restEndsAt {
+            if asksFeel {
+                FeelCard { feel in answer(feel, item: item, exercise: exercise) }
+            } else if let restEndsAt {
                 RestTimerCard(endsAt: restEndsAt) { self.restEndsAt = nil }
             }
 
@@ -127,6 +133,8 @@ struct ActiveWorkoutView: View {
                     logSet(item: item, exercise: exercise)
                 }
                 .buttonStyle(.filled(large: true))
+                .disabled(asksFeel)
+                .opacity(asksFeel ? 0.35 : 1)
                 if index < items.count - 1 {
                     Button { move(to: index + 1) } label: { Image(systemName: "chevron.right") }
                         .buttonStyle(.grayLarge).frame(width: 64)
@@ -136,6 +144,11 @@ struct ActiveWorkoutView: View {
         }
         .padding(.horizontal, Space.s4)
         .padding(.bottom, Space.s2)
+    }
+
+    private func plannedText(_ item: RoutineExercise, _ exercise: Exercise) -> String {
+        if exercise.needsWeight { return "Find your weight: \(WeightFinder.reps) reps, starting light" }
+        return "\(item.repText) · Rest \(item.restSeconds / 60):\(String(format: "%02d", item.restSeconds % 60))"
     }
 
     private func setsThisSession(_ key: String) -> [SetLog] {
@@ -164,12 +177,18 @@ struct ActiveWorkoutView: View {
     private func move(to i: Int) {
         index = i
         restEndsAt = nil
+        asksFeel = false
         loadDefaults()
     }
 
     private func loadDefaults() {
         guard let item, let exercise = item.exercise else { return }
         let last = setsThisSession(exercise.key).last
+        if exercise.needsWeight {
+            weight = last?.weightKg ?? ExerciseLibrary.byKey(exercise.key)?.firstWeightKg ?? 0
+            reps = WeightFinder.reps
+            return
+        }
         weight = last?.weightKg ?? exercise.workingWeightKg ?? 0
         reps = last?.reps ?? item.repHigh
     }
@@ -183,7 +202,29 @@ struct ActiveWorkoutView: View {
         logged += 1
         if Progression.isRecord(.init(weightKg: weight, reps: reps), previous: previous) { recordHit += 1 }
         restEndsAt = .now.addingTimeInterval(Double(item.restSeconds))
-        // Move on when the planned sets are done.
+        if exercise.needsWeight {
+            withAnimation(.snappy) { asksFeel = true }
+            return
+        }
+        moveOnIfDone(item: item, exercise: exercise)
+    }
+
+    /// Takes the answer after a search set: another set, or the working weight.
+    private func answer(_ feel: WeightFinder.Feel, item: RoutineExercise, exercise: Exercise) {
+        let step = WeightFinder.next(after: weight, feel: feel, set: setsThisSession(exercise.key).count, increment: exercise.incrementKg)
+        withAnimation(.snappy) {
+            asksFeel = false
+            weight = step.weightKg
+        }
+        guard step.found else { return }
+        exercise.workingWeightKg = step.weightKg
+        found.insert(exercise.key)
+        reps = item.repLow
+        moveOnIfDone(item: item, exercise: exercise)
+    }
+
+    /// Goes to the next exercise when the planned sets are done.
+    private func moveOnIfDone(item: RoutineExercise, exercise: Exercise) {
         if setsThisSession(exercise.key).count >= item.sets, index < items.count - 1 {
             index += 1
             loadDefaults()
@@ -203,6 +244,10 @@ struct ActiveWorkoutView: View {
             guard let exercise = item.exercise else { continue }
             let done = setsThisSession(exercise.key).map { Progression.LoggedSet(weightKg: $0.weightKg, reps: $0.reps) }
             guard !done.isEmpty else { continue }
+            if found.contains(exercise.key), let weight = exercise.workingWeightKg {
+                lines.append("\(exercise.name): your weight is \(weight.formatted()) kg")
+                continue
+            }
             if let top = Progression.topWeight(done), top > (exercise.workingWeightKg ?? 0), exercise.workingWeightKg != nil {
                 exercise.workingWeightKg = top
             }
@@ -213,6 +258,46 @@ struct ActiveWorkoutView: View {
             }
         }
         withAnimation(.snappy) { summary = lines }
+    }
+}
+
+/// The one question of "Find Your Weight".
+private struct FeelCard: View {
+    let choose: (WeightFinder.Feel) -> Void
+
+    var body: some View {
+        Card {
+            Overline("How Did That Feel?")
+            HStack(spacing: Space.s2) {
+                ForEach(WeightFinder.Feel.allCases) { feel in
+                    Button { choose(feel) } label: {
+                        VStack(spacing: 2) {
+                            Text(title(feel)).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.ink)
+                            Text(detail(feel)).font(.caption).foregroundStyle(Theme.ink2)
+                        }
+                        .frame(maxWidth: .infinity, minHeight: 52)
+                        .background(Theme.fill, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+    }
+
+    private func title(_ feel: WeightFinder.Feel) -> String {
+        switch feel {
+        case .easy: "Easy"
+        case .good: "Good"
+        case .hard: "Hard"
+        }
+    }
+
+    private func detail(_ feel: WeightFinder.Feel) -> String {
+        switch feel {
+        case .easy: "5+ reps left"
+        case .good: "2 to 4 left"
+        case .hard: "1 or none left"
+        }
     }
 }
 

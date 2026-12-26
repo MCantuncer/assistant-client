@@ -55,6 +55,7 @@ extension Equipment {
         switch self {
         case .gym: "building.2.fill"
         case .dumbbells: "dumbbell.fill"
+        case .pullUpBar: "figure.climbing"
         case .bodyweight: "figure.core.training"
         }
     }

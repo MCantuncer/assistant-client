@@ -18,6 +18,17 @@ public struct InterviewAnswers: Codable, Equatable, Sendable {
         }
     }
 
+    /// A weight and the most reps the user can do with it.
+    public struct KnownLift: Codable, Equatable, Sendable {
+        public var weightKg: Double
+        public var reps: Int
+
+        public init(weightKg: Double, reps: Int) {
+            self.weightKg = weightKg
+            self.reps = reps
+        }
+    }
+
     // You. Nil until answered.
     public var sex: Sex?
     public var birthYear: Int?
@@ -42,6 +53,11 @@ public struct InterviewAnswers: Codable, Equatable, Sendable {
     public var sessionMinutes = 60
     /// Everything available. Exercises are picked from the best of them.
     public var equipment: Set<Equipment> = [.gym]
+
+    /// Joints to go easy on; exercises that load them are swapped out.
+    public var carefulJoints: Set<Joint> = []
+    /// Lifts the user can already do, by exercise key.
+    public var knownLifts: [String: KnownLift] = [:]
 
     // Eat.
     public var eating: EatingPattern?

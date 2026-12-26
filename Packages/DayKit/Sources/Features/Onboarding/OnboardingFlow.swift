@@ -98,6 +98,8 @@ struct OnboardingFlow: View {
         case .days: DaysQuestion(answers: $draft.answers)
         case .session: SessionQuestion(answers: $draft.answers)
         case .equipment: EquipmentQuestion(answers: $draft.answers)
+        case .joints: JointsQuestion(answers: $draft.answers)
+        case .lifts: KnownLiftsQuestion(answers: $draft.answers)
         case .eating: EatingQuestion(answers: $draft.answers, chosen: moveOn)
         case .meals: MealsQuestion(answers: $draft.answers, chosen: moveOn)
         case .work: WorkHoursQuestion(answers: $draft.answers)

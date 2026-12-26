@@ -80,15 +80,29 @@ extension TrainingGoal {
     }
 }
 
-enum Split {
-    /// Why this many days become this split.
-    static func reason(days: Int) -> String {
-        switch days {
-        case ...3: "Every session trains the whole body, so a missed day costs little."
-        case 4: "Every muscle twice a week, with days to recover in between."
-        case 5: "Three focused days, then upper and lower once more."
-        default: "Every muscle twice a week, in shorter, focused sessions."
+extension Joint {
+    var title: String {
+        switch self {
+        case .shoulders: "Shoulders"
+        case .lowerBack: "Lower Back"
+        case .knees: "Knees"
+        case .wrists: "Wrists"
         }
+    }
+}
+
+enum Split {
+    /// Why these days become this split.
+    static func reason(_ routines: [String]) -> String {
+        if routines.count == 2, routines.contains("Lower") { return "Upper and lower body take turns, so each one rests while the other works." }
+        if routines.count <= 3, routines.contains(where: { $0.hasPrefix("Full Body") }) {
+            return routines.contains("Lower")
+                ? "Two of your days touch, so they split into upper and lower. The third trains everything."
+                : "Every session trains the whole body, so a missed day costs little."
+        }
+        return routines.count == 5
+            ? "Every muscle twice a week: upper and lower first, then one day each for push, pull and legs."
+            : "Every muscle twice a week, in shorter, focused sessions."
     }
 }
 

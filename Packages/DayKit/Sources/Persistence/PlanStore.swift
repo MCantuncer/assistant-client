@@ -11,6 +11,7 @@ public enum PlanStore {
             context.insert(p)
             return p
         }()
+        let guessedWeights = profile.planVersion < 2
         write(plan, answers, to: profile)
 
         try context.delete(model: Routine.self)
@@ -19,7 +20,9 @@ public enum PlanStore {
         try context.delete(model: Allocation.self)
         try context.delete(model: Goal.self)
 
-        // Keep exercises (and their working weights) that already exist.
+        // Keep exercises (and their working weights) that already exist. Weights guessed from body
+        // weight by the first plans go away, unless the lift was trained with them.
+        let trained = Set(try context.fetch(FetchDescriptor<SetLog>()).map(\.exerciseKey))
         var exercises = Dictionary(uniqueKeysWithValues: try context.fetch(FetchDescriptor<Exercise>()).map { ($0.key, $0) })
         for (index, r) in plan.routines.enumerated() {
             let routine = Routine(name: r.name, focus: r.focus, weekdays: r.weekdays, order: index)
@@ -33,7 +36,14 @@ public enum PlanStore {
                     exercises[t.key] = e
                     return e
                 }()
-                let re = RoutineExercise(order: i, exercise: exercise, sets: item.sets, repLow: item.repLow, repHigh: item.repHigh, restSeconds: item.restSeconds)
+                exercise.name = t.name
+                exercise.muscles = t.muscles
+                exercise.cues = t.cues
+                exercise.steps = t.steps
+                exercise.incrementKg = t.increment
+                if !trained.contains(t.key), guessedWeights || item.startWeightKg != nil { exercise.workingWeightKg = item.startWeightKg }
+                let re = RoutineExercise(order: i, exercise: exercise, sets: item.sets, repLow: item.repLow, repHigh: item.repHigh,
+                                         restSeconds: item.restSeconds, isMain: item.isMain)
                 context.insert(re)
                 re.routine = routine
             }
@@ -70,6 +80,8 @@ public enum PlanStore {
         profile.trainingTimes = plan.trainingTimes
         profile.sessionMinutes = answers.sessionMinutes
         profile.equipmentSet = answers.equipment
+        profile.carefulJointsRaw = Joint.allCases.filter(answers.carefulJoints.contains).map(\.rawValue)
+        profile.planVersion = 2
         profile.eatingRaw = (answers.eating ?? .everything).rawValue
         profile.mealsPerDay = plan.meals.count
         profile.proteinTargetG = plan.nutrition.proteinG
@@ -114,6 +126,7 @@ public enum PlanStore {
         a.pace = Pace(rawValue: profile.paceRaw) ?? .steady
         a.hasHealthLimit = profile.hasHealthLimit
         a.experience = Experience(rawValue: profile.experienceRaw)
+        a.carefulJoints = Set(profile.carefulJointsRaw.compactMap(Joint.init(rawValue:)))
         a.eating = profile.eating
         a.mealsPerDay = profile.mealsPerDay
         a.trainingTimes = Set(InterviewAnswers.TrainingTime.allCases.filter { profile.trainingTimes.contains(PlanBuilder.trainingMinute($0, a)) })
