@@ -16,9 +16,22 @@ public nonisolated enum SchemaV1: VersionedSchema {
     }
 }
 
-/// Version 2: a profile keeps several goals, pieces of equipment and training times.
+/// Version 2: a profile keeps several goals, pieces of equipment and training times. Frozen in ModelsV2.swift.
 public nonisolated enum SchemaV2: VersionedSchema {
     public static var versionIdentifier: Schema.Version { Schema.Version(2, 0, 0) }
+
+    public static var models: [any PersistentModel.Type] {
+        [
+            SchemaV2.Profile.self, SchemaV2.Exercise.self, SchemaV2.Routine.self, SchemaV2.RoutineExercise.self,
+            SchemaV2.WorkoutSession.self, SchemaV2.SetLog.self, SchemaV2.PlannedMeal.self, SchemaV2.MealLog.self, SchemaV2.WaterLog.self,
+            SchemaV2.Allocation.self, SchemaV2.FocusSession.self, SchemaV2.Postponement.self, SchemaV2.DayClose.self, SchemaV2.Goal.self,
+        ]
+    }
+}
+
+/// Version 3: a profile keeps the body numbers, pace, eating pattern and work days.
+public nonisolated enum SchemaV3: VersionedSchema {
+    public static var versionIdentifier: Schema.Version { Schema.Version(3, 0, 0) }
 
     public static var models: [any PersistentModel.Type] {
         [
@@ -30,17 +43,20 @@ public nonisolated enum SchemaV2: VersionedSchema {
 }
 
 public nonisolated enum AppMigrationPlan: SchemaMigrationPlan {
-    public static var schemas: [any VersionedSchema.Type] { [SchemaV1.self, SchemaV2.self] }
-    /// V1 to V2 only adds properties with defaults.
+    public static var schemas: [any VersionedSchema.Type] { [SchemaV1.self, SchemaV2.self, SchemaV3.self] }
+    /// Both steps only add properties with defaults.
     public static var stages: [MigrationStage] {
-        [.lightweight(fromVersion: SchemaV1.self, toVersion: SchemaV2.self)]
+        [
+            .lightweight(fromVersion: SchemaV1.self, toVersion: SchemaV2.self),
+            .lightweight(fromVersion: SchemaV2.self, toVersion: SchemaV3.self),
+        ]
     }
 }
 
 public enum AppStore {
     /// The app's container. In memory for previews and tests.
     public static func makeContainer(inMemory: Bool = false) throws -> ModelContainer {
-        let schema = Schema(versionedSchema: SchemaV2.self)
+        let schema = Schema(versionedSchema: SchemaV3.self)
         let configuration = ModelConfiguration("DayTracker", schema: schema, isStoredInMemoryOnly: inMemory)
         return try ModelContainer(for: schema, migrationPlan: AppMigrationPlan.self, configurations: [configuration])
     }

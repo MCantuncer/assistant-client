@@ -5,104 +5,216 @@ import Persistence
 import SwiftData
 import SwiftUI
 
-/// Phase 1 onboarding: guided fixed questions, one per screen, then a plan
-/// the app writes from templates on the device (decided by Can, 21 Dec).
+/// The interview: a few questions in five chapters, then a plan with its reasons.
 struct OnboardingFlow: View {
     @Environment(\.modelContext) private var context
-    @State private var answers = InterviewAnswers()
-    @State private var step = 0
+    @State private var draft: OnboardingDraft
+    @State private var loaded = false
+    /// A plan is already saved, so the interview can be closed without finishing.
+    @State private var hasPlan = false
+    /// Changing one answer from the list; the next step is the plan again.
+    @State private var editing = false
     @State private var saveError: String?
 
-    private let questionCount = 8
-    // 0 welcome, 1...8 questions, 9 connections, 10 plan review
-    private var lastStep: Int { questionCount + 2 }
+    init() {
+        _draft = State(initialValue: LaunchOptions.onboardingDraft ?? OnboardingDraft())
+    }
+
+    private var step: OnboardingStep { draft.step }
+    private var answers: InterviewAnswers { draft.answers }
+    private var sequence: [OnboardingStep] { OnboardingStep.sequence(for: answers) }
 
     var body: some View {
         VStack(spacing: 0) {
-            if step > 0 && step <= questionCount {
-                header
-            }
+            header
             ScrollView {
-                VStack(alignment: .leading, spacing: Space.s4) { page }
+                VStack(alignment: .leading, spacing: Space.s3) { page }
                     .padding(.horizontal, Space.s4)
-                    .padding(.top, step == 0 ? 80 : Space.s4)
+                    .padding(.top, step == .welcome ? 48 : Space.s5)
                     .padding(.bottom, Space.s6)
                     .id(step)
                     .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .opacity))
             }
             footer
         }
-        .background(Theme.bg)
+        .background { ScreenLight() }
         .animation(.snappy, value: step)
+        .sensoryFeedback(.selection, trigger: step)
+        .onAppear(perform: load)
+        .onChange(of: draft) { if loaded { draft.save() } }
         .alert("Could Not Save the Plan", isPresented: .constant(saveError != nil)) {
             Button("OK") { saveError = nil }
         } message: { Text(saveError ?? "") }
     }
 
-    private var header: some View {
+    // MARK: Header
+
+    @ViewBuilder private var header: some View {
         HStack(spacing: Space.s3) {
-            Button { step -= 1 } label: {
-                Image(systemName: "chevron.left").font(.body.weight(.semibold)).frame(width: Space.tapMin, height: Space.tapMin)
-            }
-            .accessibilityLabel("Back")
-            GeometryReader { geo in
-                ZStack(alignment: .leading) {
-                    Capsule().fill(Theme.track)
-                    Capsule().fill(Theme.accent).frame(width: geo.size.width * Double(step) / Double(questionCount))
+            if step != .welcome || hasPlan {
+                Button(action: goBack) {
+                    Image(systemName: closes ? "xmark" : "chevron.left")
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(Theme.ink)
+                        .frame(width: Space.tapMin, height: Space.tapMin)
+                        .contentShape(Rectangle())
                 }
+                .buttonStyle(.plain)
+                .accessibilityLabel(closes ? "Close" : "Back")
             }
-            .frame(height: 4)
-            Text("\(step) of \(questionCount)").font(.footnote.monospacedDigit()).foregroundStyle(Theme.ink2)
+            if let chapter = step.chapter {
+                ChapterBar(chapter: chapter, progress: chapterProgress)
+                Text(chapter.title.uppercased())
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Theme.ink2)
+            } else {
+                Spacer()
+            }
         }
-        .padding(.horizontal, Space.s4)
-        .padding(.top, Space.s2)
+        .padding(.leading, Space.s2)
+        .padding(.trailing, Space.s4)
+        .frame(height: Space.tapMin)
+        .padding(.top, Space.s1)
     }
+
+    private var closes: Bool { hasPlan && (step == .welcome || step == .answers) }
+
+    private var chapterProgress: Double {
+        let steps = sequence.filter { $0.chapter == step.chapter }
+        guard let index = steps.firstIndex(of: step) else { return 0 }
+        return Double(index + 1) / Double(steps.count + 1)
+    }
+
+    // MARK: Page
 
     @ViewBuilder private var page: some View {
         switch step {
-        case 0: WelcomePage()
-        case 1: GoalQuestion(answers: $answers)
-        case 2: DaysQuestion(answers: $answers)
-        case 3: EquipmentQuestion(answers: $answers)
-        case 4: SessionQuestion(answers: $answers)
-        case 5: EatingQuestion(answers: $answers)
-        case 6: WorkHoursQuestion(answers: $answers)
-        case 7: FocusQuestion(answers: $answers)
-        case 8: SleepQuestion(answers: $answers)
-        case 9: ConnectionsPage()
-        default: PlanReviewPage(plan: PlanBuilder.build(answers), answers: answers)
+        case .welcome: WelcomePage(isUpdate: hasPlan)
+        case .body: BodyQuestion(draft: $draft)
+        case .goal: GoalQuestion(answers: $draft.answers, chosen: moveOn)
+        case .pace: PaceQuestion(answers: $draft.answers)
+        case .health: HealthLimitQuestion(answers: $draft.answers, chosen: moveOn)
+        case .experience: ExperienceQuestion(answers: $draft.answers, chosen: moveOn)
+        case .days: DaysQuestion(answers: $draft.answers)
+        case .session: SessionQuestion(answers: $draft.answers)
+        case .equipment: EquipmentQuestion(answers: $draft.answers)
+        case .eating: EatingQuestion(answers: $draft.answers, chosen: moveOn)
+        case .meals: MealsQuestion(answers: $draft.answers, chosen: moveOn)
+        case .work: WorkHoursQuestion(answers: $draft.answers)
+        case .focus: FocusQuestion(answers: $draft.answers)
+        case .sleep: SleepQuestion(draft: $draft)
+        case .connections: ConnectionsPage()
+        case .plan: PlanReviewPage(answers: $draft.answers)
+        case .answers: AnswersPage(answers: answers, open: edit)
         }
     }
 
+    // MARK: Footer
+
     private var footer: some View {
-        VStack(spacing: Space.s2) {
-            Button(primaryTitle) { advance() }
+        VStack(spacing: Space.s1) {
+            Button(primaryTitle, action: advance)
                 .buttonStyle(.filled(large: true))
-                .sensoryFeedback(.selection, trigger: step)
-            if step == lastStep {
-                Button("Change Answers") { step = 1 }
+                .disabled(!canAdvance)
+                .opacity(canAdvance ? 1 : 0.35)
+            if step == .plan {
+                Button("Change Answers") { draft.step = .answers }
                     .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Theme.ink)
                     .frame(minHeight: Space.tapMin)
             }
         }
         .padding(.horizontal, Space.s4)
         .padding(.bottom, Space.s2)
+        // Nothing to press before the choice: it moves on by itself.
+        .opacity(step.movesOnAfterChoice && !step.isAnswered(answers) ? 0 : 1)
+    }
+
+    private var canAdvance: Bool {
+        step == .plan || step == .answers ? answers.firstOpenStep == nil : step.isAnswered(answers)
     }
 
     private var primaryTitle: String {
-        switch step {
-        case 0: "Let's Begin"
-        case questionCount: "Write My Plan"
-        case lastStep - 1: "Continue"
-        case lastStep: "Start My Plan"
+        if editing { return "Done" }
+        return switch step {
+        case .welcome: "Let's Begin"
+        case .connections: "Write My Plan"
+        case .plan: "Start My Plan"
+        case .answers: "See My Plan"
         default: "Next"
         }
     }
 
+    // MARK: Moving
+
+    private func moveOn() {
+        let from = step
+        Task {
+            // Long enough to see the choice land.
+            try? await Task.sleep(for: .milliseconds(280))
+            if step == from { advance() }
+        }
+    }
+
     private func advance() {
-        guard step == lastStep else { step += 1; return }
+        guard canAdvance else { return }
+        if step == .plan { return finish() }
+        if step == .answers { draft.step = .plan; return }
+        if editing, !(step == .goal && answers.asksPace) {
+            // A new body number can rule out the goal; ask for that before the plan.
+            let open = answers.firstOpenStep
+            editing = open != nil
+            draft.step = open ?? .plan
+            return
+        }
+        guard let index = sequence.firstIndex(of: step), index + 1 < sequence.count else { return }
+        draft.step = sequence[index + 1]
+    }
+
+    private func goBack() {
+        if closes { return close() }
+        if editing || step == .answers {
+            draft.step = editing ? .answers : .plan
+            editing = false
+            return
+        }
+        guard let index = sequence.firstIndex(of: step), index > 0 else { return }
+        draft.step = sequence[index - 1]
+    }
+
+    private func edit(_ step: OnboardingStep) {
+        editing = true
+        draft.step = step
+    }
+
+    // MARK: Storage
+
+    private func load() {
+        guard !loaded else { return }
+        defer { loaded = true }
+        let saved = try? PlanStore.savedAnswers(in: context)
+        hasPlan = saved != nil
+        if LaunchOptions.onboardingDraft != nil { return }
+        if let unfinished = OnboardingDraft.load() {
+            draft = unfinished
+        } else if let saved {
+            draft.answers = saved
+            if saved.firstOpenStep == nil { draft.step = .answers }
+        }
+    }
+
+    private func close() {
+        OnboardingDraft.clear()
+        let profile = try? context.fetch(FetchDescriptor<Profile>()).first
+        profile?.onboardingDone = true
+        try? context.save()
+    }
+
+    private func finish() {
         do {
             try PlanStore.apply(PlanBuilder.build(answers), answers: answers, to: context)
+            loaded = false
+            OnboardingDraft.clear()
             Task { await NotificationService.requestAndSchedule() }
         } catch {
             saveError = error.localizedDescription
@@ -110,195 +222,51 @@ struct OnboardingFlow: View {
     }
 }
 
-// MARK: - Shared pieces
+/// Five short bars, one per chapter; the current one fills as its questions are answered.
+private struct ChapterBar: View {
+    let chapter: OnboardingStep.Chapter
+    let progress: Double
 
-extension Set {
-    /// Adds or removes an answer, but never removes the last one.
-    mutating func toggle(_ element: Element) {
-        if contains(element) {
-            if count > 1 { remove(element) }
-        } else {
-            insert(element)
+    var body: some View {
+        HStack(spacing: 6) {
+            ForEach(OnboardingStep.Chapter.allCases, id: \.self) { c in
+                ProgressBar(progress: c.rawValue < chapter.rawValue ? 1 : (c == chapter ? progress : 0), height: 3)
+            }
         }
+        .accessibilityElement()
+        .accessibilityLabel("Chapter \(chapter.rawValue + 1) of \(OnboardingStep.Chapter.allCases.count), \(chapter.title)")
     }
 }
 
 struct QuestionTitle: View {
     let title: String
     let helper: String
+
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s2) {
             Text(title).font(.title2.bold()).foregroundStyle(Theme.ink)
+                .accessibilityAddTraits(.isHeader)
             Text(helper).font(.subheadline).foregroundStyle(Theme.ink2)
         }
         .padding(.bottom, Space.s2)
     }
 }
 
-// MARK: - Pages
-
 struct WelcomePage: View {
+    let isUpdate: Bool
+
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s4) {
-            Image(systemName: "sun.max.fill")
-                .font(.system(size: 44, weight: .semibold))
-                .foregroundStyle(Theme.accent)
-            Text("Let's Get to Know You").font(.largeTitle.bold()).foregroundStyle(Theme.ink)
+            Text(isUpdate ? "A Better Plan for You" : "Let's Get to Know You").font(.largeTitle.bold()).foregroundStyle(Theme.ink)
             Text(
                 """
-                Eight short questions about training, eating, work and sleep. Then the app writes your first plan: \
-                a training split, meal and protein targets, focus time and three goals for the next 12 weeks.
+                A few questions about you, your goal, training, eating and your day. Then you get a plan with the reason \
+                behind every number: calories, protein, training days and meals.
                 """
             )
-                .font(.body).foregroundStyle(Theme.ink2)
-            Text("Everything stays editable, and nothing leaves your phone.")
+            .font(.body).foregroundStyle(Theme.ink2)
+            Text(isUpdate ? "Your history and working weights stay as they are." : "Everything can be changed later, and nothing leaves your phone.")
                 .font(.subheadline).foregroundStyle(Theme.ink3)
-        }
-    }
-}
-
-struct GoalQuestion: View {
-    @Binding var answers: InterviewAnswers
-    var body: some View {
-        QuestionTitle(
-            title: "What Are Your Goals?",
-            helper: "Choose all that apply. They set your rep ranges, protein, calories and how the plan progresses."
-        )
-        ForEach(TrainingGoal.allCases) { goal in
-            ChoiceRow(title: goal.title, symbol: goal.symbol, selected: answers.goals.contains(goal)) { answers.goals.toggle(goal) }
-        }
-    }
-}
-
-struct DaysQuestion: View {
-    @Binding var answers: InterviewAnswers
-    var body: some View {
-        QuestionTitle(title: "How Many Days a Week Can You Train?", helper: "Pick what you can keep up on a busy week. Rest days count toward your streak.")
-        HStack(spacing: Space.s2) {
-            ForEach(2...6, id: \.self) { n in
-                Button { answers.daysPerWeek = n } label: {
-                    Text("\(n)")
-                        .font(.metricMD)
-                        .foregroundStyle(answers.daysPerWeek == n ? Theme.onTint : Theme.ink)
-                        .frame(maxWidth: .infinity, minHeight: 56)
-                        .background(answers.daysPerWeek == n ? Theme.accent : Theme.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("\(n) days")
-            }
-        }
-        .sensoryFeedback(.selection, trigger: answers.daysPerWeek)
-        ListLabel("When Can You Train? Choose All That Work.")
-        ForEach(InterviewAnswers.TrainingTime.allCases) { t in
-            ChoiceRow(title: t.title, selected: answers.trainingTimes.contains(t)) { answers.trainingTimes.toggle(t) }
-        }
-    }
-}
-
-struct EquipmentQuestion: View {
-    @Binding var answers: InterviewAnswers
-    var body: some View {
-        QuestionTitle(title: "What Can You Train With?", helper: "Choose all that apply. The app picks the best exercises from what you have.")
-        ForEach(Equipment.allCases) { e in
-            ChoiceRow(title: e.title, symbol: e.symbol, selected: answers.equipment.contains(e)) { answers.equipment.toggle(e) }
-        }
-    }
-}
-
-struct SessionQuestion: View {
-    @Binding var answers: InterviewAnswers
-    var body: some View {
-        QuestionTitle(title: "How Long Is a Session?", helper: "Including warm-up and rest between sets.")
-        ForEach([30, 45, 60, 75], id: \.self) { m in
-            ChoiceRow(title: m.minutesText, subtitle: "\(PlanBuilder.exerciseCount(for: m)) exercises", selected: answers.sessionMinutes == m) {
-                answers.sessionMinutes = m
-            }
-        }
-    }
-}
-
-struct EatingQuestion: View {
-    @Binding var answers: InterviewAnswers
-    var body: some View {
-        QuestionTitle(title: "How Do You Eat?", helper: "Your weight sets protein and water targets. Calories are optional.")
-        InsetGroup {
-            HStack {
-                Text("Body Weight").foregroundStyle(Theme.ink)
-                Spacer()
-                Text("\(answers.bodyWeightKg, specifier: "%.0f") kg").font(.metricSM).foregroundStyle(Theme.ink)
-                Stepper("Body Weight", value: $answers.bodyWeightKg, in: 35...200, step: 1).labelsHidden()
-            }
-            .padding(.horizontal, Space.s4).frame(minHeight: Space.row)
-            RowDivider()
-            HStack {
-                Text("Meals a Day").foregroundStyle(Theme.ink)
-                Spacer()
-                Picker("Meals a Day", selection: $answers.mealsPerDay) {
-                    Text("3").tag(3)
-                    Text("4").tag(4)
-                }
-                .pickerStyle(.segmented)
-                .frame(width: 120)
-            }
-            .padding(.horizontal, Space.s4).frame(minHeight: Space.row)
-            RowDivider()
-            Toggle("Track Protein", isOn: $answers.tracksProtein)
-                .padding(.horizontal, Space.s4).frame(minHeight: Space.row)
-            RowDivider()
-            Toggle("Track Calories", isOn: $answers.tracksCalories)
-                .padding(.horizontal, Space.s4).frame(minHeight: Space.row)
-        }
-        .tint(Theme.accent)
-        .foregroundStyle(Theme.ink)
-    }
-}
-
-struct WorkHoursQuestion: View {
-    @Binding var answers: InterviewAnswers
-    var body: some View {
-        QuestionTitle(title: "When Do You Work?", helper: "Focus blocks are placed in the open time inside these hours.")
-        InsetGroup {
-            TimeRow(title: "Start", minutes: $answers.workStart)
-            RowDivider()
-            TimeRow(title: "End", minutes: $answers.workEnd)
-        }
-    }
-}
-
-struct FocusQuestion: View {
-    @Binding var answers: InterviewAnswers
-    var body: some View {
-        QuestionTitle(title: "What Kinds of Work Need Focus?", helper: "Work is planned as time, not tasks. Set the hours a week for each kind.")
-        InsetGroup {
-            ForEach($answers.focusKinds) { $kind in
-                HStack(spacing: Space.s3) {
-                    TextField("Kind of Work", text: $kind.name)
-                        .foregroundStyle(Theme.ink)
-                    Text("\(kind.weeklyHours) h").font(.metricSM).foregroundStyle(Theme.ink)
-                    Stepper("Hours", value: $kind.weeklyHours, in: 0...40).labelsHidden()
-                }
-                .padding(.horizontal, Space.s4).frame(minHeight: Space.row)
-                if kind.id != answers.focusKinds.last?.id { RowDivider() }
-            }
-        }
-        Button {
-            answers.focusKinds.append(.init(name: "", weeklyHours: 2))
-        } label: {
-            Label("Add Kind of Work", systemImage: "plus.circle.fill")
-                .font(.body).frame(minHeight: Space.tapMin)
-        }
-        .disabled(answers.focusKinds.count >= 6)
-    }
-}
-
-struct SleepQuestion: View {
-    @Binding var answers: InterviewAnswers
-    var body: some View {
-        QuestionTitle(title: "When Do You Wake and Sleep?", helper: "Sets meal times, the morning plan and the evening review.")
-        InsetGroup {
-            TimeRow(title: "Wake Up", minutes: $answers.wakeTime)
-            RowDivider()
-            TimeRow(title: "Go to Sleep", minutes: $answers.sleepTime)
         }
     }
 }

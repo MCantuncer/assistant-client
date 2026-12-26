@@ -1,54 +1,5 @@
 import Foundation
 
-/// Answers from the onboarding interview (about eight questions, one per screen).
-public struct InterviewAnswers: Equatable, Sendable {
-    public enum TrainingTime: String, CaseIterable, Identifiable, Sendable {
-        case morning, midday, evening
-        public var id: String { rawValue }
-    }
-
-    public struct FocusKind: Equatable, Identifiable, Sendable {
-        public var id = UUID()
-        public var name: String
-        public var weeklyHours: Int
-
-        public init(name: String, weeklyHours: Int) {
-            self.name = name
-            self.weeklyHours = weeklyHours
-        }
-    }
-
-    /// Every goal that applies. The first in `TrainingGoal.allCases` order leads
-    /// the training style; protein and calories consider all of them.
-    public var goals: Set<TrainingGoal> = [.buildMuscle]
-    public var daysPerWeek = 3
-    /// Every time of day that works, in any order. The plan uses the first one
-    /// that is free on a given day.
-    public var trainingTimes: Set<TrainingTime> = [.evening]
-    /// Everything available. Exercises are picked from the best of them.
-    public var equipment: Set<Equipment> = [.gym]
-    public var sessionMinutes = 60
-    public var bodyWeightKg: Double = 75
-    public var mealsPerDay = 3
-    public var tracksProtein = true
-    public var tracksCalories = false
-    public var workStart = 9 * 60
-    public var workEnd = 18 * 60
-    public var focusKinds: [FocusKind] = [
-        FocusKind(name: "Deep Work", weeklyHours: 15),
-        FocusKind(name: "Code Review", weeklyHours: 5),
-    ]
-    public var wakeTime = 7 * 60
-    public var sleepTime = 23 * 60
-
-    public init() {}
-
-    /// The goal that sets rep ranges, progression and the approach.
-    public var goal: TrainingGoal {
-        TrainingGoal.allCases.first { goals.contains($0) } ?? .buildMuscle
-    }
-}
-
 /// The plan the app writes from the answers. Plain values; saved by PlanStore.
 public struct GeneratedPlan: Equatable, Sendable {
     public struct Item: Equatable, Sendable {
@@ -83,31 +34,32 @@ public struct GeneratedPlan: Equatable, Sendable {
     }
 
     public var splitName: String
+    public var energy: EnergyPlan
+    public var nutrition: NutritionPlan
     /// Start minutes for training, earliest first; the day planner uses the first free one.
     public var trainingTimes: [Int]
     /// The first choice.
     public var trainingTime: Int { trainingTimes.first ?? 18 * 60 }
     public var routines: [RoutinePlan]
     public var meals: [Meal]
-    public var proteinTargetG: Double
-    public var calorieTarget: Double
-    public var waterTargetMl: Double
     public var allocations: [Allocation]
-    public var approach: String
     public var goals: [GoalPlan]
 }
 
 /// Builds the first plan from proven templates, on the device.
 public enum PlanBuilder {
-    // Calendar weekdays: 1 Sunday, 2 Monday ... 7 Saturday.
-    public static func trainingWeekdays(_ days: Int) -> [Int] {
-        switch days {
-        case ...2: [2, 5]
-        case 3: [2, 4, 6]
-        case 4: [2, 3, 5, 6]
-        case 5: [2, 3, 4, 6, 7]
-        default: [2, 3, 4, 5, 6, 7]
+    /// Weekdays (1 Sunday ... 7 Saturday) in the order of a week that starts on Monday.
+    public static func ordered(_ days: Set<Int>) -> [Int] { days.sorted { ($0 + 5) % 7 < ($1 + 5) % 7 } }
+
+    /// The `count` chosen days with the fewest back-to-back sessions.
+    public static func spread(_ days: Set<Int>, to count: Int) -> Set<Int> {
+        guard days.count > count else { return days }
+        func neighbours(_ set: Set<Int>) -> Int { set.filter { set.contains($0 % 7 + 1) }.count }
+        var best = days
+        while best.count > count {
+            best = ordered(best).map { best.subtracting([$0]) }.min { neighbours($0) < neighbours($1) } ?? best
         }
+        return best
     }
 
     public static func exerciseCount(for sessionMinutes: Int) -> Int {
@@ -146,14 +98,13 @@ public enum PlanBuilder {
     }
 
     public static func build(_ a: InterviewAnswers) -> GeneratedPlan {
-        let (splitName, schedule) = split(days: a.daysPerWeek)
-        let weekdays = trainingWeekdays(a.daysPerWeek)
+        let weekdays = ordered(a.trainingDays.isEmpty ? [2, 4, 6] : a.trainingDays)
+        let (splitName, schedule) = split(days: weekdays.count)
         let count = exerciseCount(for: a.sessionMinutes)
 
         // Group identical days so "Full Body A" on Mon and Fri is one routine.
         var routines: [GeneratedPlan.RoutinePlan] = []
-        for (index, day) in schedule.enumerated() {
-            let weekday = weekdays[min(index, weekdays.count - 1)]
+        for (weekday, day) in zip(weekdays, schedule) {
             if let existing = routines.firstIndex(where: { $0.name == day.name }) {
                 let r = routines[existing]
                 routines[existing] = .init(name: r.name, focus: r.focus, weekdays: r.weekdays + [weekday], items: r.items)
@@ -162,10 +113,16 @@ public enum PlanBuilder {
             }
         }
 
-        let protein = proteinTarget(goals: a.goals, weightKg: a.bodyWeightKg)
-        let kcal = a.tracksCalories ? calorieTarget(goals: a.goals, weightKg: a.bodyWeightKg) : 0
-        let meals = mealPlan(a, protein: protein, kcal: kcal)
-        let water = ((a.bodyWeightKg * 35) / 100).rounded() * 100
+        let goal = a.goal ?? .stayFit
+        let body = a.body() ?? fallbackBody
+        let movement = a.movement ?? .someWalking
+        let hours = Double(weekdays.count * a.sessionMinutes) / 60
+        let energy = EnergyPlan.make(
+            body: body, goal: goal, pace: a.effectivePace, experience: a.trainingLevel, movement: movement, trainingHoursPerWeek: hours
+        )
+        let nutrition = NutritionPlan.make(
+            body: body, goal: goal, pace: a.effectivePace, targetKcal: energy.targetKcal, movement: movement, averageSteps: a.averageSteps
+        )
 
         let allocations = a.focusKinds
             .filter { $0.weeklyHours > 0 && !$0.name.trimmingCharacters(in: .whitespaces).isEmpty }
@@ -179,131 +136,63 @@ public enum PlanBuilder {
 
         return GeneratedPlan(
             splitName: splitName,
+            energy: energy,
+            nutrition: nutrition,
             trainingTimes: trainingMinutes(a),
             routines: routines,
-            meals: meals,
-            proteinTargetG: protein,
-            calorieTarget: kcal,
-            waterTargetMl: water,
+            meals: mealPlan(a, nutrition: nutrition, energy: energy),
             allocations: allocations,
-            approach: approach(for: a.goal),
-            goals: goals(a, routines: routines, protein: protein, allocations: allocations)
+            goals: GoalWriter.goals(a, body: body, energy: energy, nutrition: nutrition, routines: routines)
         )
     }
 
+    /// Only for previews and tests; onboarding does not finish without the body numbers.
+    static let fallbackBody = BodyProfile(sex: .male, age: 30, heightCm: 178, weightKg: 75)
+
     public static func items(for patterns: [Pattern], count: Int, answers a: InterviewAnswers) -> [GeneratedPlan.Item] {
+        let goal = a.goal ?? .stayFit
+        let weight = (a.body() ?? fallbackBody).weightKg
         var used = Set<String>()
         var result: [GeneratedPlan.Item] = []
         for pattern in patterns where result.count < count {
             guard let t = ExerciseLibrary.pick(pattern, for: a.equipment), !used.contains(t.key) else { continue }
             used.insert(t.key)
-            let reps = t.isMain ? a.goal.mainReps : a.goal.accessoryReps
-            let sets = t.isMain && a.goal == .getStronger ? 4 : 3
-            let rest = t.isMain ? (a.goal == .getStronger ? 180 : 120) : 75
-            let start = t.startRatio.map { roundWeight($0 * a.bodyWeightKg, increment: t.increment) }
+            let reps = t.isMain ? goal.mainReps : goal.accessoryReps
+            let sets = t.isMain && goal == .getStronger ? 4 : 3
+            let rest = t.isMain ? (goal == .getStronger ? 180 : 120) : 75
+            let start = t.startRatio.map { roundWeight($0 * weight, increment: t.increment) }
             result.append(.init(exerciseKey: t.key, sets: sets, repLow: reps.lowerBound, repHigh: reps.upperBound, restSeconds: rest, startWeightKg: start))
         }
         return result
     }
 
-    public static func proteinTarget(goal: TrainingGoal, weightKg: Double) -> Double {
-        let perKg: Double = switch goal {
-        case .buildMuscle: 2.0
-        case .getStronger: 1.8
-        case .loseFat: 2.2
-        case .stayFit: 1.6
-        }
-        return ((weightKg * perKg) / 5).rounded() * 5
-    }
-
-    /// The highest target among the goals.
-    public static func proteinTarget(goals: Set<TrainingGoal>, weightKg: Double) -> Double {
-        (goals.isEmpty ? [.buildMuscle] : goals).map { proteinTarget(goal: $0, weightKg: weightKg) }.max() ?? 0
-    }
-
-    /// Losing fat wins over gaining; losing fat while building muscle or strength
-    /// is a slower cut (recomposition).
-    public static func calorieTarget(goals: Set<TrainingGoal>, weightKg: Double) -> Double {
-        if goals.contains(.loseFat), !goals.isDisjoint(with: [.buildMuscle, .getStronger]) {
-            return ((weightKg * 31 * 0.9) / 50).rounded() * 50
-        }
-        if goals.contains(.loseFat) { return calorieTarget(goal: .loseFat, weightKg: weightKg) }
-        let lead = TrainingGoal.allCases.first { goals.contains($0) } ?? .buildMuscle
-        return calorieTarget(goal: lead, weightKg: weightKg)
-    }
-
-    public static func calorieTarget(goal: TrainingGoal, weightKg: Double) -> Double {
-        let maintenance = weightKg * 31
-        let factor: Double = switch goal {
-        case .buildMuscle: 1.1
-        case .loseFat: 0.8
-        case .getStronger, .stayFit: 1.0
-        }
-        return ((maintenance * factor) / 50).rounded() * 50
-    }
-
     public static func trainingMinute(_ time: InterviewAnswers.TrainingTime, _ a: InterviewAnswers) -> Int {
         switch time {
-        case .morning: a.wakeTime + 30
+        case .morning: a.wakeTime + 45
         case .midday: 12 * 60 + 15
         case .evening: a.workEnd + 30
         }
     }
 
-    /// Start times for every chosen time of day, earliest first. Never empty.
+    /// Start times for the chosen times of day, earliest first. A session ends at least 90 minutes
+    /// before bed; when no chosen time allows that, it moves up to the latest one that does.
     public static func trainingMinutes(_ a: InterviewAnswers) -> [Int] {
         let times = a.trainingTimes.isEmpty ? [.evening] : a.trainingTimes
-        return InterviewAnswers.TrainingTime.allCases.filter(times.contains).map { trainingMinute($0, a) }
+        let latest = a.bedMinute - 90 - a.sessionMinutes
+        let fitting = InterviewAnswers.TrainingTime.allCases.filter(times.contains).map { trainingMinute($0, a) }.filter { $0 <= latest }
+        return fitting.isEmpty ? [latest / 15 * 15] : fitting
     }
 
-    public static func mealPlan(_ a: InterviewAnswers, protein: Double, kcal: Double) -> [GeneratedPlan.Meal] {
-        let breakfast = a.wakeTime + 45
-        let dinner = max(a.sleepTime - 210, 18 * 60)
-        var meals: [(String, String, Int)] = [
-            ("Breakfast", "Eggs, oats and fruit", breakfast),
-            ("Lunch", "Chicken, rice and greens", 13 * 60),
-        ]
-        if a.mealsPerDay >= 4 { meals.append(("Snack", "Greek yogurt and nuts", 16 * 60 + 30)) }
-        meals.append(("Dinner", "Salmon, potatoes and salad", dinner))
-        let n = Double(meals.count)
-        return meals.map { name, detail, time in
-            .init(name: name, detail: detail, time: time, proteinG: (protein / n).rounded(), kcal: (kcal / n / 10).rounded() * 10)
+    static func mealPlan(_ a: InterviewAnswers, nutrition: NutritionPlan, energy: EnergyPlan) -> [GeneratedPlan.Meal] {
+        let count = min(max(a.mealsPerDay ?? 3, 2), 5)
+        let start = trainingMinutes(a)[0]
+        let times = MealTimes.make(count: count, wake: a.wakeTime, sleep: a.sleepTime, training: start..<(start + a.sessionMinutes))
+        let protein = (nutrition.proteinG / Double(count)).rounded()
+        let kcal = (energy.targetKcal / Double(count) / 10).rounded() * 10
+        let names = MealTimes.names(count: count)
+        let ideas = MealIdeas.make(for: names.map { .init(name: $0, proteinG: protein, kcal: kcal) }, pattern: a.eating ?? .everything, day: 0)
+        return zip(names, zip(times, ideas)).map { name, slot in
+            .init(name: name, detail: slot.1.title, time: slot.0, proteinG: protein, kcal: kcal)
         }
-    }
-
-    public static func approach(for goal: TrainingGoal) -> String {
-        switch goal {
-        case .getStronger:
-            "Heavy main lifts for 4 to 6 reps. When every set reaches 6 reps, add the smallest step of weight next time."
-        case .buildMuscle:
-            "Moderate weights in a range of reps. When every set reaches the top of the range, add weight and start again at the bottom."
-        case .loseFat:
-            "Keep lifting to hold on to muscle, eat a little less, and keep protein high. Add weight when every set reaches the top of the range."
-        case .stayFit:
-            "Balanced full sessions you can keep up. Add weight or reps when a session feels easy."
-        }
-    }
-
-    public static func goals(_ a: InterviewAnswers, routines: [GeneratedPlan.RoutinePlan], protein: Double, allocations: [GeneratedPlan.Allocation]) -> [GeneratedPlan.GoalPlan] {
-        var goals: [GeneratedPlan.GoalPlan] = [
-            .init(title: "Train \(a.daysPerWeek) Days a Week", detail: "Complete 85% of planned workouts for 12 weeks."),
-        ]
-        let firstWeighted = routines.flatMap(\.items).first { $0.startWeightKg != nil }
-        if a.goals.contains(.loseFat) {
-            goals.append(.init(title: "Lose 4 to 6 kg", detail: "About half a kilogram a week, keeping every lift."))
-        } else if let item = firstWeighted, let name = ExerciseLibrary.byKey(item.exerciseKey)?.name {
-            let gain = a.goal == .getStronger ? 15 : 10
-            goals.append(.init(title: "Add \(gain) kg to \(name)", detail: "From your working weight today, in 12 weeks."))
-        } else {
-            goals.append(.init(title: "Build a 21-Day Streak", detail: "Close the day in the evening review three weeks in a row."))
-        }
-        if a.tracksProtein {
-            goals.append(.init(title: "Hit \(Int(protein)) g Protein", detail: "On 6 of 7 days."))
-        } else if let first = allocations.first {
-            goals.append(.init(title: "\(first.weeklyMinutes / 60) h of \(first.kind) a Week", detail: "Logged with the focus timer."))
-        } else {
-            goals.append(.init(title: "Build a 21-Day Streak", detail: "Close the day in the evening review three weeks in a row."))
-        }
-        return goals
     }
 }

@@ -11,23 +11,7 @@ public enum PlanStore {
             context.insert(p)
             return p
         }()
-        profile.goals = answers.goals
-        profile.trainingDaysPerWeek = answers.daysPerWeek
-        profile.equipmentSet = answers.equipment
-        profile.sessionMinutes = answers.sessionMinutes
-        profile.trainingTime = plan.trainingTime
-        profile.trainingTimes = plan.trainingTimes
-        profile.bodyWeightKg = answers.bodyWeightKg
-        profile.tracksProtein = answers.tracksProtein
-        profile.tracksCalories = answers.tracksCalories
-        profile.mealsPerDay = answers.mealsPerDay
-        profile.proteinTargetG = plan.proteinTargetG
-        profile.calorieTarget = plan.calorieTarget
-        profile.waterTargetMl = plan.waterTargetMl
-        profile.workStart = answers.workStart
-        profile.workEnd = answers.workEnd
-        profile.wakeTime = answers.wakeTime
-        profile.sleepTime = answers.sleepTime
+        write(plan, answers, to: profile)
 
         try context.delete(model: Routine.self)
         try context.delete(model: RoutineExercise.self)
@@ -68,5 +52,72 @@ public enum PlanStore {
 
         profile.onboardingDone = true
         try context.save()
+    }
+
+    private static func write(_ plan: GeneratedPlan, _ answers: InterviewAnswers, to profile: Profile) {
+        profile.sexRaw = answers.sex?.rawValue ?? ""
+        profile.birthYear = answers.birthYear ?? 0
+        profile.heightCm = answers.heightCm ?? 0
+        if let weight = answers.weightKg { profile.bodyWeightKg = weight }
+        profile.movementRaw = answers.movement?.rawValue ?? ""
+        profile.averageSteps = answers.averageSteps ?? 0
+        profile.goals = [answers.goal ?? .stayFit]
+        profile.paceRaw = answers.effectivePace.rawValue
+        profile.hasHealthLimit = answers.hasHealthLimit ?? false
+        profile.experienceRaw = answers.experience?.rawValue ?? ""
+        profile.trainingDaysPerWeek = answers.trainingDays.count
+        profile.trainingTime = plan.trainingTime
+        profile.trainingTimes = plan.trainingTimes
+        profile.sessionMinutes = answers.sessionMinutes
+        profile.equipmentSet = answers.equipment
+        profile.eatingRaw = (answers.eating ?? .everything).rawValue
+        profile.mealsPerDay = plan.meals.count
+        profile.proteinTargetG = plan.nutrition.proteinG
+        profile.fatTargetG = plan.nutrition.fatG
+        profile.carbsTargetG = plan.nutrition.carbsG
+        profile.calorieTarget = plan.energy.targetKcal
+        profile.waterTargetMl = plan.nutrition.waterRestDayMl
+        profile.waterTrainingDayMl = plan.nutrition.waterTrainingDayMl
+        profile.stepGoal = plan.nutrition.stepGoal
+        profile.workDaysRaw = PlanBuilder.ordered(answers.workDays)
+        profile.workStart = answers.workStart
+        profile.workEnd = answers.workEnd
+        profile.wakeTime = answers.wakeTime
+        profile.sleepTime = answers.sleepTime
+    }
+
+    /// The answers behind the saved plan, so changing one does not mean typing all of them again.
+    /// Questions the saved plan never asked stay unanswered.
+    public static func savedAnswers(in context: ModelContext) throws -> InterviewAnswers? {
+        guard let profile = try context.fetch(FetchDescriptor<Profile>()).first else { return nil }
+        var a = InterviewAnswers()
+        a.weightKg = profile.bodyWeightKg
+        a.sessionMinutes = profile.sessionMinutes
+        a.equipment = profile.equipmentSet
+        a.workStart = profile.workStart
+        a.workEnd = profile.workEnd
+        a.wakeTime = profile.wakeTime
+        a.sleepTime = profile.sleepTime
+        a.workDays = profile.workDays
+        let weekdays = Set(try context.fetch(FetchDescriptor<Routine>()).flatMap(\.weekdays))
+        if (2...6).contains(weekdays.count) { a.trainingDays = weekdays }
+        let kinds = try context.fetch(FetchDescriptor<Allocation>(sortBy: [SortDescriptor(\.order)]))
+        if !kinds.isEmpty { a.focusKinds = kinds.map { .init(name: $0.kind, weeklyHours: $0.weeklyMinutes / 60) } }
+
+        guard profile.hasBodyNumbers else { return a }
+        a.sex = Sex(rawValue: profile.sexRaw)
+        a.birthYear = profile.birthYear
+        a.heightCm = profile.heightCm
+        a.movement = Movement(rawValue: profile.movementRaw)
+        a.averageSteps = profile.averageSteps > 0 ? profile.averageSteps : nil
+        a.goal = profile.goal
+        a.pace = Pace(rawValue: profile.paceRaw) ?? .steady
+        a.hasHealthLimit = profile.hasHealthLimit
+        a.experience = Experience(rawValue: profile.experienceRaw)
+        a.eating = profile.eating
+        a.mealsPerDay = profile.mealsPerDay
+        a.trainingTimes = Set(InterviewAnswers.TrainingTime.allCases.filter { profile.trainingTimes.contains(PlanBuilder.trainingMinute($0, a)) })
+        if a.trainingTimes.isEmpty { a.trainingTimes = [.evening] }
+        return a
     }
 }

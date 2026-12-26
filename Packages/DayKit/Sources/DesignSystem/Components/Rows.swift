@@ -42,45 +42,58 @@ public struct IconTile: View {
     }
 }
 
-/// Selectable row used for single-choice questions.
+/// Selectable row for questions. A selected row is filled with ink; the accent stays for what is earned or next.
 public struct ChoiceRow: View {
     private let title: String
     private let subtitle: String?
     private let symbol: String?
+    private let trailing: (value: String, detail: String)?
     private let selected: Bool
     private let action: () -> Void
 
-    public init(title: String, subtitle: String? = nil, symbol: String? = nil, selected: Bool, action: @escaping () -> Void) {
+    public init(
+        title: String, subtitle: String? = nil, symbol: String? = nil, trailing: (String, String)? = nil,
+        selected: Bool, action: @escaping () -> Void
+    ) {
         self.title = title
         self.subtitle = subtitle
         self.symbol = symbol
+        self.trailing = trailing.map { (value: $0.0, detail: $0.1) }
         self.selected = selected
         self.action = action
     }
 
+    private var main: Color { selected ? Theme.onInk : Theme.ink }
+    private var quiet: Color { selected ? Theme.onInk.opacity(0.65) : Theme.ink2 }
+
     public var body: some View {
         Button(action: action) {
             HStack(spacing: Space.s3) {
-                if let symbol { IconTile(symbol: symbol, color: selected ? Theme.accent : Theme.ink2, size: 36) }
+                if let symbol { IconTile(symbol: symbol, color: quiet, size: 36) }
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(title).font(.body).foregroundStyle(Theme.ink)
-                    if let subtitle { Text(subtitle).font(.subheadline).foregroundStyle(Theme.ink2) }
+                    Text(title).font(.body.weight(.semibold)).foregroundStyle(main)
+                    if let subtitle { Text(subtitle).font(.subheadline).foregroundStyle(quiet) }
                 }
-                Spacer()
-                Image(systemName: selected ? "checkmark.circle.fill" : "circle")
-                    .font(.title3)
-                    .foregroundStyle(selected ? Theme.accent : Theme.glyph)
-                    .accessibilityHidden(true)
+                Spacer(minLength: Space.s2)
+                if let trailing {
+                    VStack(alignment: .trailing, spacing: 2) {
+                        Text(trailing.value).font(.body.weight(.semibold)).foregroundStyle(main)
+                        Text(trailing.detail).font(.subheadline).foregroundStyle(quiet)
+                    }
+                    .fixedSize()
+                } else if selected {
+                    Image(systemName: "checkmark").font(.body.weight(.semibold)).foregroundStyle(main).accessibilityHidden(true)
+                }
             }
+            .multilineTextAlignment(.leading)
             .padding(.horizontal, Space.s4)
+            .padding(.vertical, Space.s2)
             .frame(minHeight: subtitle == nil ? Space.row : Space.row2)
-            .background(Theme.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-            .overlay {
-                RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    .stroke(selected ? Theme.accent.opacity(0.6) : .clear, lineWidth: 1.5)
-            }
+            .background(selected ? Theme.ink : Theme.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         }
         .buttonStyle(.plain)
+        .animation(.snappy(duration: 0.2), value: selected)
         .sensoryFeedback(.selection, trigger: selected)
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
