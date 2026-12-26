@@ -3913,6 +3913,17 @@
         }
       }
     },
+    "Protein goal already reached today" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bugünkü protein hedefine zaten ulaştın"
+          }
+        }
+      }
+    },
     "Postpone Focus" : {
       "extractionState" : "manual",
       "localizations" : {

@@ -111,6 +111,7 @@ struct RecipeSheet: View {
         let after = Int(proteinBefore + protein)
         let goal = Int(proteinGoal)
         if isLogged { return String(localized: "\(after) of \(goal) g so far today") }
+        if proteinBefore >= proteinGoal * 0.98 { return String(localized: "Protein goal already reached today") }
         if proteinBefore < 1 { return String(localized: "Starts your day at \(after) of \(goal) g") }
         if Double(after) >= proteinGoal * 0.98 { return String(localized: "Closes your protein for today") }
         return String(localized: "Takes you to \(after) of \(goal) g today")
@@ -167,14 +168,19 @@ struct RecipeSheet: View {
                 Text("Logged").font(.subheadline.weight(.semibold)).foregroundStyle(Theme.ink2)
                 Spacer()
             } else {
-                Button("Log Meal") {
+                Spacer(minLength: 0)
+                Button {
                     logMeal()
                     dismiss()
+                } label: {
+                    Text("Log Meal").padding(.horizontal, 26)
                 }
                 .buttonStyle(.filled())
+                .fixedSize()
                 Button("Swap Dish") { cooking.swap(meal.name) }
                     .buttonStyle(.gray)
                     .fixedSize()
+                Spacer(minLength: 0)
             }
         }
         .padding(.horizontal, Space.s4)
